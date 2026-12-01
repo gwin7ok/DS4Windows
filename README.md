@@ -91,3 +91,19 @@ _This README retains a short pointer — full changelog entries are maintained i
 This project is developed with the help of AI coding tools, under human direction. Every change is covered by characterization tests, verified on real hardware, and documented (docs-forDIMG/). Crashes are root-caused from memory dumps, not guessed. Pull requests are welcome, but you are responsible for understanding and testing what you submit.
 
 このプロジェクトは、人の判断のもとで、AI のコーディング支援を使って開発しています。変更ごとに、特性化テスト、実機での確認、文書化を行います。クラッシュは、メモリのダンプから原因を特定します。PR は歓迎しますが、提出する内容を理解して、テストする責任は提出者にあります。
+
+## Code Signing Policy
+
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+### Scope
+Official release binaries built from this repository via GitHub Actions are signed.
+
+### Team Roles
+- **Committers and Reviewers**: [gwin7ok](https://github.com/gwin7ok)
+- **Approvers**: [gwin7ok](https://github.com/gwin7ok)
+
+### Privacy Policy
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it (such as checking for updates on GitHub Releases or enabling the local UDP server).
+
+このリポジトリの GitHub Actions から生成される公式リリースバイナリは、SignPath.io および SignPath Foundation の無償コード署名プログラムを利用して署名する方針です。本アプリは、ユーザーが明示的に操作・有効化した場合（GitHub Releases での更新確認や UDP サーバー機能の有効化など）を除き、外部ネットワークへ情報を送信しません。
