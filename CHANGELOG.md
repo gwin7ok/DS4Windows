@@ -4,6 +4,8 @@ All notable changes to this project are recorded in this file.
 
 ## [Unreleased]
 
+## [4.4.2] - 2026-12-07
+
 ### Fixed
 - System tray: double-clicking the tray icon or clicking "Open" in the tray menu now brings the main window to the foreground even when it is already open behind other windows (keeping maximized state if maximized, and restoring from minimized).
 - Build: build/publish scripts and VS Code tasks now ignore the .NET 10 ProjectData MSBuild hook injected by C# Dev Kit 11.x so builds on the pinned .NET 8 SDK no longer fail with `MSB4062`.
