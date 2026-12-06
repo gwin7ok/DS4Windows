@@ -421,7 +421,8 @@ namespace DS4Windows.UI.ViewModels
                 }
             }
 
-            PopulateToolText();
+            // 機器の切断はバックグラウンドスレッドから来るため、トレイのツールチップ更新は UI スレッドで行う
+            uiDispatcher.BeginInvoke(PopulateToolText);
         }
 
         private void HookEvents(object? sender, EventArgs e)
@@ -475,7 +476,7 @@ namespace DS4Windows.UI.ViewModels
             long last = System.Threading.Interlocked.Read(ref lastBatteryIconTimestamp);
             if (last != 0 && System.Diagnostics.Stopwatch.GetElapsedTime(last, now).TotalSeconds < BatteryIconMinIntervalSeconds) return;
             System.Threading.Interlocked.Exchange(ref lastBatteryIconTimestamp, now);
-            IconSource = percentage switch
+            string iconPath = percentage switch
             {
                 < 10 => $"{ResourcePaths.ResourcesPrefix}/0.ico",
                 >= 10 and < 20 => $"{ResourcePaths.ResourcesPrefix}/10.ico",
@@ -490,6 +491,8 @@ namespace DS4Windows.UI.ViewModels
                 100 => $"{ResourcePaths.ResourcesPrefix}/100.ico",
                 _ => $"{ResourcePaths.ResourcesPrefix}/DS4W.ico"
             };
+            // 入力スレッドから呼ばれるため、バインディング先のトレイアイコン更新は UI スレッドで行う
+            uiDispatcher.BeginInvoke(() => IconSource = iconPath);
         }
 
         private void ExitMenuItem_Click()

@@ -4,6 +4,9 @@ All notable changes to this project are recorded in this file.
 
 ## [Unreleased]
 
+### Fixed
+- System tray: the tray icon now uses the standard Windows tooltip (`NIF_SHOWTIP`) instead of a custom WPF tooltip window (`H.NotifyIcon.Wpf` updated from 2.0.74 to 2.3.2), preventing stuck tooltip pop-ups and `explorer.exe` hangs when hovering over the tray icon. Tooltip and battery tray icon updates on controller disconnect or battery change are also marshalled onto the UI thread.
+
 ## [4.4.0] - 2026-11-23
 
 ### Added

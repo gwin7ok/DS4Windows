@@ -183,6 +183,9 @@ namespace DS4Windows.UI
             trayIconVM.MenuChanged += TrayIconVM_MenuChanged;
             TrayContextMenuBuilder.Rebuild(trayContextMenu, trayIconVM.MenuItems);
             notifyIcon.CustomName = mainWinVM.ExecutablePath;
+            // ツールチップは文字列のみのため OS 標準ツールチップ（NIF_SHOWTIP）を使う。
+            // WPF の独自 ToolTip（NIN_POPUPOPEN）を避け、ホバー時の explorer.exe ハングやポップアップ残留を防ぐ。
+            notifyIcon.TrayIcon.UseStandardTooltip = true;
 
             // Remove TaskbarIcon from visual tree so Loaded and Unloaded events
             // are not fired for TaskbarIcon instance. Ignores early Dispose calls

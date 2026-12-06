@@ -30,7 +30,7 @@ namespace DS4WindowsTests
         {
             var appearance = TestRepositoryFactory.CreateAppearanceSettingsService();
             var vm = new TrayIconViewModel(TestHost.GetService<DS4Windows.Processing.Abstractions.IControllerSlotQuery>(), TestHost.GetService<DS4Windows.Processing.Abstractions.IServiceLifecycle>(), new DS4Windows.Core.Profiles.ProfileList(new PathService()),
-                appearance, TestRepositoryFactory.CreateProfileRepository(), new EnvironmentService(), new PathService(), new DS4Windows.UI.Services.WpfUiDispatcher());
+                appearance, TestRepositoryFactory.CreateProfileRepository(), new EnvironmentService(), new PathService(), new ImmediateUiDispatcher());
 
             appearance.InvokeBatteryChanged(55);
 
