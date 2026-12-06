@@ -2,6 +2,7 @@
 using System.Windows;
 using DS4Windows.Core.Logging;
 using DS4Windows.Core.Utilities;
+using DS4Windows.UI.Services;
 
 namespace DS4Windows.UI
 {
@@ -20,12 +21,7 @@ namespace DS4Windows.UI
 
         private void TrayIconVM_RequestOpen(object? sender, EventArgs e)
         {
-            if (!showAppInTaskbar)
-            {
-                Show();
-            }
-
-            WindowState = WindowState.Normal;
+            RestoreAndActivateWindow();
         }
 
         private void MainDS4Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
@@ -145,12 +141,12 @@ namespace DS4Windows.UI
 
         private void NotifyIcon_TrayMouseDoubleClick(object sender, RoutedEventArgs e)
         {
-            if (!showAppInTaskbar)
-            {
-                Show();
-            }
+            RestoreAndActivateWindow();
+        }
 
-            WindowState = WindowState.Normal;
+        private void RestoreAndActivateWindow()
+        {
+            WindowActivationHelper.RestoreAndBringToFront(this, forceShow: !showAppInTaskbar);
         }
     }
 }

@@ -1,4 +1,4 @@
-Param(
+﻿Param(
     [switch]$WithV,
     [string]$Remote = 'origin',
     [string]$Repository = '',
@@ -11,6 +11,7 @@ Set-StrictMode -Version Latest
 
 
 $scriptDir = Split-Path -Path $MyInvocation.MyCommand.Definition -Parent
+. (Join-Path $scriptDir 'Clear-IdeBuildHooks.ps1')
 $repoRoot = (Resolve-Path -Path (Join-Path $scriptDir "..")).ProviderPath
 Set-Location $repoRoot
 

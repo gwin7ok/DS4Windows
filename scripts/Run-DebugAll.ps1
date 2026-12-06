@@ -1,4 +1,4 @@
-# Debug ALL の最小版: 本体のビルド -> テストのビルド -> テストの実行（Benchmark を除く）を、この順に行い、
+﻿# Debug ALL の最小版: 本体のビルド -> テストのビルド -> テストの実行（Benchmark を除く）を、この順に行い、
 # どれかが失敗したら、終了コード 1 を返す。
 # 警告はエラー扱い（TreatWarningsAsErrors）なので、ビルドの成功が「警告 0・エラー 0」を意味する。
 # 理由: DS4WindowsWPF.sln のビルドにはテストプロジェクトが含まれず、本体だけをビルドして
@@ -8,6 +8,7 @@ param(
 )
 
 Set-Location (Join-Path $PSScriptRoot '..')
+. (Join-Path $PSScriptRoot 'Clear-IdeBuildHooks.ps1')
 
 function Invoke-Step([string]$Name, [scriptblock]$Block) {
     Write-Host "[Run-DebugAll] $Name" -ForegroundColor Cyan

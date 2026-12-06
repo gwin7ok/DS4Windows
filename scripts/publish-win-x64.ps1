@@ -1,6 +1,8 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $OutputEncoding = [System.Text.UTF8Encoding]::new()
 [Console]::OutputEncoding = $OutputEncoding
+
+. (Join-Path $PSScriptRoot 'Clear-IdeBuildHooks.ps1')
 
 dotnet publish ./DS4Windows/DS4WinWPF.csproj `
     -c Release `

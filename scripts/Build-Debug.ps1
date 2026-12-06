@@ -12,6 +12,7 @@ param(
 )
 
 Set-Location (Join-Path $PSScriptRoot '..')
+. (Join-Path $PSScriptRoot 'Clear-IdeBuildHooks.ps1')
 
 $buildArgs = @(
     'build', './DS4Windows/DS4WinWPF.csproj',
