@@ -21,6 +21,7 @@ namespace DS4Windows.Processing
         private readonly IVirtualKBM handler;
         private readonly int controllerId;
         private readonly ITimer timer;
+        private readonly object _sync = new object();
         private int disposed;
         private volatile bool isRunning;
         // public exposure of configured interval
@@ -63,31 +64,41 @@ namespace DS4Windows.Processing
 
         private void TimerCallback(object? state)
         {
-            try
+            lock (_sync)
             {
-                _dispatcher.SendPress(device, kvpKey, nativeKey, useScanCode, handler);
+                if (disposed != 0 || !isRunning) return;
+                try
+                {
+                    _dispatcher.SendPress(device, kvpKey, nativeKey, useScanCode, handler);
+                }
+                catch { /* 失敗しても処理を続ける（呼び出し元に影響させない） */ }
             }
-            catch { /* 失敗しても処理を続ける（呼び出し元に影響させない） */ }
         }
 
         // Start repeating. If configured to send first immediate, this will issue a press immediately
         // and then begin periodic sends. Safe to call multiple times.
         public void Start()
         {
-            if (Interlocked.CompareExchange(ref disposed, 0, 0) == 1) return;
-            if (isRunning) return;
-
-            try
+            lock (_sync)
             {
-                if (DS4Windows.Core.Logging.AppLogger.IsTraceEnabled) DS4Windows.Core.Logging.AppLogger.LogTrace($"RepeatHelper.Start: id={this.GetHashCode()} device={device} kvpKey={kvpKey} controllerId={(controllerId>=0?controllerId:-1)}");
-                if (SendFirstImmediate)
+                if (disposed != 0 || isRunning) return;
+
+                try
                 {
-                    try { _dispatcher.SendPress(device, kvpKey, nativeKey, useScanCode, handler); } catch { /* 失敗しても処理を続ける（呼び出し元に影響させない） */ }
+                    if (DS4Windows.Core.Logging.AppLogger.IsTraceEnabled) DS4Windows.Core.Logging.AppLogger.LogTrace($"RepeatHelper.Start: id={this.GetHashCode()} device={device} kvpKey={kvpKey} controllerId={(controllerId>=0?controllerId:-1)}");
+                    isRunning = true;
+                    if (SendFirstImmediate)
+                    {
+                        try { _dispatcher.SendPress(device, kvpKey, nativeKey, useScanCode, handler); } catch { /* 失敗しても処理を続ける（呼び出し元に影響させない） */ }
+                    }
+                    timer.Change(TimeSpan.FromMilliseconds(IntervalMs), TimeSpan.FromMilliseconds(IntervalMs));
                 }
-                timer.Change(TimeSpan.FromMilliseconds(IntervalMs), TimeSpan.FromMilliseconds(IntervalMs));
-                isRunning = true;
+                catch
+                {
+                    isRunning = false;
+                    /* 失敗しても処理を続ける（呼び出し元に影響させない） */
+                }
             }
-            catch { /* 失敗しても処理を続ける（呼び出し元に影響させない） */ }
         }
 
         // Stop repeating. Safe to call multiple times. Does not dispose
@@ -95,30 +106,36 @@ namespace DS4Windows.Processing
         // NOTE: Release is no longer sent here; caller is responsible for sending KeyRelease.
         public void Stop()
         {
-            if (Interlocked.CompareExchange(ref disposed, 0, 0) == 1) return;
-            if (!isRunning) return;
-
-            try
+            lock (_sync)
             {
-                if (DS4Windows.Core.Logging.AppLogger.IsTraceEnabled) DS4Windows.Core.Logging.AppLogger.LogTrace($"RepeatHelper.Stop: id={this.GetHashCode()} device={device} kvpKey={kvpKey} controllerId={(controllerId>=0?controllerId:-1)}");
-                timer.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
-                isRunning = false;
+                if (disposed != 0 || !isRunning) return;
+
+                try
+                {
+                    if (DS4Windows.Core.Logging.AppLogger.IsTraceEnabled) DS4Windows.Core.Logging.AppLogger.LogTrace($"RepeatHelper.Stop: id={this.GetHashCode()} device={device} kvpKey={kvpKey} controllerId={(controllerId>=0?controllerId:-1)}");
+                    isRunning = false;
+                    timer.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+                }
+                catch { /* 失敗しても処理を続ける（呼び出し元に影響させない） */ }
             }
-            catch { /* 失敗しても処理を続ける（呼び出し元に影響させない） */ }
         }
 
         public void Dispose()
         {
-            if (Interlocked.Exchange(ref disposed, 1) == 1) return;
-            try
+            lock (_sync)
             {
-                if (DS4Windows.Core.Logging.AppLogger.IsTraceEnabled) DS4Windows.Core.Logging.AppLogger.LogTrace($"RepeatHelper.Dispose: id={this.GetHashCode()} device={device} kvpKey={kvpKey} controllerId={(controllerId>=0?controllerId:-1)}");
-                try { timer.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan); } catch { /* 失敗しても処理を続ける（呼び出し元に影響させない） */ }
-                try { timer.Dispose(); } catch { /* 後始末・解放の失敗は無視してよい（解放済み・切断済みでも続ける） */ }
+                if (disposed != 0) return;
+                disposed = 1;
+                isRunning = false;
+                try
+                {
+                    if (DS4Windows.Core.Logging.AppLogger.IsTraceEnabled) DS4Windows.Core.Logging.AppLogger.LogTrace($"RepeatHelper.Dispose: id={this.GetHashCode()} device={device} kvpKey={kvpKey} controllerId={(controllerId>=0?controllerId:-1)}");
+                    try { timer.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan); } catch { /* 失敗しても処理を続ける（呼び出し元に影響させない） */ }
+                    try { timer.Dispose(); } catch { /* 後始末・解放の失敗は無視してよい（解放済み・切断済みでも続ける） */ }
+                }
+                catch { /* 後始末・解放の失敗は無視してよい（解放済み・切断済みでも続ける） */ }
+                // Do NOT send release here; disposal should not implicitly generate key events.
             }
-            catch { /* 後始末・解放の失敗は無視してよい（解放済み・切断済みでも続ける） */ }
-            // Do NOT send release here; disposal should not implicitly generate key events.
-            isRunning = false;
         }
     }
 }
