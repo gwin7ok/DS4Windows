@@ -19,8 +19,8 @@ namespace DS4Windows.Processing.Actions
         }
 
         /// <summary>
-        /// 別名キー（Controls タブの <c>actionAlias</c>）。0 以外なら、ネイティブキーはこのキーから求める
-        /// （<c>GetRealEventKey(AliasKey)</c>。0 なら論理キーから）。SA タブは 0。
+        /// 別名キー（Controls タブの <c>actionAlias</c>）。<c>RefreshActionAlias</c> で <c>OutputKBMMapping.GetRealEventKey</c> により
+        /// 変換済みのネイティブキー。0 以外ならそのままネイティブキーとして使い（二重変換しない）、0 なら論理キーから求める。SA タブは 0。
         /// </summary>
         public uint AliasKey { get; }
 

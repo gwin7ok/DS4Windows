@@ -161,13 +161,16 @@ namespace DS4Windows.Processing.Actions
             catch { /* 失敗しても処理を続ける（呼び出し元に影響させない） */ }
         }
 
-        // SyntheticDispatcherService.ResolveNativeKey と同じ規則（対応表がない・例外のときは論理キーのまま）
+        // AliasKey（Controls タブの actionAlias）は RefreshActionAlias で OutputKBMMapping.GetRealEventKey 済みの
+        // ネイティブキーのためそのまま返す（二重変換しない）。0 のときだけ論理キーから対応表で解決する。
         private uint ResolveNativeKey()
         {
+            if (_aliasKey != 0) return _aliasKey;
+
             try
             {
                 var mapping = _profileSettings.OutputKBMMapping;
-                if (mapping != null) return mapping.GetRealEventKey(_aliasKey != 0 ? _aliasKey : _logicalKey);
+                if (mapping != null) return mapping.GetRealEventKey(_logicalKey);
             }
             catch { /* 失敗しても処理を続ける（呼び出し元に影響させない） */ }
 

@@ -427,9 +427,22 @@ namespace DS4Windows.Processing.Services.Slots
                 AppLogger.LogWarn($"ApplyProfile: Controller activation check failed: {ex}");
             }
 
-            // 後始末（掃除）の最後に、このプロファイルの束縛を組み立てて登録簿へ差し替える。
+            // 後始末（掃除）の最後に、現在の OutputKBMMapping で全コントロールの actionAlias を更新してから、
+            // このプロファイルの束縛を組み立てて登録簿へ差し替える。
             // 掃除の順序（ClearAllEntries → ClearForDevice → ClearDeviceState → PreallocateForProfileApply。対応するテスト）は変えない
+            RefreshActionAliases(device);
             PublishBindings(device);
+        }
+
+        private void RefreshActionAliases(int device)
+        {
+            if (_profileSettings.OutputKBMMapping == null) return;
+            var settings = _config.ds4settings[device];
+            if (settings == null) return;
+            for (int i = 0; i < settings.Count; i++)
+            {
+                _profileSettings.RefreshActionAlias(settings[i]);
+            }
         }
 
         // 移行のスイッチは削除した。ここで差し替える束縛は、プロファイルの全種別の束縛。OnProfileApplied（適用時の抑制の集合の消去）の接続は、Step7.1 で判断する（Step5 計画書 Q4）。
