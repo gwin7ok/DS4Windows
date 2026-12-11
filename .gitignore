@@ -351,3 +351,4 @@ desktop.ini
 
 
 scripts/audit/out/
+.mcp-trash/*
