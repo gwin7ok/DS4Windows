@@ -4,6 +4,12 @@ All notable changes to this project are recorded in this file.
 
 ## [Unreleased]
 
+## [4.4.3] - 2026-12-11
+
+### Fixed
+- Keyboard mapping: synchronized delayed key-repeat start and repeat timer callbacks with key release/stop paths so a late key-press event can no longer overtake key release and leave mapped keys stuck pressed (for example, stick-to-WASD bindings during prolonged play in browser games).
+- Keyboard mapping (FakerInput): stopped `KeyOutputAction` from mapping an already-translated `actionAlias` a second time—which caused keys whose HID usage ID collided with a Windows virtual key code to emit the wrong key (for example, `X` emitting `Esc`, and similarly for `E`, `F`, `J`, `Q`, `3`, etc.)—and refreshed all control key aliases against the active KBM mapping on profile apply.
+
 ## [4.4.2] - 2026-12-07
 
 ### Fixed
