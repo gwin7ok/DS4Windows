@@ -56,11 +56,58 @@ namespace DS4Windows.UI.ViewModels
         public MacroPlaybackOptions PlaybackOptions { get => playbackOptions; }
 
         private bool recording;
-        public bool Recording { get => recording; set => SetProperty(ref recording, value); }
+        public bool Recording
+        {
+            get => recording;
+            set
+            {
+                if (SetProperty(ref recording, value))
+                {
+                    UpdateRecordButtonText();
+                }
+            }
+        }
 
+        private string recordButtonText = "Record";
+        /// <summary>記録ボタンの表示文言。記録中は "Stop"、非記録中は "Record" または "Record Before {ステップ名}"。</summary>
+        public string RecordButtonText
+        {
+            get => recordButtonText;
+            private set => SetProperty(ref recordButtonText, value);
+        }
 
+        /// <summary>現在の記録状態と選択行に合わせて <see cref="RecordButtonText"/> を更新する。</summary>
+        public void UpdateRecordButtonText(bool showSelectedStep = true)
+        {
+            if (recording)
+            {
+                RecordButtonText = "Stop";
+            }
+            else if (showSelectedStep && macroStepIndex >= 0 && macroStepIndex < macroSteps.Count)
+            {
+                RecordButtonText = $"Record Before {macroSteps[macroStepIndex].Step.Name}";
+            }
+            else
+            {
+                RecordButtonText = "Record";
+            }
+        }
+
+        private bool recordMouseMovement;
         /// <summary>記録中に、ほかのウィンドウの上も含めて、マウスの移動とボタンを記録する。</summary>
-        public bool RecordMouseMovement { get; set; }
+        public bool RecordMouseMovement
+        {
+            get => recordMouseMovement;
+            set => SetProperty(ref recordMouseMovement, value);
+        }
+
+        private bool recordMoveBeforeClickOnly;
+        /// <summary>マウス移動の記録で、通常の移動は記録せずボタンの押下・離上の直前のみ移動を記録する。</summary>
+        public bool RecordMoveBeforeClickOnly
+        {
+            get => recordMoveBeforeClickOnly;
+            set => SetProperty(ref recordMoveBeforeClickOnly, value);
+        }
 
         /// <summary>記録する座標の基準。0＝画面の座標、1＝ポインターの下のウィンドウ内の座標（<see cref="MacroPointerMoveMode"/> と同じ番号）。</summary>
         public int PointerRecordModeIndex { get; set; }
@@ -82,6 +129,7 @@ namespace DS4Windows.UI.ViewModels
                 if (macroStepIndex == value) return;
                 macroStepIndex = value;
                 OnPropertyChanged(nameof(MacroStepIndex));
+                UpdateRecordButtonText();
                 MacroStepIndexChanged?.Invoke(this, EventArgs.Empty);
             }
         }

@@ -34,8 +34,8 @@ namespace DS4Windows.UI.Services
             remove => mouseHook.ButtonChanged -= value;
         }
 
-        public MacroPointerRecorder CreateRecorder(MacroPointerMoveMode mode)
-            => new MacroPointerRecorder(mode, windowSystem, Environment.ProcessId);
+        public MacroPointerRecorder CreateRecorder(MacroPointerMoveMode mode, bool onlyBeforeClick = false)
+            => new MacroPointerRecorder(mode, windowSystem, Environment.ProcessId, onlyBeforeClick);
 
         public bool Start() => mouseHook.Start();
 

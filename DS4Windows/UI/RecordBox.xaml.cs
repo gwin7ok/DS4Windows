@@ -112,7 +112,7 @@ namespace DS4Windows.UI
         {
             if (!recordBoxVM.Recording)
             {
-                recordBtn.Content = "Record";
+                recordBoxVM.UpdateRecordButtonText(showSelectedStep: false);
             }
         }
 

@@ -7,8 +7,8 @@ namespace DS4Windows.Processing.Macro
     /// マクロの記録で、マウスのポインターの移動とボタンの位置を、移動ステップの値へ変える部分（フックから切り離した純粋なロジック）。
     /// 次の決定に従う。
     /// <list type="bullet">
-    /// <item>移動は、前回の記録から <see cref="MinDistance"/> px 以上動き、かつ <see cref="MinIntervalMilliseconds"/> ms 以上経ったときだけ記録する。</item>
-    /// <item>ボタンの押下・離上の直前に、位置が記録済みの最後の位置と違えば、その位置の移動を先に入れる（クリック位置の取りこぼしを防ぐ）。</item>
+    /// <item>移動は、前回の記録から <see cref="MinDistance"/> px 以上動き、かつ <see cref="MinIntervalMilliseconds"/> ms 以上経ったときだけ記録する（<c>onlyBeforeClick</c> が true のときは移動イベントを記録しない）。</item>
+    /// <item>ボタンの押下・離上の直前に、位置が記録済みの最後の位置と違えば、その位置の移動を先に入れる（クリック位置の取りこぼしを防ぐ。<c>onlyBeforeClick</c> が true のときはこの押下・離上直前の移動のみ記録する）。</item>
     /// <item>DS4Windows 自身のウィンドウの上の操作は、記録しない（Stop ボタンなど。記録ボックスの上のボタンは、画面側の従来の記録が扱う）。</item>
     /// <item>ウィンドウ基準では、ポインターの下にあるウィンドウの外枠の左上を原点にする（クリックで前面になるため、再生時の前面ウィンドウと一致する）。</item>
     /// <item>移動ステップは、<see cref="MaxMoveSteps"/> 個まで。</item>
@@ -16,25 +16,27 @@ namespace DS4Windows.Processing.Macro
     /// </summary>
     public sealed class MacroPointerRecorder
     {
-        public const int MinDistance = 5;
-        public const long MinIntervalMilliseconds = 20;
+        public const int MinDistance = 20;
+        public const long MinIntervalMilliseconds = 100;
         public const int MaxMoveSteps = 2000;
 
         private readonly MacroPointerMoveMode _mode;
         private readonly IWindowSystem _windowSystem;
         private readonly int _ownProcessId;
+        private readonly bool _onlyBeforeClick;
 
         private bool _hasLast;
         private int _lastX;
         private int _lastY;
         private long _lastTime;
 
-        public MacroPointerRecorder(MacroPointerMoveMode mode, IWindowSystem windowSystem, int ownProcessId)
+        public MacroPointerRecorder(MacroPointerMoveMode mode, IWindowSystem windowSystem, int ownProcessId, bool onlyBeforeClick = false)
         {
             _mode = mode;
             ArgumentNullException.ThrowIfNull(windowSystem);
             _windowSystem = windowSystem;
             _ownProcessId = ownProcessId;
+            _onlyBeforeClick = onlyBeforeClick;
         }
 
         /// <summary>記録した移動ステップの数。</summary>
@@ -47,7 +49,7 @@ namespace DS4Windows.Processing.Macro
         public bool TryRecordMove(int x, int y, long timestampMilliseconds, out int macroValue)
         {
             macroValue = 0;
-            if (LimitReached) return false;
+            if (_onlyBeforeClick || LimitReached) return false;
 
             if (_hasLast)
             {

@@ -1150,6 +1150,9 @@ Disabled:
   <data name="RecordBox.RecordMouseMovement" xml:space="preserve">
     <value>Record mouse movement</value>
   </data>
+  <data name="RecordBox.RecordMoveBeforeClickOnly" xml:space="preserve">
+    <value>Before click only</value>
+  </data>
   <data name="RecordBox.MoveRecordLimitReached" xml:space="preserve">
     <value>Recording stopped: the number of mouse move steps reached the limit ({0}).</value>
   </data>

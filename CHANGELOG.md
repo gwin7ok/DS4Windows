@@ -4,6 +4,13 @@ All notable changes to this project are recorded in this file.
 
 ## [Unreleased]
 
+### Added
+- Macro recorder: added a "Before click only" option under "Record mouse movement" (enabled only when "Record mouse movement" is checked) that skips intermediate pointer moves and records a pointer move step immediately before mouse button press and release when the cursor position changed.
+
+### Changed
+- Macro recorder: increased mouse movement sampling thresholds from 20 ms / 5 px to 100 ms / 20 px to reduce excessive pointer move steps.
+- Macro recorder: unified the record button label to "Record" / "Stop" / "Record Before ..." from initial load via `RecordBoxViewModel.RecordButtonText`.
+
 ## [4.4.3] - 2026-12-11
 
 ### Fixed

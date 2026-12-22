@@ -199,5 +199,45 @@ namespace DS4WindowsTests
             Assert.False(vm.ControlsEnabled);
             Assert.Equal(new[] { nameof(RecordBoxViewModel.ControlsEnabled) }, changed);
         }
+
+        [Fact]
+        public void RecordButtonText_FollowsRecordingAndSelectionState()
+        {
+            var vm = CreateViewModel(2);
+
+            Assert.Equal("Record", vm.RecordButtonText);
+
+            vm.MacroStepIndex = 1;
+            Assert.Equal("Record Before K1", vm.RecordButtonText);
+
+            vm.UpdateRecordButtonText(showSelectedStep: false);
+            Assert.Equal("Record", vm.RecordButtonText);
+
+            vm.Recording = true;
+            Assert.Equal("Stop", vm.RecordButtonText);
+
+            vm.Recording = false;
+            Assert.Equal("Record Before K1", vm.RecordButtonText);
+
+            vm.MacroStepIndex = -1;
+            Assert.Equal("Record", vm.RecordButtonText);
+        }
+
+        [Fact]
+        public void RecordMouseMovementOptions_NotifyPropertyChanged()
+        {
+            var vm = CreateViewModel(1);
+            var changed = new System.Collections.Generic.List<string>();
+            vm.PropertyChanged += (s, e) => changed.Add(e.PropertyName);
+
+            vm.RecordMouseMovement = true;
+            vm.RecordMoveBeforeClickOnly = true;
+
+            Assert.True(vm.RecordMouseMovement);
+            Assert.True(vm.RecordMoveBeforeClickOnly);
+            Assert.Equal(
+                new[] { nameof(RecordBoxViewModel.RecordMouseMovement), nameof(RecordBoxViewModel.RecordMoveBeforeClickOnly) },
+                changed);
+        }
     }
 }

@@ -17,7 +17,6 @@ namespace DS4Windows.UI
             if (recording)
             {
                 recordBoxVM.SetMacroRecordingActive(true);
-                recordBtn.Content = "Stop";
                 if (recordBoxVM.MacroStepIndex == -1)
                 {
                     // Don't clear macro steps in RECORD button because nowadays there is a separate CLEAR button. RECORD btn without a selection appends new steps to existing macro sequence
@@ -40,7 +39,6 @@ namespace DS4Windows.UI
                 recordBoxVM.AppendIndex = -1;
                 StopMouseRecording();
                 ds4.Stop();
-                recordBtn.Content = "Record";
                 recordBoxVM.Sw.Stop();
 
                 recordBoxVM.ControlsEnabled = true;

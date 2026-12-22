@@ -12,8 +12,8 @@ namespace DS4WindowsTests
     {
         private const int OwnProcessId = 4242;
 
-        private static MacroPointerRecorder NewRecorder(MacroPointerMoveMode mode, RecordingWindowSystem window)
-            => new MacroPointerRecorder(mode, window, OwnProcessId);
+        private static MacroPointerRecorder NewRecorder(MacroPointerMoveMode mode, RecordingWindowSystem window, bool onlyBeforeClick = false)
+            => new MacroPointerRecorder(mode, window, OwnProcessId, onlyBeforeClick);
 
         private static MacroPointerMove Decode(int value)
         {
@@ -38,9 +38,9 @@ namespace DS4WindowsTests
             MacroPointerRecorder recorder = NewRecorder(MacroPointerMoveMode.Absolute, new RecordingWindowSystem());
             Assert.True(recorder.TryRecordMove(100, 100, 1000, out _));
 
-            Assert.False(recorder.TryRecordMove(103, 102, 1100, out _));     // 5 px 未満
-            Assert.False(recorder.TryRecordMove(200, 200, 1010, out _));     // 20 ms 未満
-            Assert.True(recorder.TryRecordMove(105, 100, 1020, out _));      // 5 px 以上、20 ms 以上
+            Assert.False(recorder.TryRecordMove(119, 110, 1200, out _));     // 20 px 未満
+            Assert.False(recorder.TryRecordMove(200, 200, 1099, out _));     // 100 ms 未満
+            Assert.True(recorder.TryRecordMove(120, 100, 1100, out _));      // 20 px 以上、100 ms 以上
             Assert.Equal(2, recorder.MoveCount);
         }
 
@@ -50,9 +50,9 @@ namespace DS4WindowsTests
             MacroPointerRecorder recorder = NewRecorder(MacroPointerMoveMode.Absolute, new RecordingWindowSystem());
             Assert.True(recorder.TryRecordMove(0, 0, 1000, out _));
 
-            Assert.False(recorder.TryRecordMove(3, 0, 1050, out _));
-            Assert.False(recorder.TryRecordMove(4, 0, 1100, out _));
-            Assert.True(recorder.TryRecordMove(5, 0, 1150, out _));
+            Assert.False(recorder.TryRecordMove(10, 0, 1150, out _));
+            Assert.False(recorder.TryRecordMove(19, 0, 1300, out _));
+            Assert.True(recorder.TryRecordMove(20, 0, 1450, out _));
         }
 
         [Fact]
@@ -127,7 +127,7 @@ namespace DS4WindowsTests
 
             for (int i = 0; i < MacroPointerRecorder.MaxMoveSteps; i++)
             {
-                Assert.True(recorder.TryRecordMove(i * 10, 0, 1000 + (i * 100L), out _), "i=" + i);
+                Assert.True(recorder.TryRecordMove(i * MacroPointerRecorder.MinDistance, 0, 1000 + (i * MacroPointerRecorder.MinIntervalMilliseconds), out _), "i=" + i);
             }
 
             Assert.True(recorder.LimitReached);
@@ -135,6 +135,34 @@ namespace DS4WindowsTests
             // ボタンは記録する（位置の移動だけ、入れない）
             Assert.True(recorder.TryBeginButton(1, 1, 9_999_999, out bool hasMove, out _));
             Assert.False(hasMove);
+        }
+
+        [Fact]
+        public void OnlyBeforeClick_SkipsRegularMoves_AndAddsMoveBeforeButtonDownAndUp()
+        {
+            MacroPointerRecorder recorder = NewRecorder(MacroPointerMoveMode.Absolute, new RecordingWindowSystem(), onlyBeforeClick: true);
+
+            // 通常の移動はどれだけ動かして時間が経っても記録しない
+            Assert.False(recorder.TryRecordMove(100, 100, 1000, out _));
+            Assert.False(recorder.TryRecordMove(500, 500, 2000, out _));
+            Assert.Equal(0, recorder.MoveCount);
+
+            // ボタン押下の直前に Move を追加する
+            Assert.True(recorder.TryBeginButton(300, 400, 2100, out bool downMove, out int downMoveValue));
+            Assert.True(downMove);
+            Assert.Equal(new MacroPointerMove(MacroPointerMoveMode.Absolute, 300, 400), Decode(downMoveValue));
+            Assert.Equal(1, recorder.MoveCount);
+
+            // 押下と同じ座標での離上は重複 Move を追加しない
+            Assert.True(recorder.TryBeginButton(300, 400, 2150, out bool samePosUpMove, out _));
+            Assert.False(samePosUpMove);
+            Assert.Equal(1, recorder.MoveCount);
+
+            // 別の座標へ移動して離上（ドラッグなど）した場合は離上直前にも Move を追加する
+            Assert.True(recorder.TryBeginButton(450, 500, 2200, out bool movedUpMove, out int upMoveValue));
+            Assert.True(movedUpMove);
+            Assert.Equal(new MacroPointerMove(MacroPointerMoveMode.Absolute, 450, 500), Decode(upMoveValue));
+            Assert.Equal(2, recorder.MoveCount);
         }
 
         [Theory]

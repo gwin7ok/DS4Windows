@@ -42,16 +42,6 @@ namespace DS4Windows.UI
 
             if (!recordBoxVM.Recording)
             {
-                if (recordBoxVM.MacroStepIndex >= 0)
-                {
-                    MacroStepItem item = recordBoxVM.MacroSteps[recordBoxVM.MacroStepIndex];
-                    recordBtn.Content = $"Record Before {item.Step.Name}";
-                }
-                else
-                {
-                    recordBtn.Content = "Record";
-                }
-
                 if (recordBoxVM.EditMacroIndex > -1)
                 {
                     UpdateDataRevertTemplate();

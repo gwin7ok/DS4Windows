@@ -59,7 +59,9 @@ namespace DS4Windows.UI
             if (!recordBoxVM.RecordMouseMovement) return;
 
             limitStopRequested = false;
-            pointerRecorder = mouseHook.CreateRecorder((DS4Windows.Processing.Macro.MacroPointerMoveMode)recordBoxVM.PointerRecordModeIndex);
+            pointerRecorder = mouseHook.CreateRecorder(
+                (DS4Windows.Processing.Macro.MacroPointerMoveMode)recordBoxVM.PointerRecordModeIndex,
+                recordBoxVM.RecordMoveBeforeClickOnly);
             mouseHook.PointerMoved += MouseHook_PointerMoved;
             mouseHook.ButtonChanged += MouseHook_ButtonChanged;
             if (!mouseHook.Start())
