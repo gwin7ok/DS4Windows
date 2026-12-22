@@ -58,19 +58,8 @@ namespace DS4Windows.UI.ViewModels.SpecialActions
         }
         public event EventHandler? ProgramIconChanged;
 
-        public string ProgramName
-        {
-            get
-            {
-                string temp = "";
-                if (!string.IsNullOrEmpty(filepath))
-                {
-                    temp = Path.GetFileNameWithoutExtension(filepath);
-                }
-
-                return temp;
-            }
-        }
+        /// <summary>表示用の実行対象ファイルパス（拡張子を含むフルパス）。</summary>
+        public string ProgramName => filepath ?? string.Empty;
         public event EventHandler? ProgramNameChanged;
 
         private readonly DS4Windows.UI.Abstractions.IDialogService dialogs;

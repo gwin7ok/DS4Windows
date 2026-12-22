@@ -10,6 +10,7 @@ All notable changes to this project are recorded in this file.
 ### Changed
 - Macro recorder: increased mouse movement sampling thresholds from 20 ms / 5 px to 100 ms / 20 px to reduce excessive pointer move steps.
 - Macro recorder: unified the record button label to "Record" / "Stop" / "Record Before ..." from initial load via `RecordBoxViewModel.RecordButtonText`.
+- Launch Program editor: display the selected executable's full path (including extension) with line wrapping instead of only the file name without extension.
 
 ## [4.4.3] - 2026-12-11
 

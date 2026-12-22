@@ -30,6 +30,7 @@ namespace DS4WindowsTests
             Assert.Contains(nameof(LaunchProgramViewModel.Filepath), names);
             Assert.Contains(nameof(LaunchProgramViewModel.ProgramName), names);
             Assert.Contains(nameof(LaunchProgramViewModel.ProgramIconPath), names);
+            Assert.Equal(@"C:\Tools\game.exe", vm.ProgramName);
         }
 
         [Fact]
