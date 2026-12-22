@@ -4,6 +4,8 @@ All notable changes to this project are recorded in this file.
 
 ## [Unreleased]
 
+## [4.5.0] - 2026-12-23
+
 ### Added
 - Macro recorder: added a "Before click only" option under "Record mouse movement" (enabled only when "Record mouse movement" is checked) that skips intermediate pointer moves and records a pointer move step immediately before mouse button press and release when the cursor position changed.
 
