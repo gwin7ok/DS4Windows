@@ -110,6 +110,7 @@ namespace DS4Windows.UI.ViewModels
             get => (int)_appearanceSettings.UseCurrentTheme;
             set
             {
+                if (value < 0 || !Enum.IsDefined(typeof(DS4Windows.Core.Settings.AppThemeChoice), (uint)value)) return;
                 int temp = (int)_appearanceSettings.UseCurrentTheme;
                 if (temp == value) return;
                 _appearanceSettings.UseCurrentTheme = (DS4Windows.Core.Settings.AppThemeChoice)value;

@@ -24,6 +24,8 @@ namespace DS4Windows.UI.Services
             [AppThemeChoice.Default] = "UI/Themes/DefaultTheme.xaml",
             [AppThemeChoice.Light] = "UI/Themes/DefaultTheme.xaml",
             [AppThemeChoice.Dark] = "UI/Themes/DarkTheme.xaml",
+            [AppThemeChoice.ModernLight] = "UI/Themes/ModernLightTheme.xaml",
+            [AppThemeChoice.ModernDark] = "UI/Themes/ModernDarkTheme.xaml",
         };
 
         private readonly BackingStore _store;
@@ -131,6 +133,8 @@ namespace DS4Windows.UI.Services
             if (Application.Current == null)
                 return;
 
+            WindowTitleBarThemeApplier.EnsureClassHandlerRegistered();
+
             if (themeChoice == AppThemeChoice.Default)
             {
                 Application.Current.Resources.MergedDictionaries.Clear();
@@ -139,6 +143,7 @@ namespace DS4Windows.UI.Services
                 // dark theme the default for many users). Choose Dark explicitly to use the dark theme.
                 ThemeLocs.TryGetValue(AppThemeChoice.Light, out string? loc);
                 Application.Current.Resources.MergedDictionaries.Add(new ResourceDictionary() { Source = new Uri(loc!, uriKind: UriKind.Relative) });   // 表は、どのテーマも必ず持つ
+                WindowTitleBarThemeApplier.ApplyTheme(themeChoice);
 
                 if (fireChanged)
                 {
@@ -149,6 +154,7 @@ namespace DS4Windows.UI.Services
             {
                 Application.Current.Resources.MergedDictionaries.Clear();
                 Application.Current.Resources.MergedDictionaries.Add(new ResourceDictionary() { Source = new Uri(loc, uriKind: UriKind.Relative) });
+                WindowTitleBarThemeApplier.ApplyTheme(themeChoice);
 
                 if (fireChanged)
                 {

@@ -2656,4 +2656,10 @@ Scan Code: Keys are interpreted differently. May be needed for certain games
   <data name="ProfileImportOverwriteTitle" xml:space="preserve">
     <value>Import Profile</value>
   </data>
+  <data name="ModernLight" xml:space="preserve">
+    <value>Modern Light</value>
+  </data>
+  <data name="ModernDark" xml:space="preserve">
+    <value>Modern Dark</value>
+  </data>
 </root>

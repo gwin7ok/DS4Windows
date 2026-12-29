@@ -42,6 +42,8 @@ namespace DS4WindowsTests
             if (System.Windows.Application.Current == null)
             {
                 adapter.ChangeTheme(AppThemeChoice.Dark);
+                adapter.ChangeTheme(AppThemeChoice.ModernLight);
+                adapter.ChangeTheme(AppThemeChoice.ModernDark);
                 adapter.ApplyLanguage("ja");
             }
             adapter.ThemeChanged += handler;

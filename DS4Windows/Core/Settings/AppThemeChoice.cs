@@ -24,6 +24,8 @@ namespace DS4Windows.Core.Settings
         Default,
         Light,
         Dark,
+        ModernLight,
+        ModernDark,
     }
 }
 

@@ -353,6 +353,8 @@
                                 <ComboBoxItem Content="{lex:Loc Default}"/>
                                 <ComboBoxItem Content="{lex:Loc Light}"/>
                                 <ComboBoxItem Content="{lex:Loc Dark}"/>
+                                <ComboBoxItem Content="{lex:Loc ModernLight}"/>
+                                <ComboBoxItem Content="{lex:Loc ModernDark}"/>
                             </ComboBox>
                         </StackPanel>
 
