@@ -53,18 +53,30 @@
             Inputs are restored to readable size by styles above. -->
     <DockPanel x:Name="fullPanel"
                Margin="4">
-        <StackPanel x:Name="extrasSidePanel"
-                    Visibility="{Binding DataContext.ShowMainPanels, RelativeSource={RelativeSource AncestorType=Window}, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}"
-                    Width="160"
-                    Orientation="Vertical"
-                    DockPanel.Dock="Right">
-            <StackPanel.Resources>
+        <DockPanel x:Name="extrasSidePanel"
+                   Visibility="{Binding DataContext.ShowMainPanels, RelativeSource={RelativeSource AncestorType=Window}, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}"
+                   Width="178"
+                   LastChildFill="False"
+                   DockPanel.Dock="Right">
+            <DockPanel.Resources>
                 <Thickness x:Key="spaceMargin"
                            Bottom="8"/>
-            </StackPanel.Resources>
+            </DockPanel.Resources>
+
+            <Button x:Name="closeBindingBtn"
+                    DockPanel.Dock="Bottom"
+                    Content="{lex:Loc Close}"
+                    IsCancel="True"
+                    FontSize="12"
+                    MinWidth="68"
+                    Padding="10,2"
+                    HorizontalAlignment="Right"
+                    Margin="0,8,0,2"
+                    Command="{Binding CloseWindowCommand, RelativeSource={RelativeSource AncestorType=Window}}"/>
 
             <GroupBox Header="{lex:Loc Extra}"
                       x:Name="extrasGB"
+                      DockPanel.Dock="Top"
                       Margin="0,16,0,0">
                 <StackPanel Orientation="Vertical"
                             Margin="2,0">
@@ -104,39 +116,78 @@
                             <CheckBox Content="{lex:Loc BindingWin.ChangeLight}"
                                       IsChecked="{Binding UseExtrasColor}"
                                       Margin="{StaticResource spaceMargin}"/>
-                            <StackPanel Orientation="Horizontal">
-                                <Label Content="R"/>
-                                <Slider Value="{Binding ExtrasColorR}"
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="26"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Label Grid.Row="0" Grid.Column="0" Content="R" VerticalAlignment="Center"/>
+                                <Slider x:Name="extrasColorRSlider"
+                                        Grid.Row="0" Grid.Column="1"
+                                        Value="{Binding ExtrasColorR}"
                                         Minimum="0"
                                         Maximum="255"
                                         ToolTip="{Binding ExtrasColorR}"
-                                        MinWidth="100"
+                                        MinWidth="80"
+                                        VerticalAlignment="Center"
                                         Background="{Binding ExtrasColorRString, FallbackValue=Red}"/>
-                            </StackPanel>
-                            <StackPanel Orientation="Horizontal">
-                                <Label Content="G"/>
-                                <Slider Value="{Binding ExtrasColorG}"
-                                        MinWidth="100"
+                                <TextBlock x:Name="extrasColorRValue"
+                                           Grid.Row="0" Grid.Column="2"
+                                           Text="{Binding ExtrasColorR}"
+                                           Foreground="{DynamicResource Modern.Text.Secondary}"
+                                           HorizontalAlignment="Right"
+                                           VerticalAlignment="Center"
+                                           Margin="4,0,0,0"/>
+
+                                <Label Grid.Row="1" Grid.Column="0" Content="G" VerticalAlignment="Center"/>
+                                <Slider x:Name="extrasColorGSlider"
+                                        Grid.Row="1" Grid.Column="1"
+                                        Value="{Binding ExtrasColorG}"
+                                        MinWidth="80"
                                         Minimum="0"
                                         Maximum="255"
                                         ToolTip="{Binding ExtrasColorG}"
+                                        VerticalAlignment="Center"
                                         Background="{Binding ExtrasColorGString, FallbackValue=Lime}"/>
-                            </StackPanel>
-                            <StackPanel Orientation="Horizontal">
-                                <Label Content="B"/>
-                                <Slider Value="{Binding ExtrasColorB}"
-                                        MinWidth="100"
+                                <TextBlock x:Name="extrasColorGValue"
+                                           Grid.Row="1" Grid.Column="2"
+                                           Text="{Binding ExtrasColorG}"
+                                           Foreground="{DynamicResource Modern.Text.Secondary}"
+                                           HorizontalAlignment="Right"
+                                           VerticalAlignment="Center"
+                                           Margin="4,0,0,0"/>
+
+                                <Label Grid.Row="2" Grid.Column="0" Content="B" VerticalAlignment="Center"/>
+                                <Slider x:Name="extrasColorBSlider"
+                                        Grid.Row="2" Grid.Column="1"
+                                        Value="{Binding ExtrasColorB}"
+                                        MinWidth="80"
                                         Minimum="0"
                                         Maximum="255"
                                         ToolTip="{Binding ExtrasColorB}"
+                                        VerticalAlignment="Center"
                                         Background="{Binding ExtrasColorBString, FallbackValue=Blue}"/>
-                            </StackPanel>
+                                <TextBlock x:Name="extrasColorBValue"
+                                           Grid.Row="2" Grid.Column="2"
+                                           Text="{Binding ExtrasColorB}"
+                                           Foreground="{DynamicResource Modern.Text.Secondary}"
+                                           HorizontalAlignment="Right"
+                                           VerticalAlignment="Center"
+                                           Margin="4,0,0,0"/>
+                            </Grid>
                             <Button x:Name="extrasColorChoosebtn"
                                     Width="20"
                                     Height="20"
+                                    Style="{DynamicResource ColorSwatchButtonStyle}"
                                     Background="{Binding ExtrasColorString}"
                                     HorizontalAlignment="Right"
-                                    Margin="0,10,10,0"
+                                    Margin="0,10,4,0"
                                     Click="ExtrasColorChoosebtn_Click"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal"
@@ -151,16 +202,17 @@
                             <CheckBox Content="{lex:Loc BindingWin.ChangeMouseSensitivity}"
                                       IsChecked="{Binding UseMouseSens}"
                                       Margin="{StaticResource spaceMargin}"/>
-                            <xctk:IntegerUpDown Value="{Binding MouseSens}"
+                            <xctk:IntegerUpDown x:Name="extrasMouseSensUD"
+                                                Value="{Binding MouseSens}"
                                                 MinWidth="50"
-                                                Height="20"
+                                                MinHeight="22"
                                                 Minimum="0"
                                                 Maximum="255"/>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
             </GroupBox>
-        </StackPanel>
+        </DockPanel>
         <DockPanel x:Name="mapBindingPanel"
                    Visibility="{Binding DataContext.ShowMainPanels, RelativeSource={RelativeSource AncestorType=Window}, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}"
                    DockPanel.Dock="Top">

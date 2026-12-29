@@ -1704,4 +1704,10 @@ Disabled:
   <data name="MainWindow_LightbarColorTip" xml:space="preserve">
     <value>クリックしてこのコントローラーのライトバー色を変更</value>
   </data>
+  <data name="AutoProfiles_EmptyGuide" xml:space="preserve">
+    <value>自動プロファイルはまだ登録されていません。上の「プログラムを追加」からアプリやゲームを登録すると、起動時にプロファイルを自動切替できます。</value>
+  </data>
+  <data name="RecordBox_EmptyGuide" xml:space="preserve">
+    <value>マクロ手順はまだありません。右側の「Record」でキー・マウス・コントローラー入力を記録するか、待ち時間・マウス移動を追加してください。</value>
+  </data>
 </root>

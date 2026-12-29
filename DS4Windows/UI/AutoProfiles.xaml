@@ -270,31 +270,54 @@
                 </Button>
                 <Button x:Name="hideUncheckedBtn" Content="{lex:Loc HideUnchecked}" Margin="20,0,0,0" Command="{Binding HideUncheckedCommand}" />
             </StackPanel>
-            <ListView x:Name="programListLV" PreviewMouseUp="ProgramListLV_PreviewMouseUp" ScrollViewer.HorizontalScrollBarVisibility="Visible" ScrollViewer.CanContentScroll="True" SelectedIndex="{Binding SelectedIndex}" SelectedItem="{Binding SelectedItem}" Margin="8,0,0,8">
-                <ListView.View>
-                    <GridView>
-                        <GridViewColumn Header="{lex:Loc MainWindow_ColName}" Width="200">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal">
-                                        <CheckBox IsChecked="{Binding Exists,Mode=OneWay}" IsEnabled="False" Margin="0,10,0,0" />
-                                        <Image Source="{Binding Path, Converter={x:Static localConverters:FileIconConverter.Instance}}" Width="30" Margin="0,0,10,0" />
-                                        <TextBlock Text="{Binding Filename}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <GridViewColumn Header="{lex:Loc Path}" Width="600" DisplayMemberBinding="{Binding Path}"/>
-                        <GridViewColumn Header="{lex:Loc MainWindow_ColWindowTitle}" Width="Auto" DisplayMemberBinding="{Binding Title}"/>
-                    </GridView>
-                </ListView.View>
-                <ListView.ContextMenu>
-                    <ContextMenu>
-                        <MenuItem Header="{lex:Loc MoveUp}" Name="MoveUp" Command="{Binding MoveUpCommand}"/>
-                        <MenuItem Header="{lex:Loc MoveDown}" Name="MoveDown" Command="{Binding MoveDownCommand}"/>
-                    </ContextMenu>
-                </ListView.ContextMenu>
-            </ListView>
+            <Grid Margin="8,0,0,8">
+                <ListView x:Name="programListLV" PreviewMouseUp="ProgramListLV_PreviewMouseUp" ScrollViewer.HorizontalScrollBarVisibility="Visible" ScrollViewer.CanContentScroll="True" SelectedIndex="{Binding SelectedIndex}" SelectedItem="{Binding SelectedItem}" Margin="0">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="{lex:Loc MainWindow_ColName}" Width="200">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <CheckBox IsChecked="{Binding Exists,Mode=OneWay}" IsEnabled="False" Margin="0,10,0,0" />
+                                            <Image Source="{Binding Path, Converter={x:Static localConverters:FileIconConverter.Instance}}" Width="30" Margin="0,0,10,0" />
+                                            <TextBlock Text="{Binding Filename}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{lex:Loc Path}" Width="600" DisplayMemberBinding="{Binding Path}"/>
+                            <GridViewColumn Header="{lex:Loc MainWindow_ColWindowTitle}" Width="Auto" DisplayMemberBinding="{Binding Title}"/>
+                        </GridView>
+                    </ListView.View>
+                    <ListView.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="{lex:Loc MoveUp}" Name="MoveUp" Command="{Binding MoveUpCommand}"/>
+                            <MenuItem Header="{lex:Loc MoveDown}" Name="MoveDown" Command="{Binding MoveDownCommand}"/>
+                        </ContextMenu>
+                    </ListView.ContextMenu>
+                </ListView>
+                <TextBlock x:Name="emptyAutoProfilesGuide"
+                           Text="{lex:Loc AutoProfiles_EmptyGuide}"
+                           Foreground="{DynamicResource Modern.Text.Secondary}"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           MaxWidth="420"
+                           Margin="24"
+                           IsHitTestVisible="False">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=programListLV, Path=Items.Count}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
         </DockPanel>
     </DockPanel>
 </UserControl>

@@ -209,5 +209,115 @@ namespace DS4WindowsTests
             Assert.Contains("ColorSwatchButtonStyle", XamlTestHelper.Attr(lightBtn, "Style") ?? string.Empty);
             Assert.Equal("{lex:Loc MainWindow_LightbarColorTip}", XamlTestHelper.Attr(lightBtn, "ToolTip"));
         }
+
+        [Fact]
+        public void AutoProfilesAndRecordBox_DefineClickThroughEmptyStateGuides()
+        {
+            XDocument autoProfiles = XamlTestHelper.Load("DS4Windows/UI/AutoProfiles.xaml");
+            if (autoProfiles != null)
+            {
+                XElement guide = XamlTestHelper.FindByName(autoProfiles, "emptyAutoProfilesGuide");
+                Assert.Equal("{lex:Loc AutoProfiles_EmptyGuide}", XamlTestHelper.Attr(guide, "Text"));
+                Assert.Equal("False", XamlTestHelper.Attr(guide, "IsHitTestVisible"));
+            }
+
+            XDocument recordBox = XamlTestHelper.Load("DS4Windows/UI/RecordBox.xaml");
+            if (recordBox != null)
+            {
+                XElement guide = XamlTestHelper.FindByName(recordBox, "emptyMacroGuide");
+                Assert.Equal("{lex:Loc RecordBox_EmptyGuide}", XamlTestHelper.Attr(guide, "Text"));
+                Assert.Equal("False", XamlTestHelper.Attr(guide, "IsHitTestVisible"));
+            }
+        }
+
+        [Fact]
+        public void LightbarAndBindingWindow_ShowRgbNumericReadoutsAndCloseButton()
+        {
+            XDocument lightbar = XamlTestHelper.Load("DS4Windows/UI/LightbarSettingsPanel.xaml");
+            if (lightbar != null)
+            {
+                foreach (string name in new[] { "mainColorRValue", "mainColorGValue", "mainColorBValue", "lowColorRValue", "lowColorGValue", "lowColorBValue" })
+                {
+                    XElement tb = XamlTestHelper.FindByName(lightbar, name);
+                    Assert.Equal("TextBlock", tb.Name.LocalName);
+                    Assert.Contains("Binding", XamlTestHelper.Attr(tb, "Text") ?? string.Empty);
+                }
+            }
+
+            XDocument binding = XamlTestHelper.Load("DS4Windows/UI/BindingWindow.xaml");
+            if (binding != null)
+            {
+                foreach (string name in new[] { "extrasColorRValue", "extrasColorGValue", "extrasColorBValue" })
+                {
+                    XElement tb = XamlTestHelper.FindByName(binding, name);
+                    Assert.Equal("TextBlock", tb.Name.LocalName);
+                    Assert.Contains("Binding", XamlTestHelper.Attr(tb, "Text") ?? string.Empty);
+                }
+
+                XElement closeBtn = XamlTestHelper.FindByName(binding, "closeBindingBtn");
+                Assert.Equal("True", XamlTestHelper.Attr(closeBtn, "IsCancel"));
+                Assert.Contains("CloseWindowCommand", XamlTestHelper.Attr(closeBtn, "Command") ?? string.Empty);
+
+                XElement mouseSens = XamlTestHelper.FindByName(binding, "extrasMouseSensUD");
+                Assert.Null(XamlTestHelper.Attr(mouseSens, "Height"));
+                Assert.Equal("22", XamlTestHelper.Attr(mouseSens, "MinHeight"));
+            }
+        }
+
+        [Fact]
+        public void RecordBox_EmptyGuide_TogglesBetweenZeroAndNonZeroSteps()
+        {
+            WpfPanelTestRunner.Run(() =>
+            {
+                var themeUri = new Uri("/DS4Windows;component/UI/Themes/ModernLightTheme.xaml", UriKind.Relative);
+                var themeDict = (System.Windows.ResourceDictionary)System.Windows.Application.LoadComponent(themeUri);
+                var merged = System.Windows.Application.Current!.Resources.MergedDictionaries;
+                merged.Add(themeDict);
+                try
+                {
+                    var settings = new DS4ControlSettings(DS4Controls.Cross);
+                    IEditorWindowFactory factory = TestHost.GetService<IEditorWindowFactory>();
+                    RecordBox box = factory.CreateRecordBox(0, settings, targetDevice: -1, showscan: true, repeatable: true, showPlaybackOptions: true);
+                    var guide = Assert.IsType<System.Windows.Controls.TextBlock>(box.FindName("emptyMacroGuide"));
+
+                    var win = new System.Windows.Window
+                    {
+                        Width = 600,
+                        Height = 400,
+                        Left = -20000,
+                        Top = -20000,
+                        ShowInTaskbar = false,
+                        ShowActivated = false,
+                        WindowStyle = System.Windows.WindowStyle.None,
+                        Content = box,
+                    };
+                    win.Show();
+                    try
+                    {
+                        win.UpdateLayout();
+                        Assert.Equal(System.Windows.Visibility.Visible, guide.Visibility);
+
+                        box.RecordBoxVM.AddMacroStep(new DS4Windows.Processing.Macro.MacroStep(
+                            300, "Wait 100ms",
+                            DS4Windows.Processing.Macro.MacroStep.StepType.Wait,
+                            DS4Windows.Processing.Macro.MacroStep.StepOutput.None));
+                        win.UpdateLayout();
+                        Assert.Equal(System.Windows.Visibility.Collapsed, guide.Visibility);
+
+                        box.RecordBoxVM.MacroSteps.Clear();
+                        win.UpdateLayout();
+                        Assert.Equal(System.Windows.Visibility.Visible, guide.Visibility);
+                    }
+                    finally
+                    {
+                        win.Close();
+                    }
+                }
+                finally
+                {
+                    merged.Remove(themeDict);
+                }
+            });
+        }
     }
 }

@@ -2671,4 +2671,10 @@ Scan Code: Keys are interpreted differently. May be needed for certain games
   <data name="MainWindow_LightbarColorTip" xml:space="preserve">
     <value>Click to customize this controller's lightbar color</value>
   </data>
+  <data name="AutoProfiles_EmptyGuide" xml:space="preserve">
+    <value>No auto-profile rules yet. Click "Add Programs" above to switch profiles automatically when an app or game launches.</value>
+  </data>
+  <data name="RecordBox_EmptyGuide" xml:space="preserve">
+    <value>No macro steps yet. Click "Record" on the right to capture keyboard, mouse, or controller inputs, or insert a Wait / Mouse Move step.</value>
+  </data>
 </root>
