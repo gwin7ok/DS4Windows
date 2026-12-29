@@ -279,6 +279,15 @@ namespace DS4Windows.UI.ViewModels
             }
         }
 
+        /// <summary>テーマ切替時に接続中コントローラー一覧の全アイコン表示を再通知する。</summary>
+        public void RefreshThemeIcons()
+        {
+            foreach (CompositeDeviceModel item in controllerCol)
+            {
+                item.NotifyThemeChanged();
+            }
+        }
+
         // Handle SelectedProfile change from special actions
         private void Global_SelectedProfileChanged(object? sender, SelectedProfileChangedEventArgs e)
         {

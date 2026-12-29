@@ -21,6 +21,6 @@
         </StackPanel>
 
         <mdxam:MarkdownScrollViewer Margin="0,8" Markdown="{Binding Markdown}"
-                                    ClickAction="OpenBrowser" MarkdownStyle="{StaticResource DocumentStyleGithubLike}" />
+                                    ClickAction="OpenBrowser" MarkdownStyle="{DynamicResource DocumentStyleGithubLike}" />
     </DockPanel>
 </Window>

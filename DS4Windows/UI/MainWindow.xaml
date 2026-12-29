@@ -44,7 +44,18 @@
                     </Button>
                     <Button x:Name="StartStopBtn" Margin="10,4,4,4" Content="{Binding StartStopText}" Command="{Binding ToggleServiceCommand}" Width="60" Padding="5,2" Foreground="{DynamicResource ForegroundBrush}" />
                 </StackPanel>
-                <Label x:Name="lastMsgLb" Content="{Binding Message}" ToolTip="{Binding Message}" Foreground="{Binding Color}" Margin="4,0,2,0" />
+                <Label x:Name="lastMsgLb" Content="{Binding Message}" ToolTip="{Binding Message}" Margin="4,0,2,0">
+                    <Label.Style>
+                        <Style TargetType="{x:Type Label}">
+                            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Warning}" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Label.Style>
+                </Label>
             </DockPanel>
         </StackPanel>
         <TabControl x:Name="mainTabCon" DockPanel.Dock="Top">
@@ -284,7 +295,7 @@
                                 <TextBlock Text="{lex:Loc HideXboxControllerTip}" TextWrapping="Wrap" MaxWidth="420" />
                             </CheckBox.ToolTip>
                         </CheckBox>
-                        <TextBlock x:Name="hideXboxHidHideMissingText" Text="{lex:Loc HideXboxHidHideMissing}" Foreground="Red" TextWrapping="Wrap" MaxWidth="420"
+                        <TextBlock x:Name="hideXboxHidHideMissingText" Text="{lex:Loc HideXboxHidHideMissing}" Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap" MaxWidth="420"
                               Margin="{StaticResource spaceMargin}" Visibility="{Binding ShowHidHideMissingNotice, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}" />
                         <CheckBox x:Name="swipeTouchCk" Content="{lex:Loc SwipeTouchpadToSwitchProfiles}" Margin="{StaticResource spaceMargin}"
                               IsChecked="{Binding SwipeTouchSwitchProfile}"

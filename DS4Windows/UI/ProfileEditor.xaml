@@ -360,11 +360,8 @@
                                Canvas.Left="0"
                                Canvas.Top="224"
                                Width="295"
-                               HorizontalContentAlignment="Left">
-                            <Label.Foreground>
-                                <SolidColorBrush Color="{DynamicResource {x:Static SystemColors.ControlColorKey}}"/>
-                            </Label.Foreground>
-                        </Label>
+                               HorizontalContentAlignment="Left"
+                               Foreground="WhiteSmoke" />
                         <!-- Phase9 UI 変更: Controls タブの全ての割り当てを Default に戻す（確認つき）。コントローラーの画像の右下 -->
                         <Button x:Name="resetAllControlsBtn"
                                 Content="{lex:Loc ResetAllControls}"
@@ -506,7 +503,7 @@
                                                                 <DataTrigger Binding="{Binding IsMissing}"
                                                                              Value="True">
                                                                     <Setter Property="Foreground"
-                                                                            Value="Gray"/>
+                                                                            Value="{DynamicResource DisabledForegroundBrush}"/>
                                                                 </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>

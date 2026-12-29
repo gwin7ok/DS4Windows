@@ -148,7 +148,7 @@ namespace DS4Windows.UI
             {
                 l2Slider.Value = inL2;
                 l2ValLbTrans.Y = Math.Min(outL2, Math.Max(0, 255)) / 255.0 * -70.0 + TRIG_LB_TRANSFORM_OFFSETY;
-                l2ValLbBrush.Color = outL2 >= 255 ? Colors.Green : (outL2 == 0 ? Colors.Red : ThemeForegroundColor());
+                l2ValLbBrush.Color = outL2 >= 255 ? ThemeBrushColor("Readings.Calibration", Colors.Green) : (outL2 == 0 ? ThemeBrushColor("Readings.AlertFill", Colors.Red) : ThemeForegroundColor());
                 l2InValLb.Content = inL2;
                 l2OutValLb.Content = outL2;
                 lastInL2 = inL2;
@@ -162,7 +162,7 @@ namespace DS4Windows.UI
             {
                 r2Slider.Value = inR2;
                 r2ValLbTrans.Y = Math.Min(outR2, Math.Max(0, 255)) / 255.0 * -70.0 + TRIG_LB_TRANSFORM_OFFSETY;
-                r2ValLbBrush.Color = outR2 >= 255 ? Colors.Green : (outR2 == 0 ? Colors.Red : ThemeForegroundColor());
+                r2ValLbBrush.Color = outR2 >= 255 ? ThemeBrushColor("Readings.Calibration", Colors.Green) : (outR2 == 0 ? ThemeBrushColor("Readings.AlertFill", Colors.Red) : ThemeForegroundColor());
                 r2InValLb.Content = inR2;
                 r2OutValLb.Content = outR2;
                 lastInR2 = inR2;
@@ -209,12 +209,12 @@ namespace DS4Windows.UI
 
                 if (latency > warnInterval)
                 {
-                    inpuDelayBackBrush.Color = Colors.Red;
+                    inpuDelayBackBrush.Color = ThemeBrushColor("Readings.AlertFill", Colors.Red);
                     inpuDelayForeBrush.Color = Colors.White;
                 }
                 else if (latency > (warnInterval * 0.5))
                 {
-                    inpuDelayBackBrush.Color = Colors.Yellow;
+                    inpuDelayBackBrush.Color = Color.FromRgb(0xF5, 0x9E, 0x0B);
                     inpuDelayForeBrush.Color = Colors.Black;
                 }
                 else

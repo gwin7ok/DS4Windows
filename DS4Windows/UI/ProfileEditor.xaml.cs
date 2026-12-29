@@ -448,6 +448,12 @@ namespace DS4Windows.UI
             backend.ResetGyroCalibration(calibrationDevice);
         }
 
+        /// <summary>テーマ切替時に内包する ControllerReadingsControl のブラシ色を再同期する。</summary>
+        public void RefreshThemeColors()
+        {
+            conReadingsUserCon.RefreshThemeColors();
+        }
+
         private void ExportActions()
         {
             specialActionsVM.PickAndExportActions();
