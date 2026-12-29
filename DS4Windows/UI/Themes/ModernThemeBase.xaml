@@ -117,7 +117,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="8,2"/>
+                Value="3,1"/>
         <Setter Property="HorizontalContentAlignment"
                 Value="Center"/>
         <Setter Property="VerticalContentAlignment"
@@ -198,7 +198,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="8,2"/>
+                Value="3,1"/>
         <Setter Property="HorizontalContentAlignment"
                 Value="Center"/>
         <Setter Property="VerticalContentAlignment"
@@ -273,7 +273,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="8,2"/>
+                Value="3,1"/>
         <Setter Property="HorizontalContentAlignment"
                 Value="Center"/>
         <Setter Property="VerticalContentAlignment"
@@ -2190,6 +2190,7 @@
                                 Background="Transparent"
                                 BorderBrush="{DynamicResource BorderBrush}"
                                 BorderThickness="0,0,0,1"
+                                Padding="2,2,2,0"
                                 Panel.ZIndex="1">
                             <TabPanel x:Name="HeaderPanel"
                                       IsItemsHost="True"
@@ -2249,10 +2250,10 @@
 
     <Style x:Key="TabItemStyle" TargetType="{x:Type TabItem}">
         <Setter Property="Foreground" Value="{DynamicResource Modern.Text.Secondary}"/>
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="BorderBrush" Value="Transparent"/>
-        <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="Padding" Value="10,4"/>
+        <Setter Property="Background" Value="{DynamicResource PaneGapBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1,1,1,0"/>
+        <Setter Property="Padding" Value="9,3"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="VerticalContentAlignment" Value="Stretch"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisualStyle}"/>
@@ -2262,9 +2263,11 @@
                     <Grid SnapsToDevicePixels="True">
                         <Border x:Name="MainBorder"
                                 Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="4,4,0,0"
                                 Padding="{TemplateBinding Padding}"
-                                Margin="0,0,2,0">
+                                Margin="0,2,3,0">
                             <ContentPresenter x:Name="ContentSite"
                                               VerticalAlignment="Center"
                                               HorizontalAlignment="Center"
@@ -2274,20 +2277,23 @@
                         <Border x:Name="SelectionIndicator"
                                 Height="2"
                                 VerticalAlignment="Bottom"
-                                Margin="4,0,6,0"
+                                Margin="1,0,4,0"
                                 CornerRadius="1"
                                 Background="Transparent"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="MainBorder" Property="Background" Value="{DynamicResource Modern.Surface.Hover}"/>
+                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{DynamicResource Modern.Control.BorderHover}"/>
                             <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter Property="Panel.ZIndex" Value="1"/>
                             <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
                             <Setter Property="FontWeight" Value="SemiBold"/>
-                            <Setter TargetName="MainBorder" Property="Background" Value="Transparent"/>
+                            <Setter TargetName="MainBorder" Property="Background" Value="{DynamicResource Modern.Surface.Card}"/>
+                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{DynamicResource Modern.Control.Border}"/>
+                            <Setter TargetName="MainBorder" Property="Margin" Value="0,1,3,-1"/>
                             <Setter TargetName="SelectionIndicator" Property="Background" Value="{DynamicResource AccentBrush}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
@@ -3257,7 +3263,7 @@
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="CaretBrush" Value="{DynamicResource ForegroundBrush}"/>
         <Setter Property="SelectionBrush" Value="{DynamicResource Modern.Selection.TextBackground}"/>
-        <Setter Property="Padding" Value="6,4"/>
+        <Setter Property="Padding" Value="4,0"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="WatermarkTemplate" Value="{StaticResource ModernWatermarkTemplate}"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
@@ -3645,7 +3651,7 @@
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="TextAlignment" Value="Right"/>
         <Setter Property="IsTabStop" Value="False"/>
-        <Setter Property="Padding" Value="4,2"/>
+        <Setter Property="Padding" Value="4,0"/>
         <Setter Property="WatermarkTemplate" Value="{StaticResource ModernWatermarkTemplate}"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -3699,7 +3705,7 @@
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="TextAlignment" Value="Right"/>
         <Setter Property="IsTabStop" Value="False"/>
-        <Setter Property="Padding" Value="4,2"/>
+        <Setter Property="Padding" Value="4,0"/>
         <Setter Property="WatermarkTemplate" Value="{StaticResource ModernWatermarkTemplate}"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -3753,7 +3759,7 @@
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="TextAlignment" Value="Right"/>
         <Setter Property="IsTabStop" Value="False"/>
-        <Setter Property="Padding" Value="4,2"/>
+        <Setter Property="Padding" Value="4,0"/>
         <Setter Property="WatermarkTemplate" Value="{StaticResource ModernWatermarkTemplate}"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -3807,7 +3813,7 @@
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="TextAlignment" Value="Right"/>
         <Setter Property="IsTabStop" Value="False"/>
-        <Setter Property="Padding" Value="4,2"/>
+        <Setter Property="Padding" Value="4,0"/>
         <Setter Property="WatermarkTemplate" Value="{StaticResource ModernWatermarkTemplate}"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -3861,7 +3867,7 @@
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="TextAlignment" Value="Right"/>
         <Setter Property="IsTabStop" Value="False"/>
-        <Setter Property="Padding" Value="4,2"/>
+        <Setter Property="Padding" Value="4,0"/>
         <Setter Property="WatermarkTemplate" Value="{StaticResource ModernWatermarkTemplate}"/>
         <Setter Property="Template">
             <Setter.Value>
