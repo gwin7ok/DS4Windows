@@ -18,6 +18,18 @@
         </Setter>
     </Style>
 
+    <!-- Shared Validation Error Template -->
+    <ControlTemplate x:Key="ModernValidationErrorTemplate">
+        <Grid SnapsToDevicePixels="True">
+            <AdornedElementPlaceholder x:Name="placeholder"/>
+            <Border BorderBrush="{DynamicResource WarningBrush}"
+                    BorderThickness="1.5"
+                    CornerRadius="4"
+                    Margin="-1"
+                    IsHitTestVisible="False"/>
+        </Grid>
+    </ControlTemplate>
+
     <!-- Window Style -->
     <Style x:Key="WindowStyle"
            TargetType="{x:Type Window}">
@@ -136,6 +148,8 @@
                 Value="Center"/>
         <Setter Property="FocusVisualStyle"
                 Value="{StaticResource ModernFocusVisualStyle}"/>
+        <Setter Property="Validation.ErrorTemplate"
+                Value="{StaticResource ModernValidationErrorTemplate}"/>
         <Setter Property="SnapsToDevicePixels"
                 Value="True"/>
         <Setter Property="Template">
@@ -191,6 +205,262 @@
                             <Setter TargetName="contentPresenter"
                                     Property="TextElement.Foreground"
                                     Value="{DynamicResource DisabledForegroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError"
+                     Value="True">
+                <Setter Property="ToolTip"
+                        Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)/ErrorContent}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Primary Commit Button Style (1 primary action per screen/dialog) -->
+    <Style x:Key="PrimaryButtonStyle"
+           TargetType="{x:Type Button}">
+        <Setter Property="Background"
+                Value="{DynamicResource AccentBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource Modern.Text.OnAccent}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource AccentBrush}"/>
+        <Setter Property="BorderThickness"
+                Value="1"/>
+        <Setter Property="FontWeight"
+                Value="SemiBold"/>
+        <Setter Property="Padding"
+                Value="8,1"/>
+        <Setter Property="HorizontalContentAlignment"
+                Value="Center"/>
+        <Setter Property="VerticalContentAlignment"
+                Value="Center"/>
+        <Setter Property="FocusVisualStyle"
+                Value="{StaticResource ModernFocusVisualStyle}"/>
+        <Setter Property="Validation.ErrorTemplate"
+                Value="{StaticResource ModernValidationErrorTemplate}"/>
+        <Setter Property="SnapsToDevicePixels"
+                Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter x:Name="contentPresenter"
+                                          Focusable="False"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Margin="{TemplateBinding Padding}"
+                                          RecognizesAccessKey="True"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsDefaulted"
+                                 Value="True">
+                            <Setter TargetName="border"
+                                    Property="BorderBrush"
+                                    Value="{DynamicResource Modern.Accent.FocusRing}"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver"
+                                 Value="True">
+                            <Setter TargetName="border"
+                                    Property="Background"
+                                    Value="{DynamicResource Modern.Accent.Hover}"/>
+                            <Setter TargetName="border"
+                                    Property="BorderBrush"
+                                    Value="{DynamicResource Modern.Accent.Hover}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed"
+                                 Value="True">
+                            <Setter TargetName="border"
+                                    Property="Background"
+                                    Value="{DynamicResource Modern.Accent.Pressed}"/>
+                            <Setter TargetName="border"
+                                    Property="BorderBrush"
+                                    Value="{DynamicResource Modern.Accent.Pressed}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled"
+                                 Value="False">
+                            <Setter TargetName="border"
+                                    Property="Background"
+                                    Value="{DynamicResource Modern.Surface.Disabled}"/>
+                            <Setter TargetName="border"
+                                    Property="BorderBrush"
+                                    Value="{DynamicResource Modern.Control.BorderDisabled}"/>
+                            <Setter TargetName="contentPresenter"
+                                    Property="TextElement.Foreground"
+                                    Value="{DynamicResource DisabledForegroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError"
+                     Value="True">
+                <Setter Property="ToolTip"
+                        Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)/ErrorContent}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Destructive Button Style (neutral at rest, WarningBrush accent on hover/press) -->
+    <Style x:Key="DestructiveButtonStyle"
+           TargetType="{x:Type Button}">
+        <Setter Property="Background"
+                Value="{DynamicResource SecondaryBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource ForegroundBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource Modern.Control.Border}"/>
+        <Setter Property="BorderThickness"
+                Value="1"/>
+        <Setter Property="Padding"
+                Value="6,1"/>
+        <Setter Property="HorizontalContentAlignment"
+                Value="Center"/>
+        <Setter Property="VerticalContentAlignment"
+                Value="Center"/>
+        <Setter Property="FocusVisualStyle"
+                Value="{StaticResource ModernFocusVisualStyle}"/>
+        <Setter Property="Validation.ErrorTemplate"
+                Value="{StaticResource ModernValidationErrorTemplate}"/>
+        <Setter Property="SnapsToDevicePixels"
+                Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter x:Name="contentPresenter"
+                                          Focusable="False"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Margin="{TemplateBinding Padding}"
+                                          RecognizesAccessKey="True"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver"
+                                 Value="True">
+                            <Setter TargetName="border"
+                                    Property="Background"
+                                    Value="{DynamicResource Modern.Surface.Hover}"/>
+                            <Setter TargetName="border"
+                                    Property="BorderBrush"
+                                    Value="{DynamicResource WarningBrush}"/>
+                            <Setter TargetName="contentPresenter"
+                                    Property="TextElement.Foreground"
+                                    Value="{DynamicResource WarningBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed"
+                                 Value="True">
+                            <Setter TargetName="border"
+                                    Property="Background"
+                                    Value="{DynamicResource Modern.Surface.Pressed}"/>
+                            <Setter TargetName="border"
+                                    Property="BorderBrush"
+                                    Value="{DynamicResource WarningBrush}"/>
+                            <Setter TargetName="contentPresenter"
+                                    Property="TextElement.Foreground"
+                                    Value="{DynamicResource WarningBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled"
+                                 Value="False">
+                            <Setter TargetName="border"
+                                    Property="Background"
+                                    Value="{DynamicResource Modern.Surface.Disabled}"/>
+                            <Setter TargetName="border"
+                                    Property="BorderBrush"
+                                    Value="{DynamicResource Modern.Control.BorderDisabled}"/>
+                            <Setter TargetName="contentPresenter"
+                                    Property="TextElement.Foreground"
+                                    Value="{DynamicResource DisabledForegroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError"
+                     Value="True">
+                <Setter Property="ToolTip"
+                        Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)/ErrorContent}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Color Swatch Button Style (preserves swatch Background on hover while signaling clickability) -->
+    <Style x:Key="ColorSwatchButtonStyle"
+           TargetType="{x:Type Button}">
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource Modern.Control.Border}"/>
+        <Setter Property="BorderThickness"
+                Value="1"/>
+        <Setter Property="Padding"
+                Value="0"/>
+        <Setter Property="Cursor"
+                Value="Hand"/>
+        <Setter Property="FocusVisualStyle"
+                Value="{StaticResource ModernFocusVisualStyle}"/>
+        <Setter Property="SnapsToDevicePixels"
+                Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid SnapsToDevicePixels="True">
+                        <Border x:Name="swatchBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter x:Name="contentPresenter"
+                                              Focusable="False"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              Margin="{TemplateBinding Padding}"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                        </Border>
+                        <Border x:Name="hoverRing"
+                                BorderBrush="Transparent"
+                                BorderThickness="2"
+                                CornerRadius="4"
+                                IsHitTestVisible="False"
+                                SnapsToDevicePixels="True"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver"
+                                 Value="True">
+                            <Setter TargetName="hoverRing"
+                                    Property="BorderBrush"
+                                    Value="{DynamicResource Modern.Accent.FocusRing}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed"
+                                 Value="True">
+                            <Setter TargetName="hoverRing"
+                                    Property="BorderBrush"
+                                    Value="{DynamicResource Modern.Accent.Pressed}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled"
+                                 Value="False">
+                            <Setter TargetName="swatchBorder"
+                                    Property="Opacity"
+                                    Value="0.45"/>
+                            <Setter TargetName="swatchBorder"
+                                    Property="BorderBrush"
+                                    Value="{DynamicResource Modern.Control.BorderDisabled}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -411,6 +681,8 @@
                 Value="16"/>
         <Setter Property="FocusVisualStyle"
                 Value="{StaticResource ModernFocusVisualStyle}"/>
+        <Setter Property="Validation.ErrorTemplate"
+                Value="{StaticResource ModernValidationErrorTemplate}"/>
         <Setter Property="SnapsToDevicePixels"
                 Value="True"/>
         <Setter Property="Template">
@@ -563,6 +835,13 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError"
+                     Value="True">
+                <Setter Property="ToolTip"
+                        Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)/ErrorContent}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <!-- RadioButton Style -->
@@ -586,6 +865,8 @@
                 Value="16"/>
         <Setter Property="FocusVisualStyle"
                 Value="{StaticResource ModernFocusVisualStyle}"/>
+        <Setter Property="Validation.ErrorTemplate"
+                Value="{StaticResource ModernValidationErrorTemplate}"/>
         <Setter Property="SnapsToDevicePixels"
                 Value="True"/>
         <Setter Property="Template">
@@ -713,6 +994,8 @@
                 Value="{DynamicResource Modern.Selection.TextBackground}"/>
         <Setter Property="VerticalContentAlignment"
                 Value="Center"/>
+        <Setter Property="Validation.ErrorTemplate"
+                Value="{StaticResource ModernValidationErrorTemplate}"/>
         <Setter Property="SnapsToDevicePixels"
                 Value="True"/>
         <Setter Property="Template">
@@ -767,6 +1050,11 @@
                 <Setter Property="Foreground"
                         Value="{DynamicResource DisabledForegroundBrush}"/>
             </Trigger>
+            <Trigger Property="Validation.HasError"
+                     Value="True">
+                <Setter Property="ToolTip"
+                        Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)/ErrorContent}"/>
+            </Trigger>
         </Style.Triggers>
     </Style>
 
@@ -789,6 +1077,8 @@
                 Value="{DynamicResource Modern.Selection.TextBackground}"/>
         <Setter Property="VerticalContentAlignment"
                 Value="Center"/>
+        <Setter Property="Validation.ErrorTemplate"
+                Value="{StaticResource ModernValidationErrorTemplate}"/>
         <Setter Property="SnapsToDevicePixels"
                 Value="True"/>
         <Setter Property="Template">
@@ -836,6 +1126,11 @@
                      Value="False">
                 <Setter Property="Foreground"
                         Value="{DynamicResource DisabledForegroundBrush}"/>
+            </Trigger>
+            <Trigger Property="Validation.HasError"
+                     Value="True">
+                <Setter Property="ToolTip"
+                        Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)/ErrorContent}"/>
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -2422,6 +2717,7 @@
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
         <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisualStyle}"/>
+        <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ModernValidationErrorTemplate}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ComboBox}">
@@ -2501,6 +2797,11 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError" Value="True">
+                <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)/ErrorContent}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="ComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}">
@@ -2768,6 +3069,7 @@
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
         <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+        <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ModernValidationErrorTemplate}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListView}">
@@ -2791,6 +3093,11 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError" Value="True">
+                <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)/ErrorContent}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="ListViewItemStyle" TargetType="{x:Type ListViewItem}">
@@ -3699,6 +4006,7 @@
         <Setter Property="TextAlignment" Value="Right"/>
         <Setter Property="IsTabStop" Value="False"/>
         <Setter Property="Padding" Value="2,0"/>
+        <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ModernValidationErrorTemplate}"/>
         <Setter Property="WatermarkTemplate" Value="{StaticResource ModernWatermarkTemplate}"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -3741,6 +4049,11 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError" Value="True">
+                <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)/ErrorContent}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="DoubleUpDownStyle" TargetType="{x:Type xctk:DoubleUpDown}">
@@ -3753,6 +4066,7 @@
         <Setter Property="TextAlignment" Value="Right"/>
         <Setter Property="IsTabStop" Value="False"/>
         <Setter Property="Padding" Value="2,0"/>
+        <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ModernValidationErrorTemplate}"/>
         <Setter Property="WatermarkTemplate" Value="{StaticResource ModernWatermarkTemplate}"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -3795,6 +4109,11 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError" Value="True">
+                <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)/ErrorContent}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="DecimalUpDownStyle" TargetType="{x:Type xctk:DecimalUpDown}">
@@ -3807,6 +4126,7 @@
         <Setter Property="TextAlignment" Value="Right"/>
         <Setter Property="IsTabStop" Value="False"/>
         <Setter Property="Padding" Value="2,0"/>
+        <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ModernValidationErrorTemplate}"/>
         <Setter Property="WatermarkTemplate" Value="{StaticResource ModernWatermarkTemplate}"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -3849,6 +4169,11 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError" Value="True">
+                <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)/ErrorContent}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="SByteUpDownStyle" TargetType="{x:Type xctk:SByteUpDown}">
@@ -3861,6 +4186,7 @@
         <Setter Property="TextAlignment" Value="Right"/>
         <Setter Property="IsTabStop" Value="False"/>
         <Setter Property="Padding" Value="2,0"/>
+        <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ModernValidationErrorTemplate}"/>
         <Setter Property="WatermarkTemplate" Value="{StaticResource ModernWatermarkTemplate}"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -3903,6 +4229,11 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError" Value="True">
+                <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)/ErrorContent}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="UIntegerUpDownStyle" TargetType="{x:Type xctk:UIntegerUpDown}">
@@ -3915,6 +4246,7 @@
         <Setter Property="TextAlignment" Value="Right"/>
         <Setter Property="IsTabStop" Value="False"/>
         <Setter Property="Padding" Value="2,0"/>
+        <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ModernValidationErrorTemplate}"/>
         <Setter Property="WatermarkTemplate" Value="{StaticResource ModernWatermarkTemplate}"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -3957,6 +4289,11 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError" Value="True">
+                <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)/ErrorContent}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="ColorCanvasStyle" TargetType="{x:Type xctk:ColorCanvas}">
