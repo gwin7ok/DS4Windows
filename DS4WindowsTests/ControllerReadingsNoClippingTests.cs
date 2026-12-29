@@ -161,7 +161,12 @@ namespace DS4WindowsTests
 
             XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
             XDocument theme = XDocument.Load(SourceFileLocator.Find("DS4Windows/UI/Themes/DefaultTheme.xaml"));
-            XElement styleElement = theme.Root.Elements().First(e => (string)e.Attribute(x + "Key") == key.Groups[1].Value);
+            XElement styleElement = theme.Root.Elements().FirstOrDefault(e => (string)e.Attribute(x + "Key") == key.Groups[1].Value);
+            if (styleElement == null)
+            {
+                XDocument baseTheme = XDocument.Load(SourceFileLocator.Find("DS4Windows/UI/Themes/ModernThemeBase.xaml"));
+                styleElement = baseTheme.Root.Elements().First(e => (string)e.Attribute(x + "Key") == key.Groups[1].Value);
+            }
             return (string)styleElement.Elements().First(e => (string)e.Attribute("Property") == name).Attribute("Value");
         }
 

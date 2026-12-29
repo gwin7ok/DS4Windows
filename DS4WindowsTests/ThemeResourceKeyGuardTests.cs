@@ -43,6 +43,8 @@ namespace DS4WindowsTests
         }
 
         [Theory]
+        [InlineData("DS4Windows/UI/Themes/DefaultTheme.xaml")]
+        [InlineData("DS4Windows/UI/Themes/DarkTheme.xaml")]
         [InlineData("DS4Windows/UI/Themes/ModernLightTheme.xaml")]
         [InlineData("DS4Windows/UI/Themes/ModernDarkTheme.xaml")]
         public void ModernTheme_HasNoKeyCollisionWithBase(string themePath)

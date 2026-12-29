@@ -27,13 +27,29 @@ namespace DS4WindowsTests
         private const string ModernDarkPath = "DS4Windows/UI/Themes/ModernDarkTheme.xaml";
         private const string ModernBasePath = "DS4Windows/UI/Themes/ModernThemeBase.xaml";
 
-        private static Dictionary<string, string> GetNumberSizeStyles(XElement root) =>
-            root.Elements().Where(e => e.Name.LocalName == "Style")
+        private static Dictionary<string, string> GetNumberSizeStyles(XElement root)
+        {
+            Dictionary<string, string> direct = root.Elements().Where(e => e.Name.LocalName == "Style")
                 .Where(e => ((string)e.Attribute(Xaml + "Key") ?? "").StartsWith("ReadingValueLabel", StringComparison.Ordinal)
                          || ((string)e.Attribute(Xaml + "Key") ?? "").StartsWith("NumberInput", StringComparison.Ordinal))
                 .ToDictionary(e => (string)e.Attribute(Xaml + "Key"),
                     e => string.Join(";", e.Elements().Where(c => c.Name.LocalName == "Setter")
                         .Select(c => (string)c.Attribute("Property") + "=" + (string)c.Attribute("Value"))));
+            if (direct.Count > 0) return direct;
+
+            // MergedDictionaries で共通ベース（ModernThemeBase.xaml）を取り込んでいる場合はマージ先から取得する
+            foreach (XElement merged in root.Descendants().Where(e => e.Name.LocalName == "ResourceDictionary" && e.Attribute("Source") != null))
+            {
+                string source = (string)merged.Attribute("Source");
+                if (source.EndsWith("ModernThemeBase.xaml", StringComparison.OrdinalIgnoreCase))
+                {
+                    XElement baseRoot = Load(ModernBasePath);
+                    if (baseRoot != null) return GetNumberSizeStyles(baseRoot);
+                }
+            }
+
+            return direct;
+        }
 
         [Fact]
         public void ModernThemeBrushKeys_AreSymmetric_AndCoverAllDefaultThemeKeys()
@@ -319,15 +335,8 @@ namespace DS4WindowsTests
             XElement light = Load(DefaultPath);
             if (dark == null || light == null) return;
 
-            Dictionary<string, string> Sizes(XElement root) => root.Elements().Where(e => e.Name.LocalName == "Style")
-                .Where(e => ((string)e.Attribute(Xaml + "Key") ?? "").StartsWith("ReadingValueLabel", StringComparison.Ordinal)
-                         || ((string)e.Attribute(Xaml + "Key") ?? "").StartsWith("NumberInput", StringComparison.Ordinal))
-                .ToDictionary(e => (string)e.Attribute(Xaml + "Key"),
-                    e => string.Join(";", e.Elements().Where(c => c.Name.LocalName == "Setter")
-                        .Select(c => (string)c.Attribute("Property") + "=" + (string)c.Attribute("Value"))));
-
-            Dictionary<string, string> d = Sizes(dark);
-            Dictionary<string, string> l = Sizes(light);
+            Dictionary<string, string> d = GetNumberSizeStyles(dark);
+            Dictionary<string, string> l = GetNumberSizeStyles(light);
             Assert.NotEmpty(d);
             Assert.Equal(d.OrderBy(x => x.Key), l.OrderBy(x => x.Key));
         }
