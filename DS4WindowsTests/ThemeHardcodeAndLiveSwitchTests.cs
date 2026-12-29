@@ -57,6 +57,11 @@ namespace DS4WindowsTests
             Assert.NotEmpty(profileEditorXaml);
             Assert.DoesNotContain("SystemColors.ControlColorKey", profileEditorXaml, StringComparison.Ordinal);
             Assert.DoesNotContain("Value=\"Gray\"", profileEditorXaml, StringComparison.Ordinal);
+            Assert.DoesNotContain("Foreground=\"WhiteSmoke\"", profileEditorXaml, StringComparison.Ordinal);
+
+            string bindingWindowXaml = SourceText.Read("DS4Windows/UI/BindingWindow.xaml") ?? string.Empty;
+            Assert.NotEmpty(bindingWindowXaml);
+            Assert.Contains("{DynamicResource BindingWindowBackground}", bindingWindowXaml, StringComparison.Ordinal);
         }
 
         [Fact]

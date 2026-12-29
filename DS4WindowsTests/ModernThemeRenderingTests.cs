@@ -4,6 +4,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
+using System.Windows.Media;
+using DS4Windows.UI.Converters;
 using Xceed.Wpf.Toolkit;
 using Xceed.Wpf.Toolkit.Chromes;
 using Xunit;
@@ -252,6 +254,60 @@ namespace DS4WindowsTests
                 Style windowStyle = Assert.IsType<Style>(dict["WindowStyle"]);
                 Setter? formattingSetter = FindSetter(windowStyle, System.Windows.Media.TextOptions.TextFormattingModeProperty);
                 Assert.Null(formattingSetter);
+            });
+        }
+
+        [Theory]
+        [InlineData(12.0, 2.0, 24.0)]
+        [InlineData(12.0, 1.5, 18.0)]
+        [InlineData(16.0, 2.0, 32.0)]
+        [InlineData(16.0, 1.25, 20.0)]
+        [InlineData(16.0, 0.85, 13.6)]
+        public void ScaledMessageFontSize_ComputesProportionalSizes(double baseSize, double factor, double expected)
+        {
+            Assert.Equal(expected, ScaledMessageFontSizeExtension.Compute(baseSize, factor));
+        }
+
+        [Theory]
+        [InlineData("DefaultTheme")]
+        [InlineData("DarkTheme")]
+        [InlineData("ModernLightTheme")]
+        [InlineData("ModernDarkTheme")]
+        public void DocumentStyleGithubLike_UsesSystemMessageFontAndSize(string theme)
+        {
+            WpfPanelTestRunner.Run(() =>
+            {
+                ResourceDictionary dict = LoadThemeDictionary(theme);
+                Style docStyle = Assert.IsType<Style>(dict["DocumentStyleGithubLike"]);
+                var doc = new FlowDocument { Style = docStyle };
+
+                Assert.Equal(SystemFonts.MessageFontFamily, doc.FontFamily);
+                Assert.Equal(SystemFonts.MessageFontSize, doc.FontSize);
+            });
+        }
+
+        [Fact]
+        public void LightAndModernLight_AlignControllerAndBindingCanvasBackgrounds()
+        {
+            WpfPanelTestRunner.Run(() =>
+            {
+                ResourceDictionary light = LoadThemeDictionary("DefaultTheme");
+                SolidColorBrush lightCtrl = Assert.IsType<SolidColorBrush>(light["ControllerCanvasBackground"]);
+                SolidColorBrush lightWin = Assert.IsType<SolidColorBrush>(light["BindingWindowBackground"]);
+                Assert.Equal(SystemColors.WindowColor, lightCtrl.Color);
+                Assert.Equal(SystemColors.WindowColor, lightWin.Color);
+
+                ResourceDictionary modernLight = LoadThemeDictionary("ModernLightTheme");
+                SolidColorBrush mlCtrl = Assert.IsType<SolidColorBrush>(modernLight["ControllerCanvasBackground"]);
+                SolidColorBrush mlCanvas = Assert.IsType<SolidColorBrush>(modernLight["BindingCanvasBackground"]);
+                SolidColorBrush mlWin = Assert.IsType<SolidColorBrush>(modernLight["BindingWindowBackground"]);
+                Assert.Equal(mlCanvas.Color, mlCtrl.Color);
+                Assert.Equal(mlCanvas.Color, mlWin.Color);
+
+                ResourceDictionary modernDark = LoadThemeDictionary("ModernDarkTheme");
+                SolidColorBrush mdBg = Assert.IsType<SolidColorBrush>(modernDark["BackgroundBrush"]);
+                SolidColorBrush mdWin = Assert.IsType<SolidColorBrush>(modernDark["BindingWindowBackground"]);
+                Assert.Equal(mdBg.Color, mdWin.Color);
             });
         }
 

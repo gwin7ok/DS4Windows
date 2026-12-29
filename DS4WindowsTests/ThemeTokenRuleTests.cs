@@ -124,6 +124,7 @@ namespace DS4WindowsTests
             (string Fg, string Bg)[] textPairs =
             {
                 ("ForegroundBrush", "BackgroundBrush"),
+                ("ForegroundBrush", "BindingWindowBackground"),
                 ("ForegroundBrush", "Modern.Surface.Card"),
                 ("ForegroundBrush", "ControlBrush"),
                 ("ForegroundBrush", "SecondaryBrush"),
@@ -147,6 +148,7 @@ namespace DS4WindowsTests
             (string Fg, string Bg)[] borderPairs =
             {
                 ("Modern.Control.Border", "BackgroundBrush"),
+                ("Modern.Control.Border", "BindingWindowBackground"),
                 ("Modern.Control.Border", "ControlBrush"),
                 ("Modern.Control.BorderHover", "ControlBrush"),
                 ("Modern.Accent.FocusRing", "ControlBrush"),

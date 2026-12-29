@@ -21,8 +21,9 @@
     <SolidColorBrush x:Key="LinkHoverBrush" Color="#FF1D4ED8"/>
     <SolidColorBrush x:Key="WarningBrush" Color="#FFC62828"/>
     <SolidColorBrush x:Key="OutputSelectedBrush" Color="#FF6EE7B7"/>
-    <SolidColorBrush x:Key="ControllerCanvasBackground" Color="#FF525D73"/>
+    <SolidColorBrush x:Key="ControllerCanvasBackground" Color="#FFF1F3FB"/>
     <SolidColorBrush x:Key="BindingCanvasBackground" Color="#FFF1F3FB"/>
+    <SolidColorBrush x:Key="BindingWindowBackground" Color="#FFF1F3FB"/>
     <SolidColorBrush x:Key="ScrollBar.Static.Thumb" Color="#FFA3AABF"/>
     <SolidColorBrush x:Key="ScrollBar.MouseOver.Background" Color="#FFE6E8F0"/>
     <SolidColorBrush x:Key="ScrollBar.MouseOver.Border" Color="#FFC3C6D7"/>

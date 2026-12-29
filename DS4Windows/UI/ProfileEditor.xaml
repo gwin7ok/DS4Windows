@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="DS4Windows.UI.ProfileEditor"
+<UserControl x:Class="DS4Windows.UI.ProfileEditor"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -361,7 +361,7 @@
                                Canvas.Top="224"
                                Width="295"
                                HorizontalContentAlignment="Left"
-                               Foreground="WhiteSmoke" />
+                               Foreground="{DynamicResource ForegroundBrush}" />
                         <!-- Phase9 UI 変更: Controls タブの全ての割り当てを Default に戻す（確認つき）。コントローラーの画像の右下 -->
                         <Button x:Name="resetAllControlsBtn"
                                 Content="{lex:Loc ResetAllControls}"

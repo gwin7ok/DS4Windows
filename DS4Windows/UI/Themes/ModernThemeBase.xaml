@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+                    xmlns:localConverters="clr-namespace:DS4Windows.UI.Converters"
                     xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit">
     <!-- Shared FocusVisualStyle -->
     <Style x:Key="ModernFocusVisualStyle">
@@ -1916,13 +1917,13 @@
         <Setter Property="Background"
                 Value="{DynamicResource BackgroundBrush}"/>
         <Setter Property="FontFamily"
-                Value="Segoe UI, Yu Gothic UI, Meiryo"/>
+                Value="{x:Static SystemFonts.MessageFontFamily}"/>
         <Setter Property="TextAlignment"
                 Value="Left"/>
         <Setter Property="PagePadding"
                 Value="0"/>
         <Setter Property="FontSize"
-                Value="14"/>
+                Value="{x:Static SystemFonts.MessageFontSize}"/>
 
         <Style.Resources>
             <Style TargetType="Section">
@@ -1966,7 +1967,7 @@
                         <Setter Property="Foreground"
                                 Value="{DynamicResource Template.Document.Heading}"/>
                         <Setter Property="FontSize"
-                                Value="28"/>
+                                Value="{localConverters:ScaledMessageFontSize 2.0}"/>
                         <Setter Property="FontWeight"
                                 Value="UltraBold"/>
                     </Trigger>
@@ -1978,7 +1979,7 @@
                         <Setter Property="Foreground"
                                 Value="{DynamicResource Template.Document.Heading}"/>
                         <Setter Property="FontSize"
-                                Value="21"/>
+                                Value="{localConverters:ScaledMessageFontSize 1.5}"/>
                         <Setter Property="FontWeight"
                                 Value="Bold"/>
                     </Trigger>
@@ -1990,7 +1991,7 @@
                         <Setter Property="Foreground"
                                 Value="{DynamicResource Template.Document.Heading}"/>
                         <Setter Property="FontSize"
-                                Value="17.5"/>
+                                Value="{localConverters:ScaledMessageFontSize 1.25}"/>
                         <Setter Property="FontWeight"
                                 Value="Bold"/>
                     </Trigger>
@@ -2002,7 +2003,7 @@
                         <Setter Property="Foreground"
                                 Value="{DynamicResource Template.Document.Heading}"/>
                         <Setter Property="FontSize"
-                                Value="14"/>
+                                Value="{x:Static SystemFonts.MessageFontSize}"/>
                         <Setter Property="FontWeight"
                                 Value="Bold"/>
                     </Trigger>
@@ -2012,7 +2013,7 @@
                         <Setter Property="FontFamily"
                                 Value="Courier New"/>
                         <Setter Property="FontSize"
-                                Value="11.9"/>
+                                Value="{localConverters:ScaledMessageFontSize 0.85}"/>
                         <Setter Property="Background"
                                 Value="{DynamicResource Template.Document.CodeBackground}"/>
                         <Setter Property="Foreground"
@@ -2044,7 +2045,7 @@
                         <Setter Property="FontFamily"
                                 Value="Courier New"/>
                         <Setter Property="FontSize"
-                                Value="11.9"/>
+                                Value="{localConverters:ScaledMessageFontSize 0.85}"/>
                         <Setter Property="Background"
                                 Value="{DynamicResource Template.Document.InlineCodeBackground}"/>
                     </Trigger>
@@ -2058,7 +2059,7 @@
                         <Setter Property="FontFamily"
                                 Value="Courier New"/>
                         <Setter Property="FontSize"
-                                Value="11.9"/>
+                                Value="{localConverters:ScaledMessageFontSize 0.85}"/>
                         <Setter Property="Background"
                                 Value="{DynamicResource Template.Document.InlineCodeBackground}"/>
                     </Trigger>
