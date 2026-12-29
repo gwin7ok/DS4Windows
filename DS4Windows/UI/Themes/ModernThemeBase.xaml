@@ -28,10 +28,6 @@
                 Value="{DynamicResource BackgroundBrush}"/>
         <Setter Property="Foreground"
                 Value="{DynamicResource ForegroundBrush}"/>
-        <Setter Property="TextOptions.TextFormattingMode"
-                Value="Display"/>
-        <Setter Property="UseLayoutRounding"
-                Value="True"/>
     </Style>
 
     <!-- Label Style -->
@@ -121,7 +117,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="10,4"/>
+                Value="8,2"/>
         <Setter Property="HorizontalContentAlignment"
                 Value="Center"/>
         <Setter Property="VerticalContentAlignment"
@@ -202,7 +198,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="10,4"/>
+                Value="8,2"/>
         <Setter Property="HorizontalContentAlignment"
                 Value="Center"/>
         <Setter Property="VerticalContentAlignment"
@@ -277,7 +273,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="10,4"/>
+                Value="8,2"/>
         <Setter Property="HorizontalContentAlignment"
                 Value="Center"/>
         <Setter Property="VerticalContentAlignment"
@@ -415,28 +411,28 @@
                         </Grid.ColumnDefinitions>
                         <Border x:Name="checkBoxBorder"
                                 Grid.Column="0"
-                                Width="16"
-                                Height="16"
-                                CornerRadius="4"
+                                Width="14"
+                                Height="14"
+                                CornerRadius="3"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                Margin="0,1,0,1"
+                                Margin="0"
                                 SnapsToDevicePixels="True">
                             <Grid x:Name="markGrid">
                                 <Path x:Name="optionMark"
-                                      Data="M 2.5,7 L 5.5,10 L 11.5,4"
+                                      Data="M 2,5.5 L 4.5,8 L 9.5,3"
                                       Stroke="{DynamicResource Modern.Text.OnAccent}"
-                                      StrokeThickness="2"
+                                      StrokeThickness="1.8"
                                       StrokeStartLineCap="Round"
                                       StrokeEndLineCap="Round"
                                       StrokeLineJoin="Round"
                                       Opacity="0"
                                       SnapsToDevicePixels="False"/>
                                 <Rectangle x:Name="indeterminateMark"
-                                           Width="8"
+                                           Width="7"
                                            Height="2"
                                            RadiusX="1"
                                            RadiusY="1"
@@ -588,19 +584,19 @@
                         </Grid.ColumnDefinitions>
                         <Border x:Name="radioButtonBorder"
                                 Grid.Column="0"
-                                Width="16"
-                                Height="16"
-                                CornerRadius="8"
+                                Width="14"
+                                Height="14"
+                                CornerRadius="7"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                Margin="0,1,0,1"
+                                Margin="0"
                                 SnapsToDevicePixels="True">
                             <Ellipse x:Name="optionMark"
-                                     Width="6"
-                                     Height="6"
+                                     Width="5"
+                                     Height="5"
                                      Fill="{DynamicResource Modern.Text.OnAccent}"
                                      HorizontalAlignment="Center"
                                      VerticalAlignment="Center"
@@ -694,7 +690,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="6,3"/>
+                Value="5,2"/>
         <Setter Property="CaretBrush"
                 Value="{DynamicResource ForegroundBrush}"/>
         <Setter Property="SelectionBrush"
@@ -770,7 +766,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="6,3"/>
+                Value="5,2"/>
         <Setter Property="CaretBrush"
                 Value="{DynamicResource ForegroundBrush}"/>
         <Setter Property="SelectionBrush"
@@ -840,7 +836,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="6,3"/>
+                Value="5,2"/>
         <Setter Property="CaretBrush"
                 Value="{DynamicResource ForegroundBrush}"/>
         <Setter Property="SelectionBrush"
@@ -1303,7 +1299,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="10,8"/>
+                Value="8,4"/>
         <Setter Property="SnapsToDevicePixels"
                 Value="True"/>
         <Setter Property="Template">
@@ -1326,7 +1322,7 @@
                                               RecognizesAccessKey="True"
                                               TextElement.FontWeight="SemiBold"
                                               TextElement.Foreground="{DynamicResource Modern.Text.Secondary}"
-                                              Margin="0,0,0,6"
+                                              Margin="0,0,0,3"
                                               SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
                             <ContentPresenter x:Name="ContentPresenter"
                                               Grid.Row="1"
@@ -1890,13 +1886,6 @@
                                    ViewportSize="{TemplateBinding ViewportWidth}"
                                    Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}"/>
                     </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsEnabled"
-                                 Value="False">
-                            <Setter Property="Opacity"
-                                    Value="0.5"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -2263,7 +2252,7 @@
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="Padding" Value="12,7"/>
+        <Setter Property="Padding" Value="10,4"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="VerticalContentAlignment" Value="Stretch"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisualStyle}"/>
@@ -2326,7 +2315,7 @@
                             CornerRadius="4"
                             SnapsToDevicePixels="True">
                         <Border x:Name="SplitBorder"
-                                Width="26"
+                                Width="22"
                                 HorizontalAlignment="Right"
                                 Background="Transparent"
                                 BorderThickness="0"
@@ -2387,8 +2376,8 @@
         <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource Modern.Control.Border}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Padding" Value="8,4,28,4"/>
-        <Setter Property="MinHeight" Value="28"/>
+        <Setter Property="Padding" Value="6,2,24,2"/>
+        <Setter Property="MinHeight" Value="22"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>

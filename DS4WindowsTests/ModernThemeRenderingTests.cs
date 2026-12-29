@@ -239,6 +239,20 @@ namespace DS4WindowsTests
             });
         }
 
+        [Theory]
+        [InlineData("ModernLightTheme")]
+        [InlineData("ModernDarkTheme")]
+        public void ModernThemes_WindowStyle_DoesNotForceDisplayTextFormattingMode(string theme)
+        {
+            WpfPanelTestRunner.Run(() =>
+            {
+                ResourceDictionary dict = LoadThemeDictionary(theme);
+                Style windowStyle = Assert.IsType<Style>(dict["WindowStyle"]);
+                Setter? formattingSetter = FindSetter(windowStyle, System.Windows.Media.TextOptions.TextFormattingModeProperty);
+                Assert.Null(formattingSetter);
+            });
+        }
+
         private static ResourceDictionary LoadThemeDictionary(string theme)
         {
             var uri = new Uri($"/DS4Windows;component/UI/Themes/{theme}.xaml", UriKind.Relative);
