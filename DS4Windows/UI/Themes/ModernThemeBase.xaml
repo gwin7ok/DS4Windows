@@ -61,10 +61,23 @@
         <Setter Property="HorizontalContentAlignment" Value="Right"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
-    <Style x:Key="NumberInputSmall" TargetType="{x:Type Control}"><Setter Property="MinWidth" Value="50"/></Style>
-    <Style x:Key="NumberInputMedium" TargetType="{x:Type Control}"><Setter Property="MinWidth" Value="60"/></Style>
-    <Style x:Key="NumberInputLarge" TargetType="{x:Type Control}"><Setter Property="MinWidth" Value="80"/></Style>
-    <Style x:Key="NumberInputWide" TargetType="{x:Type Control}"><Setter Property="MinWidth" Value="100"/></Style>
+    <Style x:Key="NumberInputBase" TargetType="{x:Type Control}">
+        <Setter Property="Background" Value="{DynamicResource ControlBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Modern.Control.Border}"/>
+        <Setter Property="Padding" Value="2,0"/>
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="{DynamicResource Modern.Surface.Disabled}"/>
+                <Setter Property="Foreground" Value="{DynamicResource DisabledForegroundBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Modern.Control.BorderDisabled}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="NumberInputSmall" TargetType="{x:Type Control}" BasedOn="{StaticResource NumberInputBase}"><Setter Property="MinWidth" Value="50"/></Style>
+    <Style x:Key="NumberInputMedium" TargetType="{x:Type Control}" BasedOn="{StaticResource NumberInputBase}"><Setter Property="MinWidth" Value="60"/></Style>
+    <Style x:Key="NumberInputLarge" TargetType="{x:Type Control}" BasedOn="{StaticResource NumberInputBase}"><Setter Property="MinWidth" Value="80"/></Style>
+    <Style x:Key="NumberInputWide" TargetType="{x:Type Control}" BasedOn="{StaticResource NumberInputBase}"><Setter Property="MinWidth" Value="100"/></Style>
 
     <!-- TextBlock Style -->
     <Style x:Key="TextBlockStyle"
@@ -117,7 +130,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="3,1"/>
+                Value="1"/>
         <Setter Property="HorizontalContentAlignment"
                 Value="Center"/>
         <Setter Property="VerticalContentAlignment"
@@ -198,7 +211,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="3,1"/>
+                Value="1"/>
         <Setter Property="HorizontalContentAlignment"
                 Value="Center"/>
         <Setter Property="VerticalContentAlignment"
@@ -273,7 +286,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="3,1"/>
+                Value="1"/>
         <Setter Property="HorizontalContentAlignment"
                 Value="Center"/>
         <Setter Property="VerticalContentAlignment"

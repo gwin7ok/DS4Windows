@@ -235,6 +235,8 @@ namespace DS4WindowsTests
                 upDown.Style = (Style)dict["NumberInputSmall"];
 
                 Assert.Equal(50d, upDown.MinWidth);
+                Assert.Same(dict["ControlBrush"], upDown.Background);
+                Assert.Same(dict["ForegroundBrush"], upDown.Foreground);
                 upDown.ApplyTemplate();
             });
         }
