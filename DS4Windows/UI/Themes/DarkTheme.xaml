@@ -202,7 +202,7 @@
         <Setter Property="Foreground"
                 Value="{StaticResource ForegroundBrush}"/>
         <Setter Property="Padding"
-                Value="1"/>
+                Value="3,1"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
@@ -271,7 +271,7 @@
         <Setter Property="Foreground"
                 Value="{StaticResource ForegroundBrush}"/>
         <Setter Property="Padding"
-                Value="1"/>
+                Value="3,1"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type RepeatButton}">
@@ -589,6 +589,10 @@
                 Value="True"/>
         <Setter Property="InputMethod.PreferredImeState"
                 Value="On"/>
+        <Setter Property="Padding"
+                Value="5,2"/>
+        <Setter Property="VerticalContentAlignment"
+                Value="Center"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type TextBox}">
@@ -631,6 +635,8 @@
                 Value="{StaticResource BackgroundBrush}"/>
         <Setter Property="Foreground"
                 Value="{StaticResource ForegroundBrush}"/>
+        <Setter Property="Padding"
+                Value="5,2"/>
     </Style>
 
     <!-- Hyperlink style -->
@@ -827,6 +833,10 @@
                 Value="{StaticResource BackgroundBrush}"/>
         <Setter Property="Foreground"
                 Value="{StaticResource ForegroundBrush}"/>
+        <Setter Property="Padding"
+                Value="6,0,0,0"/>
+        <Setter Property="VerticalContentAlignment"
+                Value="Center"/>
         <Setter Property="Template"
                 Value="{StaticResource CheckBoxControlTemplate1}"/>
     </Style>
@@ -836,6 +846,10 @@
            TargetType="{x:Type RadioButton}">
         <Setter Property="Foreground"
                 Value="{StaticResource ForegroundBrush}"/>
+        <Setter Property="Padding"
+                Value="6,0,0,0"/>
+        <Setter Property="VerticalContentAlignment"
+                Value="Center"/>
     </Style>
 
     <!-- TabControl style -->
@@ -885,7 +899,7 @@
         <Setter Property="MinWidth"
                 Value="50"/>
         <Setter Property="Padding"
-                Value="10,0,10,0"/>
+                Value="9,3"/>
         <Setter Property="LayoutTransform">
             <Setter.Value>
                 <ScaleTransform x:Name="scaleTransform"/>
@@ -1128,7 +1142,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="2,2"/>
+                Value="0,2"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListViewItem}">
@@ -1179,9 +1193,11 @@
         <Setter Property="Background"
                 Value="{StaticResource ControlBrush}"/>
         <Setter Property="Height"
-                Value="22"/>
+                Value="24"/>
         <Setter Property="MinWidth"
                 Value="30"/>
+        <Setter Property="Padding"
+                Value="3,3"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
@@ -1247,7 +1263,7 @@
         <Setter Property="DropDownContentBackground"
                 Value="{StaticResource BackgroundBrush}"/>
         <Setter Property="Padding"
-                Value="3"/>
+                Value="5,1"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type xctk:SplitButton}">
@@ -1395,6 +1411,10 @@
                 Value="{StaticResource ForegroundBrush}"/>
         <Setter Property="BorderBrush"
                 Value="{StaticResource BorderBrush}"/>
+        <Setter Property="MinHeight"
+                Value="22"/>
+        <Setter Property="Padding"
+                Value="6,2,4,2"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ComboBox}">
@@ -1419,7 +1439,7 @@
                                           Content="{TemplateBinding SelectionBoxItem}"
                                           ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
                                           ContentTemplate="{TemplateBinding ItemTemplate}"
-                                          Margin="5,0,0,0"/>
+                                          Margin="{TemplateBinding Padding}"/>
 
                         <Popup x:Name="PART_Popup"
                                AllowsTransparency="True"
@@ -2813,6 +2833,8 @@
                 Value="{StaticResource BorderBrush}"/>
         <Setter Property="BorderThickness"
                 Value="1"/>
+        <Setter Property="Padding"
+                Value="8,4"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type GroupBox}">

@@ -369,4 +369,51 @@
     <Style x:Key="NumberInputMedium" TargetType="{x:Type Control}"><Setter Property="MinWidth" Value="60"/></Style>
     <Style x:Key="NumberInputLarge" TargetType="{x:Type Control}"><Setter Property="MinWidth" Value="80"/></Style>
     <Style x:Key="NumberInputWide" TargetType="{x:Type Control}"><Setter Property="MinWidth" Value="100"/></Style>
+
+    <!-- 全スキン共通の余白統一（既存 Light の色・WPF 標準描画は変えず、余白寸法のみ Modern 基準へ揃える） -->
+    <Style TargetType="{x:Type Button}">
+        <Setter Property="Padding" Value="3,1"/>
+    </Style>
+    <Style TargetType="{x:Type RepeatButton}">
+        <Setter Property="Padding" Value="3,1"/>
+    </Style>
+    <Style TargetType="{x:Type ToggleButton}">
+        <Setter Property="Padding" Value="3,1"/>
+    </Style>
+    <Style TargetType="{x:Type CheckBox}">
+        <Setter Property="Padding" Value="6,0,0,0"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="{x:Type RadioButton}">
+        <Setter Property="Padding" Value="6,0,0,0"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="{x:Type TextBox}">
+        <Setter Property="Padding" Value="5,2"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="{x:Type PasswordBox}">
+        <Setter Property="Padding" Value="5,2"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="{x:Type RichTextBox}">
+        <Setter Property="Padding" Value="5,2"/>
+    </Style>
+    <Style TargetType="{x:Type ComboBox}">
+        <Setter Property="Padding" Value="6,2,5,2"/>
+        <Setter Property="MinHeight" Value="22"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="{x:Type GroupBox}">
+        <Setter Property="Padding" Value="8,4"/>
+    </Style>
+    <Style TargetType="{x:Type TabItem}">
+        <Setter Property="Padding" Value="9,3"/>
+    </Style>
+    <Style TargetType="{x:Type GridViewColumnHeader}">
+        <Setter Property="Padding" Value="3,3"/>
+    </Style>
+    <Style TargetType="{x:Type ListViewItem}">
+        <Setter Property="Padding" Value="0,2"/>
+    </Style>
 </ResourceDictionary>
