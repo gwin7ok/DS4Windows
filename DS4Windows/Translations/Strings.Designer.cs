@@ -4283,6 +4283,24 @@ namespace DS4Windows.Translations {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Modern Dark.
+        /// </summary>
+        public static string ModernDark {
+            get {
+                return ResourceManager.GetString("ModernDark", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Modern Light.
+        /// </summary>
+        public static string ModernLight {
+            get {
+                return ResourceManager.GetString("ModernLight", resourceCulture);
+            }
+        }
+
         public static string Yes {
             get {
                 return ResourceManager.GetString("Yes", resourceCulture);

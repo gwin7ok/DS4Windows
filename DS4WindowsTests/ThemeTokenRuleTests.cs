@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -22,6 +23,201 @@ namespace DS4WindowsTests
 
         private const string DarkPath = "DS4Windows/UI/Themes/DarkTheme.xaml";
         private const string DefaultPath = "DS4Windows/UI/Themes/DefaultTheme.xaml";
+        private const string ModernLightPath = "DS4Windows/UI/Themes/ModernLightTheme.xaml";
+        private const string ModernDarkPath = "DS4Windows/UI/Themes/ModernDarkTheme.xaml";
+        private const string ModernBasePath = "DS4Windows/UI/Themes/ModernThemeBase.xaml";
+
+        private static Dictionary<string, string> GetNumberSizeStyles(XElement root)
+        {
+            Dictionary<string, string> direct = root.Elements().Where(e => e.Name.LocalName == "Style")
+                .Where(e => ((string)e.Attribute(Xaml + "Key") ?? "").StartsWith("ReadingValueLabel", StringComparison.Ordinal)
+                         || ((string)e.Attribute(Xaml + "Key") ?? "").StartsWith("NumberInput", StringComparison.Ordinal))
+                .ToDictionary(e => (string)e.Attribute(Xaml + "Key"),
+                    e => string.Join(";", e.Elements().Where(c => c.Name.LocalName == "Setter")
+                        .Select(c => (string)c.Attribute("Property") + "=" + (string)c.Attribute("Value"))));
+            if (direct.Count > 0) return direct;
+
+            // MergedDictionaries で共通ベース（ModernThemeBase.xaml）を取り込んでいる場合はマージ先から取得する
+            foreach (XElement merged in root.Descendants().Where(e => e.Name.LocalName == "ResourceDictionary" && e.Attribute("Source") != null))
+            {
+                string source = (string)merged.Attribute("Source");
+                if (source.EndsWith("ModernThemeBase.xaml", StringComparison.OrdinalIgnoreCase))
+                {
+                    XElement baseRoot = Load(ModernBasePath);
+                    if (baseRoot != null) return GetNumberSizeStyles(baseRoot);
+                }
+            }
+
+            return direct;
+        }
+
+        [Fact]
+        public void ModernThemeBrushKeys_AreSymmetric_AndCoverAllDefaultThemeKeys()
+        {
+            XElement modernLight = Load(ModernLightPath);
+            XElement modernDark = Load(ModernDarkPath);
+            XElement modernBase = Load(ModernBasePath);
+            XElement defaultTheme = Load(DefaultPath);
+            if (modernLight == null || modernDark == null || modernBase == null || defaultTheme == null) return;
+
+            static HashSet<string> KeysOf(XElement root, string typeName) =>
+                new HashSet<string>(Definitions(root, typeName).Select(d => d.Key), StringComparer.Ordinal);
+
+            HashSet<string> lightBrushes = KeysOf(modernLight, "SolidColorBrush");
+            HashSet<string> darkBrushes = KeysOf(modernDark, "SolidColorBrush");
+            Assert.True(lightBrushes.SetEquals(darkBrushes),
+                "ModernLight のみ: " + string.Join(", ", lightBrushes.Except(darkBrushes)) +
+                " / ModernDark のみ: " + string.Join(", ", darkBrushes.Except(lightBrushes)));
+
+            HashSet<string> lightStrings = KeysOf(modernLight, "String");
+            HashSet<string> darkStrings = KeysOf(modernDark, "String");
+            Assert.True(lightStrings.SetEquals(darkStrings),
+                "ModernLight String のみ: " + string.Join(", ", lightStrings.Except(darkStrings)) +
+                " / ModernDark String のみ: " + string.Join(", ", darkStrings.Except(lightStrings)));
+
+            HashSet<string> defaultBrushes = KeysOf(defaultTheme, "SolidColorBrush");
+            HashSet<string> defaultStrings = KeysOf(defaultTheme, "String");
+
+            Assert.True(lightBrushes.IsSupersetOf(defaultBrushes),
+                "ModernLight に不足している Default ブラシ: " + string.Join(", ", defaultBrushes.Except(lightBrushes)));
+            Assert.True(darkBrushes.IsSupersetOf(defaultBrushes),
+                "ModernDark に不足している Default ブラシ: " + string.Join(", ", defaultBrushes.Except(darkBrushes)));
+            Assert.True(lightStrings.IsSupersetOf(defaultStrings),
+                "ModernLight に不足している Default String: " + string.Join(", ", defaultStrings.Except(lightStrings)));
+            Assert.True(darkStrings.IsSupersetOf(defaultStrings),
+                "ModernDark に不足している Default String: " + string.Join(", ", defaultStrings.Except(darkStrings)));
+
+            int baseDirectColorDefs = modernBase.Elements()
+                .Count(e => e.Name.LocalName == "SolidColorBrush" || e.Name.LocalName == "Color");
+            Assert.Equal(0, baseDirectColorDefs);
+        }
+
+        [Fact]
+        public void NumberSizeStyles_InModernThemeBase_MatchDefaultThemeDimensions()
+        {
+            XElement modernBase = Load(ModernBasePath);
+            XElement defaultTheme = Load(DefaultPath);
+            if (modernBase == null || defaultTheme == null) return;
+
+            Dictionary<string, string> baseSizes = GetNumberSizeStyles(modernBase);
+            Dictionary<string, string> defaultSizes = GetNumberSizeStyles(defaultTheme);
+            Assert.NotEmpty(baseSizes);
+            Assert.Equal(defaultSizes.OrderBy(x => x.Key), baseSizes.OrderBy(x => x.Key));
+        }
+
+        [Theory]
+        [InlineData(ModernLightPath)]
+        [InlineData(ModernDarkPath)]
+        public void ModernThemes_MeetWcagContrastRatios(string relative)
+        {
+            XElement root = Load(relative);
+            if (root == null) return;
+
+            Dictionary<string, (byte R, byte G, byte B)> colors = root.Elements()
+                .Where(e => e.Name.LocalName == "SolidColorBrush")
+                .Where(e => e.Attribute(Xaml + "Key") != null && e.Attribute("Color") != null)
+                .ToDictionary(
+                    e => (string)e.Attribute(Xaml + "Key"),
+                    e => ParseHexRgb((string)e.Attribute("Color")),
+                    StringComparer.Ordinal);
+
+            (string Fg, string Bg)[] textPairs =
+            {
+                ("ForegroundBrush", "BackgroundBrush"),
+                ("ForegroundBrush", "BindingWindowBackground"),
+                ("ForegroundBrush", "Modern.Surface.Card"),
+                ("ForegroundBrush", "ControlBrush"),
+                ("ForegroundBrush", "SecondaryBrush"),
+                ("ForegroundBrush", "Modern.Surface.Selected"),
+                ("Modern.Text.Secondary", "BackgroundBrush"),
+                ("DisabledForegroundBrush", "BackgroundBrush"),
+                ("DisabledForegroundBrush", "ControlBrush"),
+                ("LinkBrush", "BackgroundBrush"),
+                ("LinkBrush", "Modern.Surface.Card"),
+                ("WarningBrush", "BackgroundBrush"),
+                ("Modern.Text.OnAccent", "AccentBrush"),
+                ("KeyHighlight.Foreground", "KeyHighlight.Background"),
+                ("ForegroundBrush", "OutputSelectedBrush"),
+                ("Notification.Title", "Notification.Background"),
+                ("Notification.Text", "Notification.Background"),
+                ("Readings.AlertFill", "BackgroundBrush"),
+                ("Readings.Calibration", "BackgroundBrush"),
+                ("Readings.MapValue", "BackgroundBrush"),
+            };
+
+            (string Fg, string Bg)[] borderPairs =
+            {
+                ("Modern.Control.Border", "BackgroundBrush"),
+                ("Modern.Control.Border", "BindingWindowBackground"),
+                ("Modern.Control.Border", "ControlBrush"),
+                ("Modern.Control.BorderHover", "ControlBrush"),
+                ("Modern.Accent.FocusRing", "ControlBrush"),
+            };
+
+            var failures = new List<string>();
+            CheckPairs(relative, colors, textPairs, 4.5, failures);
+            CheckPairs(relative, colors, borderPairs, 3.0, failures);
+
+            Assert.True(failures.Count == 0, "WCAG コントラスト不足:\n" + string.Join("\n", failures));
+        }
+
+        private static void CheckPairs(
+            string themePath,
+            Dictionary<string, (byte R, byte G, byte B)> colors,
+            (string Fg, string Bg)[] pairs,
+            double minRatio,
+            List<string> failures)
+        {
+            foreach ((string fg, string bg) in pairs)
+            {
+                if (!colors.TryGetValue(fg, out var fgRgb))
+                {
+                    failures.Add($"{themePath}: missing key {fg}");
+                    continue;
+                }
+                if (!colors.TryGetValue(bg, out var bgRgb))
+                {
+                    failures.Add($"{themePath}: missing key {bg}");
+                    continue;
+                }
+
+                double ratio = ComputeContrastRatio(fgRgb, bgRgb);
+                if (ratio < minRatio)
+                {
+                    failures.Add($"{themePath}: ({fg}, {bg}) contrast={ratio:F2} < {minRatio:F1}");
+                }
+            }
+        }
+
+        private static (byte R, byte G, byte B) ParseHexRgb(string hex)
+        {
+            string digits = hex.StartsWith("#", StringComparison.Ordinal) ? hex.Substring(1) : hex;
+            int offset = digits.Length == 8 ? 2 : 0;
+            byte r = byte.Parse(digits.Substring(offset, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+            byte g = byte.Parse(digits.Substring(offset + 2, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+            byte b = byte.Parse(digits.Substring(offset + 4, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+            return (r, g, b);
+        }
+
+        private static double RelativeLuminance((byte R, byte G, byte B) rgb)
+        {
+            static double Linearize(byte channel)
+            {
+                double srgb = channel / 255.0;
+                return srgb <= 0.04045 ? srgb / 12.92 : Math.Pow((srgb + 0.055) / 1.055, 2.4);
+            }
+
+            return 0.2126 * Linearize(rgb.R) + 0.7152 * Linearize(rgb.G) + 0.0722 * Linearize(rgb.B);
+        }
+
+        private static double ComputeContrastRatio((byte R, byte G, byte B) c1, (byte R, byte G, byte B) c2)
+        {
+            double l1 = RelativeLuminance(c1);
+            double l2 = RelativeLuminance(c2);
+            double lighter = Math.Max(l1, l2);
+            double darker = Math.Min(l1, l2);
+            return (lighter + 0.05) / (darker + 0.05);
+        }
 
         private static XElement Load(string relative)
         {
@@ -36,6 +232,9 @@ namespace DS4WindowsTests
         [Theory]
         [InlineData(DarkPath)]
         [InlineData(DefaultPath)]
+        [InlineData(ModernLightPath)]
+        [InlineData(ModernDarkPath)]
+        [InlineData(ModernBasePath)]
         public void BrushKeys_DoNotEndWithColor(string relative)
         {
             XElement root = Load(relative);
@@ -103,6 +302,8 @@ namespace DS4WindowsTests
         [Theory]
         [InlineData("DarkTheme")]
         [InlineData("DefaultTheme")]
+        [InlineData("ModernLightTheme")]
+        [InlineData("ModernDarkTheme")]
         public void ThemeDictionary_LoadsAndDefinesTheTokensThatScreensUse(string theme)
         {
             System.Exception failure = null;
@@ -136,15 +337,8 @@ namespace DS4WindowsTests
             XElement light = Load(DefaultPath);
             if (dark == null || light == null) return;
 
-            Dictionary<string, string> Sizes(XElement root) => root.Elements().Where(e => e.Name.LocalName == "Style")
-                .Where(e => ((string)e.Attribute(Xaml + "Key") ?? "").StartsWith("ReadingValueLabel", StringComparison.Ordinal)
-                         || ((string)e.Attribute(Xaml + "Key") ?? "").StartsWith("NumberInput", StringComparison.Ordinal))
-                .ToDictionary(e => (string)e.Attribute(Xaml + "Key"),
-                    e => string.Join(";", e.Elements().Where(c => c.Name.LocalName == "Setter")
-                        .Select(c => (string)c.Attribute("Property") + "=" + (string)c.Attribute("Value"))));
-
-            Dictionary<string, string> d = Sizes(dark);
-            Dictionary<string, string> l = Sizes(light);
+            Dictionary<string, string> d = GetNumberSizeStyles(dark);
+            Dictionary<string, string> l = GetNumberSizeStyles(light);
             Assert.NotEmpty(d);
             Assert.Equal(d.OrderBy(x => x.Key), l.OrderBy(x => x.Key));
         }

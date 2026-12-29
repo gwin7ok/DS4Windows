@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="DS4Windows.UI.SixAxisSettingsPanel"
+<UserControl x:Class="DS4Windows.UI.SixAxisSettingsPanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -183,6 +183,7 @@
                                 Content="..."
                                 Tag="SX"
                                 Width="20"
+                                Padding="1,0"
                                 DockPanel.Dock="Right"
                                 Command="{Binding CustomEditorCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Tag, RelativeSource={RelativeSource Self}}"
                                 Margin="{StaticResource spaceMargin}"/>
@@ -197,6 +198,7 @@
                                 Content="..."
                                 Tag="SZ"
                                 Width="20"
+                                Padding="1,0"
                                 DockPanel.Dock="Right"
                                 Command="{Binding CustomEditorCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Tag, RelativeSource={RelativeSource Self}}"
                                 Margin="{StaticResource spaceMargin}"/>

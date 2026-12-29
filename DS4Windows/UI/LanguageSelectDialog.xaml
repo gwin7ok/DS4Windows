@@ -27,7 +27,7 @@
             </TextBlock>
         </StackPanel>
 
-        <Border Grid.Row="1" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}">
+        <Border Grid.Row="1" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}">
             <ListBox x:Name="languageListBox" SelectionMode="Single" Padding="5"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                      MouseDoubleClick="LanguageListBox_MouseDoubleClick">

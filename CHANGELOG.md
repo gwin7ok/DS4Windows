@@ -4,6 +4,19 @@ All notable changes to this project are recorded in this file.
 
 ## [Unreleased]
 
+### Added
+- Themes: added `Modern Light` and `Modern Dark` skins (App Theme dropdown order: `Default` / `Light` / `Dark` / `Modern Light` / `Modern Dark`) with harmonized surface hierarchies, WCAG AA contrast ratios, and Windows 10/11 DWM title bar synchronization.
+
+### Changed
+- Themes: unified `Default` (`Light`), `Dark`, `Modern Light`, and `Modern Dark` onto a shared control template (`ModernThemeBase.xaml`) so switching skins preserves exact layout positions with zero shift while keeping each skin's palette.
+- Themes: unified `Light` and `Modern Light` output picker window and Controls tab controller canvas backgrounds to match each skin's controller diagram backdrop, and lightened the `Modern Dark` controller canvas backdrop for clearer line-art visibility.
+- Changelog / Updater: matched Markdown document body font family and size (with proportionally scaled headings and code spans) to the Windows system message font (`SystemFonts.MessageFontFamily` / `MessageFontSize`).
+
+### Fixed
+- Themes: fixed live theme switching for open Changelog/Updater windows, Controllers tab USB/BT/Exclusive icons, Controller Readings text colors, Language Select dialog borders, and status bar warning text, and fixed hover button name visibility (`KeyHighlight.Foreground`) in the output picker across all themes.
+- Mouse wheel scrolling: extended Windows "one screen at a time" page-scroll support (`PageScrollWheelHandler`) to `FlowDocumentScrollViewer` (Changelog and Updater windows), `RichTextBox` (Log detail dialog), and multiline `TextBox` edges (About License/Credits) while preserving `Ctrl` zoom and outer scrolling over single-line inputs.
+- UI layout: restored live R/G/B color backgrounds on Lightbar and Output Picker Extra sliders, hid stray divider lines on hidden-tab `TabControl` switchers, aligned the Controls tab "Reset All to Default" button inside the controller panel, wrapped `L2 & R2` `Full Btn Pull` labels, added spacing below the `SixAxis` reading caption and inside the Hotkeys tab, and escaped underscores in the main window status bar so profile names display verbatim.
+
 ## [4.5.0] - 2026-12-23
 
 ### Added

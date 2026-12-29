@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="DS4Windows.UI.ControllerReadingsControl"
+<UserControl x:Class="DS4Windows.UI.ControllerReadingsControl"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -241,7 +241,8 @@
                 <TextBlock Text="{lex:Loc ReadingsControl.SixAxisXText}"
                            TextWrapping="Wrap"
                            HorizontalAlignment="Center"
-                           TextAlignment="Center"/>
+                           TextAlignment="Center"
+                           Margin="0,0,0,4"/>
                 <Canvas x:Name="sixaxisCanvas"
                         Width="130"
                         Height="130"

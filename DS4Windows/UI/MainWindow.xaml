@@ -1,4 +1,4 @@
-﻿<Window x:Name="mainDS4Window" x:Class="DS4Windows.UI.MainWindow"
+<Window x:Name="mainDS4Window" x:Class="DS4Windows.UI.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -23,6 +23,7 @@
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
         <local:ImageLocationPaths x:Key="ImgLocPaths" />
+        <localConverters:EscapeAccessKeysConverter x:Key="escapeAccessConvert" />
     </Window.Resources>
     <DockPanel>
         <tb:TaskbarIcon x:Name="notifyIcon" IconSource="{Binding IconSource,Mode=OneWay}" ToolTipText="{Binding TooltipText,Mode=OneWay}" MenuActivation="RightClick" TrayRightMouseUp="NotifyIcon_TrayRightMouseUp" TrayMiddleMouseDown="NotifyIcon_TrayMiddleMouseDown" TrayMouseDoubleClick="NotifyIcon_TrayMouseDoubleClick">
@@ -44,7 +45,18 @@
                     </Button>
                     <Button x:Name="StartStopBtn" Margin="10,4,4,4" Content="{Binding StartStopText}" Command="{Binding ToggleServiceCommand}" Width="60" Padding="5,2" Foreground="{DynamicResource ForegroundBrush}" />
                 </StackPanel>
-                <Label x:Name="lastMsgLb" Content="{Binding Message}" ToolTip="{Binding Message}" Foreground="{Binding Color}" Margin="4,0,2,0" />
+                <Label x:Name="lastMsgLb" Content="{Binding Message, Converter={StaticResource escapeAccessConvert}}" ToolTip="{Binding Message}" Margin="4,0,2,0">
+                    <Label.Style>
+                        <Style TargetType="{x:Type Label}">
+                            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Warning}" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Label.Style>
+                </Label>
             </DockPanel>
         </StackPanel>
         <TabControl x:Name="mainTabCon" DockPanel.Dock="Top">
@@ -284,7 +296,7 @@
                                 <TextBlock Text="{lex:Loc HideXboxControllerTip}" TextWrapping="Wrap" MaxWidth="420" />
                             </CheckBox.ToolTip>
                         </CheckBox>
-                        <TextBlock x:Name="hideXboxHidHideMissingText" Text="{lex:Loc HideXboxHidHideMissing}" Foreground="Red" TextWrapping="Wrap" MaxWidth="420"
+                        <TextBlock x:Name="hideXboxHidHideMissingText" Text="{lex:Loc HideXboxHidHideMissing}" Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap" MaxWidth="420"
                               Margin="{StaticResource spaceMargin}" Visibility="{Binding ShowHidHideMissingNotice, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}" />
                         <CheckBox x:Name="swipeTouchCk" Content="{lex:Loc SwipeTouchpadToSwitchProfiles}" Margin="{StaticResource spaceMargin}"
                               IsChecked="{Binding SwipeTouchSwitchProfile}"
@@ -353,6 +365,8 @@
                                 <ComboBoxItem Content="{lex:Loc Default}"/>
                                 <ComboBoxItem Content="{lex:Loc Light}"/>
                                 <ComboBoxItem Content="{lex:Loc Dark}"/>
+                                <ComboBoxItem Content="{lex:Loc ModernLight}"/>
+                                <ComboBoxItem Content="{lex:Loc ModernDark}"/>
                             </ComboBox>
                         </StackPanel>
 
@@ -435,7 +449,7 @@
                         </StackPanel>
                         <DockPanel Margin="{StaticResource spaceMargin}">
                             <Label Content="{lex:Loc CustomExeName}" />
-                            <Button x:Name="fakeExeNameExplainBtn" DockPanel.Dock="Right" Margin="8,0,0,0" Command="{Binding DataContext.ExplainCustomExeNameCommand, RelativeSource={RelativeSource AncestorType=Window}}">
+                            <Button x:Name="fakeExeNameExplainBtn" DockPanel.Dock="Right" Margin="8,0,0,0" Padding="2" Command="{Binding DataContext.ExplainCustomExeNameCommand, RelativeSource={RelativeSource AncestorType=Window}}">
                                 <Image Source="{localConverters:SystemIcon Question}"
                                    Width="20" Height="20" Stretch="UniformToFill" />
                             </Button>

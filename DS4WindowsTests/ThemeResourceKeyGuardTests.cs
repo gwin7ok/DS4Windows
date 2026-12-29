@@ -15,7 +15,55 @@ namespace DS4WindowsTests
     public class ThemeResourceKeyGuardTests
     {
         private static readonly XNamespace Xaml = "http://schemas.microsoft.com/winfx/2006/xaml";
+        private const string ModernBasePath = "DS4Windows/UI/Themes/ModernThemeBase.xaml";
         private readonly ITestOutputHelper _output;
+
+        private static List<string> ExtractTopLevelKeys(XElement root)
+        {
+            var keys = new List<string>();
+            foreach (XElement element in root.Elements())
+            {
+                string key = (string)element.Attribute(Xaml + "Key");
+                if (key == null)
+                {
+                    string targetType = (string)element.Attribute("TargetType");
+                    if (targetType != null)
+                    {
+                        key = "implicit:" + targetType;
+                    }
+                }
+
+                if (key != null)
+                {
+                    keys.Add(key);
+                }
+            }
+
+            return keys;
+        }
+
+        [Theory]
+        [InlineData("DS4Windows/UI/Themes/DefaultTheme.xaml")]
+        [InlineData("DS4Windows/UI/Themes/DarkTheme.xaml")]
+        [InlineData("DS4Windows/UI/Themes/ModernLightTheme.xaml")]
+        [InlineData("DS4Windows/UI/Themes/ModernDarkTheme.xaml")]
+        public void ModernTheme_HasNoKeyCollisionWithBase(string themePath)
+        {
+            string baseFile = SourceFileLocator.Find(ModernBasePath);
+            string themeFile = SourceFileLocator.Find(themePath);
+            if (baseFile == null || themeFile == null)
+            {
+                _output.WriteLine("テーマの XAML が見つからないため検査を省略した。");
+                return;
+            }
+
+            HashSet<string> baseKeys = new HashSet<string>(ExtractTopLevelKeys(XDocument.Load(baseFile).Root), StringComparer.Ordinal);
+            List<string> themeKeys = ExtractTopLevelKeys(XDocument.Load(themeFile).Root);
+
+            string[] collisions = themeKeys.Where(baseKeys.Contains).Distinct(StringComparer.Ordinal).ToArray();
+            Assert.True(collisions.Length == 0,
+                $"{themePath} と {ModernBasePath} でキーが重複している: " + string.Join(", ", collisions));
+        }
 
         public ThemeResourceKeyGuardTests(ITestOutputHelper output)
         {
@@ -25,6 +73,9 @@ namespace DS4WindowsTests
         [Theory]
         [InlineData("DS4Windows/UI/Themes/DarkTheme.xaml")]
         [InlineData("DS4Windows/UI/Themes/DefaultTheme.xaml")]
+        [InlineData("DS4Windows/UI/Themes/ModernThemeBase.xaml")]
+        [InlineData("DS4Windows/UI/Themes/ModernLightTheme.xaml")]
+        [InlineData("DS4Windows/UI/Themes/ModernDarkTheme.xaml")]
         public void ThemeDictionary_HasNoDuplicateKeys(string relativePath)
         {
             string path = SourceFileLocator.Find(relativePath);

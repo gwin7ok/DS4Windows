@@ -1,4 +1,4 @@
-﻿<Window x:Class="DS4Windows.UI.BindingWindow"
+<Window x:Class="DS4Windows.UI.BindingWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -17,6 +17,7 @@
         Width="1020"
         Closing="Window_Closing"
         Style="{DynamicResource WindowStyle}"
+        Background="{DynamicResource BindingWindowBackground}"
         FontSize="10">
     <Window.Resources>
         <local:BindingWinResourcePaths x:Key="resourcePaths"/>
@@ -41,6 +42,11 @@
                BasedOn="{StaticResource {x:Type xctk:IntegerUpDown}}">
             <Setter Property="FontSize"
                     Value="12"/>
+        </Style>
+        <Style TargetType="Button"
+               BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Padding"
+                    Value="1"/>
         </Style>
     </Window.Resources>
     <!-- Reduce overall font size for this window's content (except inputs)
@@ -235,7 +241,6 @@
                                    IsHitTestVisible="False"
                                    Background="{DynamicResource KeyHighlight.Background}"
                                    Foreground="{DynamicResource KeyHighlight.Foreground}"
-                                   IsEnabled="False"
                                    HorizontalContentAlignment="Center"
                                    VerticalContentAlignment="Center"/>
                         </controls:ControllerVisualizerControl>
@@ -246,7 +251,7 @@
 
             <TabControl x:Name="mapOptionsPanel"
                         DockPanel.Dock="Top"
-                        Foreground="{x:Null}"
+                        Background="{DynamicResource BindingWindowBackground}"
                         BorderBrush="{x:Null}"
                         Margin="0">
                 <TabItem Header="{lex:Loc BindingWin.KeyAndRelMouse}">

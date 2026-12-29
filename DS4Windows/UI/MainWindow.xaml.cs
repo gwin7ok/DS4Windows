@@ -124,6 +124,7 @@ namespace DS4Windows.UI
             InitializeComponent();
             // XAML の資源 ImgLocPaths（画像のパス）に、テーマの切り替えの通知元を渡す
             (TryFindResource("ImgLocPaths") as ImageLocationPaths)?.AttachThemeSource(themeLanguage);
+            themeLanguage.ThemeChanged += OnThemeChanged;
             ArgumentNullException.ThrowIfNull(mainWindowsViewModel);
             mainWinVM = mainWindowsViewModel;
             DataContext = mainWinVM;
@@ -472,6 +473,12 @@ namespace DS4Windows.UI
         {
             // Save column widths when user finishes resizing (similar to form size/position)
             SaveControllerColumnWidths();
+        }
+
+        private void OnThemeChanged(object? sender, EventArgs e)
+        {
+            conLvViewModel?.RefreshThemeIcons();
+            editor?.RefreshThemeColors();
         }
 
         private void LogListView_PreviewMouseUp(object sender, MouseButtonEventArgs e)

@@ -485,6 +485,13 @@ namespace DS4Windows.UI.ViewModels
             OnPropertyChanged(nameof(LightColor));
         }
 
+        /// <summary>テーマ切替時に接続種別・排他アイコンのバインディングを再評価させる。</summary>
+        public void NotifyThemeChanged()
+        {
+            OnPropertyChanged(nameof(StatusSource));
+            OnPropertyChanged(nameof(ExclusiveSource));
+        }
+
         public void RequestDisconnect()
         {
             if (device.Synced && !device.Charging)

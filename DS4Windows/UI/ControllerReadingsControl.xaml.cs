@@ -212,11 +212,46 @@ namespace DS4Windows.UI
         // Initialize の前は null（null の間は、ControlService を使う処理をすべてスキップする既存の null 検査が働く）。
         private DS4Windows.UI.Abstractions.IControllerReadingsFeed? readingsSource;
 
-        /// <summary>現在のテーマの文字色（テーマの ForegroundColor。見つからなければ SystemColors.WindowTextColor）。</summary>
-        private static Color ThemeForegroundColor()
+        /// <summary>現在のテーマのリソースブラシ色（見つからなければ <paramref name="fallback"/>）。</summary>
+        private Color ThemeBrushColor(string resourceKey, Color fallback)
         {
-            return (Application.Current?.TryFindResource("ForegroundBrush") as SolidColorBrush)?.Color
-                ?? SystemColors.WindowTextColor;
+            if (TryFindResource(resourceKey) is SolidColorBrush localBrush)
+            {
+                return localBrush.Color;
+            }
+
+            if (Application.Current?.TryFindResource(resourceKey) is SolidColorBrush appBrush)
+            {
+                return appBrush.Color;
+            }
+
+            return fallback;
+        }
+
+        /// <summary>現在のテーマの文字色（テーマの ForegroundBrush。見つからなければ SystemColors.WindowTextColor）。</summary>
+        private Color ThemeForegroundColor()
+        {
+            return ThemeBrushColor("ForegroundBrush",
+                SystemColors.WindowTextColor);
+        }
+
+        /// <summary>テーマ切替時にラベルのブラシ色を現在テーマへ再同期する。</summary>
+        public void RefreshThemeColors()
+        {
+            Color fg = ThemeForegroundColor();
+            if (inpuDelayBackBrush.Color == Colors.Transparent)
+            {
+                inpuDelayForeBrush.Color = fg;
+            }
+
+            l2ValLbBrush.Color = fg;
+            r2ValLbBrush.Color = fg;
+
+            lastInL2 = -1;
+            lastOutL2 = -1;
+            lastInR2 = -1;
+            lastOutR2 = -1;
+            lastLatencyInt = -1;
         }
 
         public void Initialize(DS4Windows.UI.Abstractions.IControllerReadingsFeed readingsSource)
@@ -229,9 +264,9 @@ namespace DS4Windows.UI
         {
             InitializeComponent();
             // 4.0.1: XAML の初期値は Black（ダークテーマで読めない）。テーマの文字色にそろえる
-            inpuDelayForeBrush.Color = ThemeForegroundColor();
-            l2ValLbBrush.Color = ThemeForegroundColor();
-            r2ValLbBrush.Color = ThemeForegroundColor();
+            RefreshThemeColors();
+            Loaded += (_, _) => RefreshThemeColors();
+            // RefreshThemeColors() で inpuDelayForeBrush / l2ValLbBrush / r2ValLbBrush を同期
             inputContNum.Content = $"#{deviceNum + 1}";
             exposeState = new ControllerStateExposed(baseState);
 

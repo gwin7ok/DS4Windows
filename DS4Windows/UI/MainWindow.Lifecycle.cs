@@ -58,6 +58,7 @@ namespace DS4Windows.UI
 
         private void MainDS4Window_Closed(object sender, EventArgs e)
         {
+            themeLanguage.ThemeChanged -= OnThemeChanged;
             hotkeysTimerActive = false;
             hotkeysTimer?.Stop();
             _autoProfileService.Stop();

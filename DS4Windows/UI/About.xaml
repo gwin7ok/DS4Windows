@@ -1,4 +1,4 @@
-﻿<Window x:Class="DS4Windows.UI.About"
+<Window x:Class="DS4Windows.UI.About"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -15,7 +15,7 @@
 
         <TabControl>
             <TabItem Header="{lex:Loc About_Hotkeys}">
-                <TextBlock TextWrapping="Wrap" xml:space="preserve"><Run Text="{lex:Loc About_HideDS4ControllerHidesTheDS4}"/></TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="10,8" xml:space="preserve"><Run Text="{lex:Loc About_HideDS4ControllerHidesTheDS4}"/></TextBlock>
             </TabItem>
             <TabItem Header="{lex:Loc About_License}">
                 <TextBox TextWrapping="Wrap" xml:space="preserve" IsReadOnly="True" VerticalScrollBarVisibility="Visible">GNU GENERAL PUBLIC LICENSE
