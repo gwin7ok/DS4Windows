@@ -4,6 +4,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
+using Xceed.Wpf.Toolkit;
+using Xceed.Wpf.Toolkit.Chromes;
 using Xunit;
 
 namespace DS4WindowsTests
@@ -23,7 +25,7 @@ namespace DS4WindowsTests
             typeof(RadioButton),
             typeof(TextBox),
             typeof(PasswordBox),
-            typeof(RichTextBox),
+            typeof(System.Windows.Controls.RichTextBox),
             typeof(Slider),
             typeof(ProgressBar),
             typeof(Separator),
@@ -69,7 +71,7 @@ namespace DS4WindowsTests
                     new RadioButton { Content = "Radio" },
                     new TextBox { Text = "Text" },
                     new PasswordBox(),
-                    new RichTextBox(),
+                    new System.Windows.Controls.RichTextBox(),
                     new Slider { Orientation = Orientation.Horizontal },
                     new Slider { Orientation = Orientation.Vertical },
                     new ProgressBar { Value = 50 },
@@ -108,6 +110,132 @@ namespace DS4WindowsTests
                     Assert.NotNull(focusSetter);
                     Assert.NotNull(focusSetter!.Value);
                 }
+            });
+        }
+
+        private static readonly Type[] ExpectedCompositeAndXceedControlTypes =
+        {
+            typeof(TabControl),
+            typeof(TabItem),
+            typeof(ComboBox),
+            typeof(ComboBoxItem),
+            typeof(ListBox),
+            typeof(ListBoxItem),
+            typeof(ListView),
+            typeof(ListViewItem),
+            typeof(GridViewColumnHeader),
+            typeof(ContextMenu),
+            typeof(Menu),
+            typeof(MenuItem),
+            typeof(ToolBar),
+            typeof(Thumb),
+            typeof(WatermarkTextBox),
+            typeof(ButtonSpinner),
+            typeof(ButtonChrome),
+            typeof(SplitButton),
+            typeof(IntegerUpDown),
+            typeof(DoubleUpDown),
+            typeof(DecimalUpDown),
+            typeof(SByteUpDown),
+            typeof(UIntegerUpDown),
+            typeof(ColorCanvas),
+            typeof(ColorPicker),
+        };
+
+        private static readonly object[] ExpectedExplicitCompositeStyleKeys =
+        {
+            GridView.GridViewScrollViewerStyleKey,
+            MenuItem.SeparatorStyleKey,
+        };
+
+        [Theory]
+        [InlineData("ModernLightTheme")]
+        [InlineData("ModernDarkTheme")]
+        public void ModernThemes_DefineAndApplyCompositeAndXceedControlStyles(string theme)
+        {
+            WpfPanelTestRunner.Run(() =>
+            {
+                ResourceDictionary dict = LoadThemeDictionary(theme);
+
+                foreach (Type controlType in ExpectedCompositeAndXceedControlTypes)
+                {
+                    Assert.True(dict.Contains(controlType), $"{theme} に {controlType.Name} の暗黙スタイルがない");
+                    Assert.IsType<Style>(dict[controlType]);
+                }
+
+                foreach (object styleKey in ExpectedExplicitCompositeStyleKeys)
+                {
+                    Assert.True(dict.Contains(styleKey), $"{theme} に {styleKey} の明示スタイルがない");
+                    Assert.IsType<Style>(dict[styleKey]);
+                }
+
+                Control[] controls =
+                {
+                    new TabControl(),
+                    new TabItem { Header = "Tab" },
+                    new ComboBox(),
+                    new ComboBoxItem { Content = "Item" },
+                    new ListBox(),
+                    new ListBoxItem { Content = "Item" },
+                    new ListView(),
+                    new ListViewItem { Content = "Item" },
+                    new GridViewColumnHeader { Content = "Header" },
+                    new ContextMenu(),
+                    new Menu(),
+                    new MenuItem { Header = "Action" },
+                    new ToolBar(),
+                    new Thumb(),
+                    new WatermarkTextBox { Watermark = "Placeholder" },
+                    new ButtonSpinner(),
+                    new ButtonChrome { Content = "Chrome" },
+                    new SplitButton { Content = "Split" },
+                    new IntegerUpDown { Value = 10 },
+                    new DoubleUpDown { Value = 1.5 },
+                    new DecimalUpDown { Value = 2.5m },
+                    new SByteUpDown { Value = 3 },
+                    new UIntegerUpDown { Value = 4u },
+                    new ColorCanvas(),
+                    new ColorPicker(),
+                };
+
+                foreach (Control control in controls)
+                {
+                    control.Resources.MergedDictionaries.Add(dict);
+                    control.Style = (Style)dict[control.GetType()];
+                    control.ApplyTemplate();
+                }
+
+                var gridScrollViewer = new ScrollViewer { Content = new Border() };
+                gridScrollViewer.Resources.MergedDictionaries.Add(dict);
+                gridScrollViewer.Style = (Style)dict[GridView.GridViewScrollViewerStyleKey];
+                gridScrollViewer.ApplyTemplate();
+
+                var menuSeparator = new Separator();
+                menuSeparator.Resources.MergedDictionaries.Add(dict);
+                menuSeparator.Style = (Style)dict[MenuItem.SeparatorStyleKey];
+                menuSeparator.ApplyTemplate();
+            });
+        }
+
+        [Theory]
+        [InlineData("ModernLightTheme")]
+        [InlineData("ModernDarkTheme")]
+        public void ModernThemes_UpDownWithNumberInputStyle_RetainsMinWidthAndSpinnerTemplate(string theme)
+        {
+            WpfPanelTestRunner.Run(() =>
+            {
+                ResourceDictionary dict = LoadThemeDictionary(theme);
+
+                Assert.True(dict.Contains("NumberInputSmall"), $"{theme} に NumberInputSmall スタイルがない");
+                Assert.True(dict.Contains(typeof(ButtonSpinner)), $"{theme} に ButtonSpinner の暗黙スタイルがない");
+                Assert.True(dict.Contains(typeof(WatermarkTextBox)), $"{theme} に WatermarkTextBox の暗黙スタイルがない");
+
+                var upDown = new IntegerUpDown { Value = 42 };
+                upDown.Resources.MergedDictionaries.Add(dict);
+                upDown.Style = (Style)dict["NumberInputSmall"];
+
+                Assert.Equal(50d, upDown.MinWidth);
+                upDown.ApplyTemplate();
             });
         }
 
