@@ -311,6 +311,91 @@ namespace DS4WindowsTests
             });
         }
 
+        [Theory]
+        [InlineData("DefaultTheme")]
+        [InlineData("DarkTheme")]
+        [InlineData("ModernLightTheme")]
+        [InlineData("ModernDarkTheme")]
+        public void LabelWithExplicitForeground_IsNotClobberedByImplicitTextBlockStyle(string theme)
+        {
+            WpfPanelTestRunner.Run(() =>
+            {
+                ResourceDictionary dict = LoadThemeDictionary(theme);
+                var win = new Window
+                {
+                    Width = 300,
+                    Height = 200,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowInTaskbar = false,
+                    ShowActivated = false,
+                    WindowStyle = WindowStyle.None
+                };
+                win.Resources.MergedDictionaries.Add(dict);
+                win.Style = (Style)dict["WindowStyle"];
+
+                var highlightLabel = new Label
+                {
+                    Content = "Dpad Up",
+                    Background = (Brush)dict["KeyHighlight.Background"],
+                    Foreground = (Brush)dict["KeyHighlight.Foreground"]
+                };
+                var warningLabel = new Label
+                {
+                    Content = "Warning",
+                    Foreground = (Brush)dict["WarningBrush"]
+                };
+                var normalText = new TextBlock { Text = "Normal" };
+                var panel = new StackPanel();
+                panel.Children.Add(highlightLabel);
+                panel.Children.Add(warningLabel);
+                panel.Children.Add(normalText);
+                win.Content = panel;
+
+                win.Show();
+                try
+                {
+                    win.UpdateLayout();
+
+                    TextBlock highlightInner = Assert.IsAssignableFrom<TextBlock>(FindFirstVisualChild<TextBlock>(highlightLabel));
+                    TextBlock warningInner = Assert.IsAssignableFrom<TextBlock>(FindFirstVisualChild<TextBlock>(warningLabel));
+
+                    SolidColorBrush expectedHighlight = Assert.IsType<SolidColorBrush>(dict["KeyHighlight.Foreground"]);
+                    SolidColorBrush expectedWarning = Assert.IsType<SolidColorBrush>(dict["WarningBrush"]);
+                    SolidColorBrush expectedNormal = Assert.IsType<SolidColorBrush>(dict["ForegroundBrush"]);
+
+                    Assert.Equal(expectedHighlight.Color, Assert.IsType<SolidColorBrush>(highlightInner.Foreground).Color);
+                    Assert.Equal(expectedWarning.Color, Assert.IsType<SolidColorBrush>(warningInner.Foreground).Color);
+                    Assert.Equal(expectedNormal.Color, Assert.IsType<SolidColorBrush>(normalText.Foreground).Color);
+                }
+                finally
+                {
+                    win.Close();
+                }
+            });
+        }
+
+        private static T? FindFirstVisualChild<T>(DependencyObject parent) where T : DependencyObject
+        {
+            int count = VisualTreeHelper.GetChildrenCount(parent);
+            for (int i = 0; i < count; i++)
+            {
+                DependencyObject child = VisualTreeHelper.GetChild(parent, i);
+                if (child is T match)
+                {
+                    return match;
+                }
+
+                T? nested = FindFirstVisualChild<T>(child);
+                if (nested != null)
+                {
+                    return nested;
+                }
+            }
+
+            return null;
+        }
+
         private static ResourceDictionary LoadThemeDictionary(string theme)
         {
             var uri = new Uri($"/DS4Windows;component/UI/Themes/{theme}.xaml", UriKind.Relative);

@@ -236,7 +236,6 @@
                                    IsHitTestVisible="False"
                                    Background="{DynamicResource KeyHighlight.Background}"
                                    Foreground="{DynamicResource KeyHighlight.Foreground}"
-                                   IsEnabled="False"
                                    HorizontalContentAlignment="Center"
                                    VerticalContentAlignment="Center"/>
                         </controls:ControllerVisualizerControl>
@@ -248,7 +247,6 @@
             <TabControl x:Name="mapOptionsPanel"
                         DockPanel.Dock="Top"
                         Background="{DynamicResource BindingWindowBackground}"
-                        Foreground="{x:Null}"
                         BorderBrush="{x:Null}"
                         Margin="0">
                 <TabItem Header="{lex:Loc BindingWin.KeyAndRelMouse}">

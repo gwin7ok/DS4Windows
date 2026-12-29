@@ -80,11 +80,9 @@
     <Style x:Key="NumberInputLarge" TargetType="{x:Type Control}" BasedOn="{StaticResource NumberInputBase}"><Setter Property="MinWidth" Value="80"/></Style>
     <Style x:Key="NumberInputWide" TargetType="{x:Type Control}" BasedOn="{StaticResource NumberInputBase}"><Setter Property="MinWidth" Value="100"/></Style>
 
-    <!-- TextBlock Style -->
+    <!-- TextBlock Style（Foreground は Window / Control からの継承に任せ、Label.Foreground 等の明示指定を上書きしない） -->
     <Style x:Key="TextBlockStyle"
            TargetType="{x:Type TextBlock}">
-        <Setter Property="Foreground"
-                Value="{DynamicResource ForegroundBrush}"/>
         <Style.Triggers>
             <Trigger Property="IsEnabled"
                      Value="False">

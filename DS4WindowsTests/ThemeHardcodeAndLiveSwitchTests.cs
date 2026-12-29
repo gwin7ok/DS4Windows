@@ -62,6 +62,13 @@ namespace DS4WindowsTests
             string bindingWindowXaml = SourceText.Read("DS4Windows/UI/BindingWindow.xaml") ?? string.Empty;
             Assert.NotEmpty(bindingWindowXaml);
             Assert.Contains("{DynamicResource BindingWindowBackground}", bindingWindowXaml, StringComparison.Ordinal);
+            Assert.DoesNotContain("Foreground=\"{x:Null}\"", bindingWindowXaml, StringComparison.Ordinal);
+
+            int highlightLbStart = bindingWindowXaml.IndexOf("x:Name=\"highlightLb\"", StringComparison.Ordinal);
+            Assert.True(highlightLbStart >= 0, "BindingWindow.xaml に highlightLb が見つからない");
+            int highlightLbEnd = bindingWindowXaml.IndexOf("/>", highlightLbStart, StringComparison.Ordinal);
+            string highlightLbBlock = bindingWindowXaml.Substring(highlightLbStart, highlightLbEnd - highlightLbStart);
+            Assert.DoesNotContain("IsEnabled=\"False\"", highlightLbBlock, StringComparison.Ordinal);
         }
 
         [Fact]
