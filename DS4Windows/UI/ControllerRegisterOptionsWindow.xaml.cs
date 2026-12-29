@@ -19,9 +19,11 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 using System;
 using System.Diagnostics;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Navigation;
 using DS4Windows.Core.Updater;
 using DS4Windows.UI.ViewModels;
+using DS4Windows.UI.ViewModels.Util;
 
 namespace DS4Windows.UI
 {
@@ -32,9 +34,12 @@ namespace DS4Windows.UI
     {
         private ControllerRegDeviceOptsViewModel deviceOptsVM;
 
+        public ICommand CloseWindowCommand { get; }
+
         // 呼び出し側（MainWindow）が保持済みのサービスを渡す（Pure DI）
         public ControllerRegisterOptionsWindow(ControllerRegDeviceOptsViewModel viewModel)
         {
+            CloseWindowCommand = CommandGuard.CreateSync(Close, name: nameof(CloseWindowCommand));
             InitializeComponent();
             moonlightDocLink.NavigateUri = new Uri(ReleaseSource.MoonlightDocPageUri);
 

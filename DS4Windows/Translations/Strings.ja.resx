@@ -1695,4 +1695,13 @@ Disabled:
   <data name="ProfileImportOverwriteTitle" xml:space="preserve">
     <value>プロファイルの取り込み</value>
   </data>
+  <data name="MainWindow_ExColumnTip" xml:space="preserve">
+    <value>排他モード／HidHide の適用状態</value>
+  </data>
+  <data name="MainWindow_ColAction" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="MainWindow_LightbarColorTip" xml:space="preserve">
+    <value>クリックしてこのコントローラーのライトバー色を変更</value>
+  </data>
 </root>

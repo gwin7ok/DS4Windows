@@ -68,6 +68,12 @@ namespace DS4Windows.UI
                 //Console.WriteLine(e.Key);
                 //Console.WriteLine(e.SystemKey);
             }
+            else if (e.Key == Key.Escape && recordBoxVM.EditMacroIndex >= 0)
+            {
+                // 行のインライン編集中に Esc を押したときは編集のみ取り消し、ダイアログ自体は閉じない
+                RevertListItemTemplate();
+                e.Handled = true;
+            }
             else if (e.Key == Key.Delete && recordBoxVM.EditMacroIndex < 0 && macroListBox.SelectedItems.Count > 0)
             {
                 // 選択された行（Ctrl＋クリック・Shift＋クリックで選んだ複数の行を含む）をすべて消す

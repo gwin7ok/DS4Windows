@@ -17,7 +17,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Media;
+using DS4Windows.UI.ViewModels.Util;
 
 namespace DS4Windows.UI
 {
@@ -29,8 +31,11 @@ namespace DS4Windows.UI
         public delegate void ColorChangedHandler(ColorPickerWindow sender, Color color);
         public event ColorChangedHandler? ColorChanged;
 
+        public ICommand CloseWindowCommand { get; }
+
         public ColorPickerWindow()
         {
+            CloseWindowCommand = CommandGuard.CreateSync(Close, name: nameof(CloseWindowCommand));
             InitializeComponent();
         }
 

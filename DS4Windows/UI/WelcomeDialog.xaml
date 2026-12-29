@@ -69,7 +69,7 @@
                 </TextBlock>
             </StackPanel>
 
-            <Button x:Name="finishedBtn" Content="{lex:Loc WelcomeDialog_Finished}" HorizontalAlignment="Center" Padding="10,1" Style="{StaticResource CommonMargin}" Command="{Binding FinishCommand, RelativeSource={RelativeSource AncestorType=Window}}" DockPanel.Dock="Bottom" />
+            <Button x:Name="finishedBtn" Content="{lex:Loc WelcomeDialog_Finished}" HorizontalAlignment="Center" Padding="10,1" Margin="0,10,0,0" IsDefault="True" IsCancel="True" Style="{DynamicResource PrimaryButtonStyle}" Command="{Binding FinishCommand, RelativeSource={RelativeSource AncestorType=Window}}" DockPanel.Dock="Bottom" />
         </DockPanel>
     </ScrollViewer>
 </Window>

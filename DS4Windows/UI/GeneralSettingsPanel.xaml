@@ -27,29 +27,21 @@
                                     IsEnabled="False"
                                     ToolTip="{lex:Loc Resources:UseControllerForMapping}"/>
                 <CheckBox x:Name="useControllerReadoutCk"
-                          FlowDirection="RightToLeft"
                           Content="{lex:Loc GeneralSettingsPanel_ForReadout}"
                           VerticalAlignment="Center"
                           Margin="8,0,0,0"
                           IsChecked="{Binding UseControllerReadout}"
                           ToolTip="{lex:Loc Resources:UseControllerForMapping}"
-                          Command="{Binding UseControllerReadoutCommand, RelativeSource={RelativeSource AncestorType=UserControl}}">
-                    <CheckBox.Resources>
-                        <Style TargetType="{x:Type Path}">
-                            <Setter Property="FlowDirection"
-                                    Value="LeftToRight"/>
-                        </Style>
-                    </CheckBox.Resources>
-                </CheckBox>
+                          Command="{Binding UseControllerReadoutCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal"
-                        Height="40"
+                        MinHeight="32"
                         Margin="0,4,0,0">
                 <Label Content="{lex:Loc MouseSensitivity}"
                        VerticalAlignment="Center"/>
                 <xctk:IntegerUpDown d:IsHidden="True"
                                     Style="{StaticResource NumberInputSmall}"
-                                    Height="20"
+                                    MinHeight="22"
                                     Value="{Binding ButtonMouseSensitivity,FallbackValue=25}"
                                     Minimum="0"
                                     Maximum="255"
@@ -61,13 +53,14 @@
                            Margin="10,0,0,0"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal"
-                        Height="40">
+                        MinHeight="32"
+                        Margin="0,4,0,0">
                 <Label Content="{lex:Loc MouseVerticalScale}"
                        ContentStringFormat="{}{0}:"
                        VerticalAlignment="Center"/>
                 <xctk:IntegerUpDown d:IsHidden="True"
                                     Style="{StaticResource NumberInputSmall}"
-                                    Height="20"
+                                    MinHeight="22"
                                     Value="{Binding ButtonMouseVerticalScale,FallbackValue='100'}"
                                     Minimum="0"
                                     Maximum="500"
@@ -133,7 +126,7 @@
                 </Button>
             </StackPanel>
             <StackPanel Orientation="Horizontal"
-                        Height="30"
+                        MinHeight="30"
                         Margin="0,6,0,0">
                 <CheckBox Content="{lex:Loc IdleDisconnect}"
                           VerticalAlignment="Center"
@@ -143,7 +136,7 @@
                                     Value="{Binding IdleDisconnect,FallbackValue=5}"
                                     IsEnabled="{Binding IdleDisconnectExists}"
                                     Style="{StaticResource NumberInputSmall}"
-                                    Height="20"
+                                    MinHeight="22"
                                     Minimum="0"
                                     Maximum="60"
                                     Margin="10,0,0,0"/>

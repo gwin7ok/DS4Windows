@@ -93,6 +93,11 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn x:Name="exclusiveColumn" Header="{lex:Loc MainWindow_Ex}" Width="50">
+                                    <GridViewColumn.HeaderContainerStyle>
+                                        <Style TargetType="{x:Type GridViewColumnHeader}" BasedOn="{StaticResource {x:Type GridViewColumnHeader}}">
+                                            <Setter Property="ToolTip" Value="{lex:Loc MainWindow_ExColumnTip}" />
+                                        </Style>
+                                    </GridViewColumn.HeaderContainerStyle>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Width="{Binding ElementName=exclusiveColumn, Path=Width}">
@@ -129,7 +134,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn x:Name="editColumn" Width="100">
+                                <GridViewColumn x:Name="editColumn" Header="{lex:Loc MainWindow_ColAction}" Width="100">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Width="{Binding ElementName=editColumn, Path=Width}">
@@ -174,7 +179,7 @@
                                             <StackPanel Width="{Binding ElementName=customColorColumn, Path=Width}">
                                                 <!--<xctk:ColorPicker x:Name="customColorPick" SelectedColor="{Binding LightColor, Mode=OneWay}" Width="150"
                                                                   ShowTabHeaders="False" ColorMode="ColorCanvas" SelectedColorChanged="CustomColorPick_SelectedColorChanged" />-->
-                                                <Button x:Name="LightColorBtn" Width="120" Height="20" Background="{Binding LightColor, Mode=OneWay}" Tag="{Binding DevIndex, Mode=OneTime}" Click="LightColorBtn_Click">
+                                                <Button x:Name="LightColorBtn" Width="120" Height="20" Style="{DynamicResource ColorSwatchButtonStyle}" ToolTip="{lex:Loc MainWindow_LightbarColorTip}" Background="{Binding LightColor, Mode=OneWay}" Tag="{Binding DevIndex, Mode=OneTime}" Click="LightColorBtn_Click">
                                                     <!--<Button.ContextMenu>
                                                         <ContextMenu>
                                                             <MenuItem Header="{lex:Loc MainWindow_UseProfileColor}" IsCheckable="True" />
@@ -211,7 +216,7 @@
                                 </StackPanel>
                             </Button.Content>
                         </Button>
-                        <Button x:Name="deleteProfBtn" Margin="10,0,0,0" Command="{Binding DeleteProfileCommand}">
+                        <Button x:Name="deleteProfBtn" Margin="10,0,0,0" Style="{DynamicResource DestructiveButtonStyle}" Command="{Binding DeleteProfileCommand}">
                             <Button.Content>
                                 <StackPanel Orientation="Horizontal">
                                     <Image Source="{Binding DeleteProfile, Source={StaticResource ImgLocPaths}}" />
@@ -531,9 +536,9 @@
             </TabItem>
             <TabItem Header="{lex:Loc Log}">
                 <DockPanel>
-                    <DockPanel Height="20" DockPanel.Dock="Bottom" Margin="4,8">
+                    <DockPanel MinHeight="24" DockPanel.Dock="Bottom" Margin="4,8">
                         <Button x:Name="exportLogBtn" Content="{lex:Loc Export}" HorizontalAlignment="Left" Padding="20,1" Command="{Binding DataContext.ExportLogCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
-                        <Button x:Name="clearLogBtn" Content="{lex:Loc Clear}" DockPanel.Dock="Right" Padding="20,1" Margin="100,0,0,0" Command="{Binding DataContext.ClearLogCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+                        <Button x:Name="clearLogBtn" Content="{lex:Loc Clear}" DockPanel.Dock="Right" Padding="20,1" Margin="100,0,0,0" Style="{DynamicResource DestructiveButtonStyle}" Command="{Binding DataContext.ClearLogCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
                     </DockPanel>
                     <ListView x:Name="logListView" PreviewMouseUp="LogListView_PreviewMouseUp" DockPanel.Dock="Top" ItemsSource="{Binding LogItems}" Margin="0">
                         <!-- ダブルクリックのコマンドは、InputBindings の中では祖先を探せないため、code-behind で結ぶ（MainWindow のコンストラクター） -->

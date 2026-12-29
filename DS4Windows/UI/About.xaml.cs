@@ -17,7 +17,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 using System.Windows;
+using System.Windows.Input;
 using DS4Windows.UI.ViewModels;
+using DS4Windows.UI.ViewModels.Util;
 
 namespace DS4Windows.UI
 {
@@ -26,11 +28,14 @@ namespace DS4Windows.UI
     /// </summary>
     public partial class About : Window
     {
+        public ICommand CloseWindowCommand { get; }
+
         // 開くリンクとバージョンは ViewModel が持つ（View は OS の呼び出しもサービスも参照しない）。
         public About(AboutViewModel viewModel)
         {
             if (viewModel == null) throw new System.ArgumentNullException(nameof(viewModel));
 
+            CloseWindowCommand = CommandGuard.CreateSync(Close, name: nameof(CloseWindowCommand));
             InitializeComponent();
             DataContext = viewModel;
 

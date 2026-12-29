@@ -14,6 +14,11 @@
              mc:Ignorable="d"
              d:DesignHeight="550"
              d:DesignWidth="1000">
+    <UserControl.InputBindings>
+        <KeyBinding Key="S"
+                    Modifiers="Control"
+                    Command="{Binding SaveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+    </UserControl.InputBindings>
     <UserControl.Resources>
         <DataTemplate x:Key="NameHeaderTemplate">
             <Button Command="{Binding SortColumnCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Tag, RelativeSource={RelativeSource Self}}"
@@ -104,6 +109,7 @@
             <Button x:Name="saveBtn"
                     Content="{lex:Loc SaveProfile}"
                     Margin="10,0,0,0"
+                    Style="{DynamicResource PrimaryButtonStyle}"
                     Command="{Binding SaveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
             <Button x:Name="cancelBtn"
                     Content="{lex:Loc Cancel}"
@@ -368,6 +374,7 @@
                                 Canvas.Right="0"
                                 Canvas.Top="224"
                                 Padding="8,1"
+                                Style="{DynamicResource DestructiveButtonStyle}"
                                 Command="{Binding ResetAllControlsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
                     </controls:ControllerVisualizerControl>
 
@@ -456,6 +463,7 @@
                                     Content="{lex:Loc RemoveAction}"
                                     IsEnabled="{Binding ItemSelected}"
                                     Margin="5,0,0,0"
+                                    Style="{DynamicResource DestructiveButtonStyle}"
                                     Command="{Binding RemoveActionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
                             <Button Content="{lex:Loc ExportSpecialActions}"
                                     Margin="5 0 0 0"
@@ -495,6 +503,8 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock Text="{Binding ActionName}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding ActionName}"
                                                            Margin="4,0,0,0">
                                                     <!-- 4.0.1: 欠落しているときだけ灰色。通常はテーマの文字色（以前は Converter が黒を固定で返し、ダークテーマで読めなかった） -->
                                                     <TextBlock.Style>
@@ -516,17 +526,25 @@
                                         <GridViewColumn.Header>
                                             <ContentControl ContentTemplate="{StaticResource TriggerHeaderTemplate}"/>
                                         </GridViewColumn.Header>
-                                        <GridViewColumn.DisplayMemberBinding>
-                                            <Binding Path="Controls"/>
-                                        </GridViewColumn.DisplayMemberBinding>
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Controls}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding Controls}"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
                                     <GridViewColumn Width="200">
                                         <GridViewColumn.Header>
                                             <ContentControl ContentTemplate="{StaticResource ActionHeaderTemplate}"/>
                                         </GridViewColumn.Header>
-                                        <GridViewColumn.DisplayMemberBinding>
-                                            <Binding Path="ActionDescription"/>
-                                        </GridViewColumn.DisplayMemberBinding>
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding ActionDescription}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding ActionDescription}"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
                                 </GridView>
                             </ListView.View>

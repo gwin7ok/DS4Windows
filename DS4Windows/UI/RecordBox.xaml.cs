@@ -131,6 +131,9 @@ namespace DS4Windows.UI
 
         private void CancelMacro()
         {
+            // 録画中に Esc などで誤って記録画面が閉じるのを防ぐ
+            if (recordBoxVM.Recording) return;
+
             DataContext = null;
             Cancel?.Invoke(this, EventArgs.Empty);
         }

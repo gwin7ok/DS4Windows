@@ -2662,4 +2662,13 @@ Scan Code: Keys are interpreted differently. May be needed for certain games
   <data name="ModernDark" xml:space="preserve">
     <value>Modern Dark</value>
   </data>
+  <data name="MainWindow_ExColumnTip" xml:space="preserve">
+    <value>Exclusive Mode / HidHide status for this controller</value>
+  </data>
+  <data name="MainWindow_ColAction" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="MainWindow_LightbarColorTip" xml:space="preserve">
+    <value>Click to customize this controller's lightbar color</value>
+  </data>
 </root>

@@ -23,11 +23,12 @@
         <DockPanel DockPanel.Dock="Bottom">
             <DockPanel DockPanel.Dock="Left">
                 <ListView x:Name="triggersListView" Tag="{Binding TriggerError, ValidatesOnNotifyDataErrors=True}" Width="200"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                           ItemsSource="{Binding TriggerOptions}">
                     <ListView.View>
                         <GridView>
                             <GridView.Columns>
-                                <GridViewColumn Header="{lex:Loc Trigger}" Width="170">
+                                <GridViewColumn Header="{lex:Loc Trigger}" Width="168">
                                     <GridViewColumn.HeaderContainerStyle>
                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                             <Setter Property="HorizontalContentAlignment" Value="Left" />
@@ -184,7 +185,7 @@
                                 <CheckBox Content="{lex:Loc SpecialActionEdit.ViaLightbar}" IsChecked="{Binding Lightbar,ValidatesOnNotifyDataErrors=True}" Margin="{StaticResource spaceMargin}" />
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,8">
                                     <StackPanel HorizontalAlignment="Left">
-                                        <Button x:Name="batteryLowColorBtn" Width="20" Height="20" Click="BatteryEmptyColorBtn_Click">
+                                        <Button x:Name="batteryLowColorBtn" Width="20" Height="20" Style="{DynamicResource ColorSwatchButtonStyle}" Click="BatteryEmptyColorBtn_Click">
                                             <Button.Background>
                                                 <SolidColorBrush Color="{Binding EmptyColor, Converter={x:Static localConverters:DS4ColorToMediaColorConverter.Instance}, FallbackValue=#FFFF0000}"/>
                                             </Button.Background>
@@ -200,7 +201,7 @@
                                         </Button.Background>
                                     </Button>
                                     <StackPanel Width="50">
-                                        <Button x:Name="batteryFullColorBtn" Width="20" Height="20"
+                                        <Button x:Name="batteryFullColorBtn" Width="20" Height="20" Style="{DynamicResource ColorSwatchButtonStyle}"
                                                 HorizontalAlignment="Center" Click="BatteryFullColorBtn_Click">
                                             <Button.Background>
                                                 <SolidColorBrush Color="{Binding FullColor, Converter={x:Static localConverters:DS4ColorToMediaColorConverter.Instance}, FallbackValue=#FF00FF00}"/>
@@ -241,7 +242,8 @@
                                 </StackPanel>
                                 <local:WindowTargetEditor x:Name="focusWindowTarget" Path="{Binding WindowPath, ValidatesOnNotifyDataErrors=True}"
                                                           Title="{Binding TitleText, ValidatesOnNotifyDataErrors=True}"
-                                                          TitleMatchMode="{Binding TitleMatchMode}" />
+                                                          TitleMatchMode="{Binding TitleMatchMode}"
+                                                          Validation.ErrorTemplate="{DynamicResource ModernValidationErrorTemplate}" />
                                 <!-- 前面化に成功したあと、そのウィンドウの中央へマウスポインターを移動する -->
                                 <CheckBox Content="{lex:Loc SpecialActionEdit.FocusWindowCenterCursor}" Margin="0,8,0,0"
                                           IsChecked="{Binding CenterCursor}" />
@@ -255,7 +257,7 @@
                     </TabControl>
 
                     <UniformGrid Rows="1">
-                        <Button x:Name="saveBtn" Content="{lex:Loc Save}" Margin="0,0,5,0" Click="SaveBtn_Click" DataContext="{Binding DataContext, ElementName=actionTypeCombo}" IsEnabled="{Binding CanSave, FallbackValue=False}" />
+                        <Button x:Name="saveBtn" Content="{lex:Loc Save}" Margin="0,0,5,0" Style="{DynamicResource PrimaryButtonStyle}" Click="SaveBtn_Click" DataContext="{Binding DataContext, ElementName=actionTypeCombo}" IsEnabled="{Binding CanSave, FallbackValue=False}" />
                         <Button x:Name="cancelBtn" Content="{lex:Loc Cancel}" Margin="5,0,0,0" Click="CancelBtn_Click" />
                     </UniformGrid>
                 </StackPanel>

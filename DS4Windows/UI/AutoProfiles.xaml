@@ -35,10 +35,10 @@
                                 </Style.Triggers>
                             </Style>
                         </StackPanel.Style>
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Height="30">
-                            <Button x:Name="removeAutoBtn" Content="{lex:Loc Remove}" Height="20" Padding="1" Width="80"
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" MinHeight="30">
+                            <Button x:Name="removeAutoBtn" Content="{lex:Loc Remove}" MinHeight="22" Padding="1" Width="80" Style="{DynamicResource DestructiveButtonStyle}"
                         IsEnabled="{Binding Exists}" Command="{Binding DataContext.RemoveAutoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
-                            <Button x:Name="saveAutoBtn" Content="{lex:Loc Save}" Margin="20,0,0,0" Height="20" Width="80" Command="{Binding DataContext.SaveAutoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                            <Button x:Name="saveAutoBtn" Content="{lex:Loc Save}" Margin="20,0,0,0" MinHeight="22" Width="80" Style="{DynamicResource PrimaryButtonStyle}" Command="{Binding DataContext.SaveAutoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
                         </StackPanel>
                         <Grid x:Name="autoProfilesGrid" Margin="0,8">
                             <Grid.RowDefinitions>

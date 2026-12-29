@@ -44,7 +44,7 @@
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
             <Button x:Name="okBtn" Content="{lex:Loc OK}" Width="100" Height="30" Margin="0,0,10,0"
-                    Click="OkBtn_Click" IsDefault="True"/>
+                    Style="{DynamicResource PrimaryButtonStyle}" Click="OkBtn_Click" IsDefault="True"/>
             <Button x:Name="cancelBtn" Content="{lex:Loc Cancel}" Width="100" Height="30"
                     Click="CancelBtn_Click" IsCancel="True"/>
         </StackPanel>
