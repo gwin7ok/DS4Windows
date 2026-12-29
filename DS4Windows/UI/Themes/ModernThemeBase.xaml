@@ -1,0 +1,312 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit">
+    <!-- Window Style -->
+    <Style x:Key="WindowStyle"
+           TargetType="{x:Type Window}">
+        <Setter Property="InputMethod.IsInputMethodEnabled"
+                Value="True"/>
+        <Setter Property="InputMethod.PreferredImeState"
+                Value="Off"/>
+        <Setter Property="Background"
+                Value="{DynamicResource BackgroundBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource ForegroundBrush}"/>
+        <Setter Property="TextOptions.TextFormattingMode"
+                Value="Display"/>
+        <Setter Property="UseLayoutRounding"
+                Value="True"/>
+    </Style>
+
+    <!-- Label Style -->
+    <Style x:Key="LabelStyle"
+           TargetType="{x:Type Label}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource ForegroundBrush}"/>
+    </Style>
+
+    <!-- 数値の表示と入力の大きさ（見切れ防止の寸法）。DefaultTheme.xaml と同じ寸法で持つ（ThemeTokenRuleTests が一致を検査する） -->
+    <Style x:Key="ReadingValueLabel" TargetType="{x:Type Label}" BasedOn="{StaticResource LabelStyle}">
+        <Setter Property="Width" Value="34"/>
+        <Setter Property="Padding" Value="1,2"/>
+        <Setter Property="HorizontalContentAlignment" Value="Right"/>
+    </Style>
+    <Style x:Key="ReadingValueLabelWide" TargetType="{x:Type Label}" BasedOn="{StaticResource LabelStyle}">
+        <Setter Property="Width" Value="40"/>
+        <Setter Property="Padding" Value="1,2"/>
+        <Setter Property="HorizontalContentAlignment" Value="Right"/>
+    </Style>
+    <Style x:Key="ReadingValueLabelCentered" TargetType="{x:Type Label}" BasedOn="{StaticResource LabelStyle}">
+        <Setter Property="Width" Value="38"/>
+        <Setter Property="Padding" Value="1,1"/>
+        <Setter Property="HorizontalContentAlignment" Value="Right"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="NumberInputSmall" TargetType="{x:Type Control}"><Setter Property="MinWidth" Value="50"/></Style>
+    <Style x:Key="NumberInputMedium" TargetType="{x:Type Control}"><Setter Property="MinWidth" Value="60"/></Style>
+    <Style x:Key="NumberInputLarge" TargetType="{x:Type Control}"><Setter Property="MinWidth" Value="80"/></Style>
+    <Style x:Key="NumberInputWide" TargetType="{x:Type Control}"><Setter Property="MinWidth" Value="100"/></Style>
+
+    <!-- FlowDocument Style (Changelog / Markdown) -->
+    <Style TargetType="FlowDocument"
+           x:Key="DocumentStyleGithubLike">
+        <Setter Property="Foreground"
+                Value="{DynamicResource ForegroundBrush}"/>
+        <Setter Property="Background"
+                Value="{DynamicResource BackgroundBrush}"/>
+        <Setter Property="FontFamily"
+                Value="Segoe UI, Yu Gothic UI, Meiryo"/>
+        <Setter Property="TextAlignment"
+                Value="Left"/>
+        <Setter Property="PagePadding"
+                Value="0"/>
+        <Setter Property="FontSize"
+                Value="14"/>
+
+        <Style.Resources>
+            <Style TargetType="Section">
+                <Style.Triggers>
+                    <Trigger Property="Tag"
+                             Value="Blockquote">
+                        <Setter Property="Padding"
+                                Value="10, 5"/>
+                        <Setter Property="BorderBrush"
+                                Value="{DynamicResource Template.Document.Border}"/>
+                        <Setter Property="BorderThickness"
+                                Value="5,0,0,0"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="avalonEdit:TextEditor">
+                <Setter Property="Background"
+                        Value="{DynamicResource Template.Document.CodeBackground}"/>
+                <Setter Property="Foreground"
+                        Value="{DynamicResource ForegroundBrush}"/>
+                <Setter Property="HorizontalScrollBarVisibility"
+                        Value="Auto"/>
+                <Setter Property="VerticalScrollBarVisibility"
+                        Value="Auto"/>
+                <Setter Property="Margin"
+                        Value="2,0,2,0"/>
+                <Setter Property="Padding"
+                        Value="3"/>
+            </Style>
+
+            <Style TargetType="Paragraph">
+                <Setter Property="Margin"
+                        Value="0, 7, 0, 0"/>
+
+                <Style.Triggers>
+                    <Trigger Property="Tag"
+                             Value="Heading1">
+                        <Setter Property="Margin"
+                                Value="0, 0, 15, 0"/>
+                        <Setter Property="Foreground"
+                                Value="{DynamicResource Template.Document.Heading}"/>
+                        <Setter Property="FontSize"
+                                Value="28"/>
+                        <Setter Property="FontWeight"
+                                Value="UltraBold"/>
+                    </Trigger>
+
+                    <Trigger Property="Tag"
+                             Value="Heading2">
+                        <Setter Property="Margin"
+                                Value="0, 0, 15, 0"/>
+                        <Setter Property="Foreground"
+                                Value="{DynamicResource Template.Document.Heading}"/>
+                        <Setter Property="FontSize"
+                                Value="21"/>
+                        <Setter Property="FontWeight"
+                                Value="Bold"/>
+                    </Trigger>
+
+                    <Trigger Property="Tag"
+                             Value="Heading3">
+                        <Setter Property="Margin"
+                                Value="0, 0, 10, 0"/>
+                        <Setter Property="Foreground"
+                                Value="{DynamicResource Template.Document.Heading}"/>
+                        <Setter Property="FontSize"
+                                Value="17.5"/>
+                        <Setter Property="FontWeight"
+                                Value="Bold"/>
+                    </Trigger>
+
+                    <Trigger Property="Tag"
+                             Value="Heading4">
+                        <Setter Property="Margin"
+                                Value="0, 0, 5, 0"/>
+                        <Setter Property="Foreground"
+                                Value="{DynamicResource Template.Document.Heading}"/>
+                        <Setter Property="FontSize"
+                                Value="14"/>
+                        <Setter Property="FontWeight"
+                                Value="Bold"/>
+                    </Trigger>
+
+                    <Trigger Property="Tag"
+                             Value="CodeBlock">
+                        <Setter Property="FontFamily"
+                                Value="Courier New"/>
+                        <Setter Property="FontSize"
+                                Value="11.9"/>
+                        <Setter Property="Background"
+                                Value="{DynamicResource Template.Document.CodeBackground}"/>
+                        <Setter Property="Foreground"
+                                Value="{DynamicResource ForegroundBrush}"/>
+                        <Setter Property="Padding"
+                                Value="20, 10"/>
+                    </Trigger>
+
+                    <Trigger Property="Tag"
+                             Value="Note">
+                        <Setter Property="Margin"
+                                Value="5,0,5,0"/>
+                        <Setter Property="Padding"
+                                Value="10, 5"/>
+                        <Setter Property="BorderBrush"
+                                Value="{DynamicResource Template.Document.Border}"/>
+                        <Setter Property="BorderThickness"
+                                Value="3,3,3,3"/>
+                        <Setter Property="Background"
+                                Value="{DynamicResource Template.Document.QuoteBackground}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="Run">
+                <Style.Triggers>
+                    <Trigger Property="Tag"
+                             Value="CodeSpan">
+                        <Setter Property="FontFamily"
+                                Value="Courier New"/>
+                        <Setter Property="FontSize"
+                                Value="11.9"/>
+                        <Setter Property="Background"
+                                Value="{DynamicResource Template.Document.InlineCodeBackground}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="Span">
+                <Style.Triggers>
+                    <Trigger Property="Tag"
+                             Value="CodeSpan">
+                        <Setter Property="FontFamily"
+                                Value="Courier New"/>
+                        <Setter Property="FontSize"
+                                Value="11.9"/>
+                        <Setter Property="Background"
+                                Value="{DynamicResource Template.Document.InlineCodeBackground}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="Hyperlink">
+                <Setter Property="Foreground"
+                        Value="{DynamicResource LinkBrush}"/>
+                <Setter Property="TextDecorations"
+                        Value="None"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver"
+                             Value="True">
+                        <Setter Property="Foreground"
+                                Value="{DynamicResource LinkHoverBrush}"/>
+                        <Setter Property="TextDecorations"
+                                Value="Underline"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="Image">
+                <Setter Property="RenderOptions.BitmapScalingMode"
+                        Value="NearestNeighbor"/>
+                <Style.Triggers>
+                    <Trigger Property="Tag"
+                             Value="imageright">
+                        <Setter Property="Margin"
+                                Value="20,0,0,0"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="Table">
+                <Setter Property="CellSpacing"
+                        Value="0"/>
+                <Setter Property="BorderThickness"
+                        Value="0.5"/>
+                <Setter Property="BorderBrush"
+                        Value="{DynamicResource Template.Document.TableBorder}"/>
+                <Style.Resources>
+                    <Style TargetType="TableCell">
+                        <Setter Property="BorderThickness"
+                                Value="0.5"/>
+                        <Setter Property="BorderBrush"
+                                Value="{DynamicResource Template.Document.TableBorder}"/>
+                        <Setter Property="Padding"
+                                Value="13, 6"/>
+                    </Style>
+                </Style.Resources>
+            </Style>
+
+            <Style TargetType="TableRowGroup">
+                <Style.Triggers>
+                    <Trigger Property="Tag"
+                             Value="TableHeader">
+                        <Setter Property="FontWeight"
+                                Value="Bold"/>
+                        <Setter Property="Background"
+                                Value="{DynamicResource Template.Document.TableRowAlt}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="TableRow">
+                <Setter Property="Background"
+                        Value="{DynamicResource Template.Document.TableRow}"/>
+                <Style.Triggers>
+                    <Trigger Property="Tag"
+                             Value="EvenTableRow">
+                        <Setter Property="Background"
+                                Value="{DynamicResource Template.Document.TableRowAlt}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="BlockUIContainer">
+                <Style.Triggers>
+                    <Trigger Property="Tag"
+                             Value="RuleSingle">
+                        <Setter Property="Margin"
+                                Value="0,3"/>
+                    </Trigger>
+
+                    <Trigger Property="Tag"
+                             Value="RuleDouble">
+                        <Setter Property="Margin"
+                                Value="0,3"/>
+                    </Trigger>
+
+                    <Trigger Property="Tag"
+                             Value="RuleBold">
+                        <Setter Property="Margin"
+                                Value="0,3"/>
+                    </Trigger>
+
+                    <Trigger Property="Tag"
+                             Value="RuleBoldWithSingle">
+                        <Setter Property="Margin"
+                                Value="0,3"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </Style.Resources>
+    </Style>
+
+    <!-- Implicit Styles -->
+    <Style TargetType="{x:Type Window}" BasedOn="{StaticResource WindowStyle}"/>
+    <Style TargetType="{x:Type Label}" BasedOn="{StaticResource LabelStyle}"/>
+    <Style TargetType="{x:Type FlowDocument}" BasedOn="{StaticResource DocumentStyleGithubLike}"/>
+</ResourceDictionary>
