@@ -129,7 +129,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="1"/>
+                Value="6,1"/>
         <Setter Property="HorizontalContentAlignment"
                 Value="Center"/>
         <Setter Property="VerticalContentAlignment"
@@ -285,7 +285,7 @@
         <Setter Property="BorderThickness"
                 Value="1"/>
         <Setter Property="Padding"
-                Value="1"/>
+                Value="6,1"/>
         <Setter Property="HorizontalContentAlignment"
                 Value="Center"/>
         <Setter Property="VerticalContentAlignment"
@@ -955,7 +955,9 @@
                     <Ellipse x:Name="thumbGrip"
                              Width="14"
                              Height="14"
-                             Fill="{DynamicResource AccentBrush}"/>
+                             Fill="{DynamicResource AccentBrush}"
+                             Stroke="{DynamicResource ControlBrush}"
+                             StrokeThickness="1.5"/>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver"
                                  Value="True">
@@ -1043,6 +1045,10 @@
 
     <ControlTemplate x:Key="ModernSliderHorizontalTemplate"
                      TargetType="{x:Type Slider}">
+        <Border x:Name="SliderRootBorder"
+                Background="{TemplateBinding Background}"
+                CornerRadius="3"
+                SnapsToDevicePixels="True">
         <Grid Background="Transparent"
               SnapsToDevicePixels="True">
             <Grid.RowDefinitions>
@@ -1088,6 +1094,7 @@
                      Fill="{DynamicResource Modern.Glyph.Normal}"
                      Visibility="Collapsed"/>
         </Grid>
+        </Border>
         <ControlTemplate.Triggers>
             <Trigger Property="TickPlacement"
                      Value="TopLeft">
@@ -1124,6 +1131,10 @@
 
     <ControlTemplate x:Key="ModernSliderVerticalTemplate"
                      TargetType="{x:Type Slider}">
+        <Border x:Name="SliderRootBorder"
+                Background="{TemplateBinding Background}"
+                CornerRadius="3"
+                SnapsToDevicePixels="True">
         <Grid Background="Transparent"
               SnapsToDevicePixels="True">
             <Grid.ColumnDefinitions>
@@ -1169,6 +1180,7 @@
                      Fill="{DynamicResource Modern.Glyph.Normal}"
                      Visibility="Collapsed"/>
         </Grid>
+        </Border>
         <ControlTemplate.Triggers>
             <Trigger Property="TickPlacement"
                      Value="TopLeft">
@@ -2257,6 +2269,10 @@
                             <Setter TargetName="ColumnDefinition1" Property="Width" Value="Auto"/>
                             <Setter TargetName="RowDefinition0" Property="Height" Value="*"/>
                             <Setter TargetName="RowDefinition1" Property="Height" Value="0"/>
+                        </Trigger>
+                        <Trigger SourceName="HeaderPanel" Property="ActualHeight" Value="0">
+                            <Setter TargetName="HeaderBorder" Property="BorderThickness" Value="0"/>
+                            <Setter TargetName="HeaderBorder" Property="Padding" Value="0"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

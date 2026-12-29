@@ -43,6 +43,11 @@
             <Setter Property="FontSize"
                     Value="12"/>
         </Style>
+        <Style TargetType="Button"
+               BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Padding"
+                    Value="1"/>
+        </Style>
     </Window.Resources>
     <!-- Reduce overall font size for this window's content (except inputs)
             Inputs are restored to readable size by styles above. -->

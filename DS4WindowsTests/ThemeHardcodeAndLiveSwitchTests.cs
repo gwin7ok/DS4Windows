@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Media;
@@ -8,6 +9,7 @@ using DS4Windows.Core.Profiles;
 using DS4Windows.Input;
 using DS4Windows.Processing.Abstractions;
 using DS4Windows.UI;
+using DS4Windows.UI.Converters;
 using DS4Windows.UI.ViewModels;
 using Xunit;
 
@@ -52,12 +54,14 @@ namespace DS4WindowsTests
             Assert.DoesNotContain("Foreground=\"{Binding Color}\"", lastMsgBlock, StringComparison.Ordinal);
             Assert.Contains("WarningBrush", lastMsgBlock, StringComparison.Ordinal);
             Assert.Contains("ForegroundBrush", lastMsgBlock, StringComparison.Ordinal);
+            Assert.Contains("escapeAccessConvert", lastMsgBlock, StringComparison.Ordinal);
 
             string profileEditorXaml = SourceText.Read("DS4Windows/UI/ProfileEditor.xaml") ?? string.Empty;
             Assert.NotEmpty(profileEditorXaml);
             Assert.DoesNotContain("SystemColors.ControlColorKey", profileEditorXaml, StringComparison.Ordinal);
             Assert.DoesNotContain("Value=\"Gray\"", profileEditorXaml, StringComparison.Ordinal);
             Assert.DoesNotContain("Foreground=\"WhiteSmoke\"", profileEditorXaml, StringComparison.Ordinal);
+            Assert.Contains("Canvas.Right=\"0\"", profileEditorXaml, StringComparison.Ordinal);
 
             string bindingWindowXaml = SourceText.Read("DS4Windows/UI/BindingWindow.xaml") ?? string.Empty;
             Assert.NotEmpty(bindingWindowXaml);
@@ -69,6 +73,14 @@ namespace DS4WindowsTests
             int highlightLbEnd = bindingWindowXaml.IndexOf("/>", highlightLbStart, StringComparison.Ordinal);
             string highlightLbBlock = bindingWindowXaml.Substring(highlightLbStart, highlightLbEnd - highlightLbStart);
             Assert.DoesNotContain("IsEnabled=\"False\"", highlightLbBlock, StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void EscapeAccessKeysConverter_EscapesUnderscores_AndHandlesNull()
+        {
+            var converter = new EscapeAccessKeysConverter();
+            Assert.Equal("原神DS4__for__gwin", converter.Convert("原神DS4_for_gwin", typeof(string), null, CultureInfo.InvariantCulture));
+            Assert.Equal(string.Empty, converter.Convert(null, typeof(string), null, CultureInfo.InvariantCulture));
         }
 
         [Fact]

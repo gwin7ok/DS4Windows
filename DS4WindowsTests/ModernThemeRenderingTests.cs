@@ -375,6 +375,84 @@ namespace DS4WindowsTests
             });
         }
 
+        [Theory]
+        [InlineData("ModernLightTheme")]
+        [InlineData("ModernDarkTheme")]
+        public void Slider_Template_PreservesExplicitBackground(string theme)
+        {
+            WpfPanelTestRunner.Run(() =>
+            {
+                ResourceDictionary dict = LoadThemeDictionary(theme);
+
+                var hSlider = new Slider { Orientation = Orientation.Horizontal, Background = Brushes.Red };
+                hSlider.Resources.MergedDictionaries.Add(dict);
+                hSlider.Style = (Style)dict[typeof(Slider)];
+                hSlider.ApplyTemplate();
+
+                Border hRoot = Assert.IsType<Border>(hSlider.Template.FindName("SliderRootBorder", hSlider));
+                Assert.Same(Brushes.Red, hRoot.Background);
+
+                var vSlider = new Slider { Orientation = Orientation.Vertical, Background = Brushes.Blue };
+                vSlider.Resources.MergedDictionaries.Add(dict);
+                vSlider.Style = (Style)dict[typeof(Slider)];
+                vSlider.ApplyTemplate();
+
+                Border vRoot = Assert.IsType<Border>(vSlider.Template.FindName("SliderRootBorder", vSlider));
+                Assert.Same(Brushes.Blue, vRoot.Background);
+            });
+        }
+
+        [Fact]
+        public void TabControl_CollapsedHeadersHideBottomBorder_AndVisibleHeadersKeepBorder()
+        {
+            WpfPanelTestRunner.Run(() =>
+            {
+                ResourceDictionary dict = LoadThemeDictionary("ModernLightTheme");
+                var win = new Window
+                {
+                    Width = 400,
+                    Height = 300,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowInTaskbar = false,
+                    ShowActivated = false,
+                    WindowStyle = WindowStyle.None
+                };
+                win.Resources.MergedDictionaries.Add(dict);
+
+                var collapsedTabs = new TabControl();
+                collapsedTabs.Items.Add(new TabItem { Header = "Normal", Visibility = Visibility.Collapsed, Content = new TextBlock { Text = "Body" } });
+                collapsedTabs.SelectedIndex = 0;
+
+                var visibleTabs = new TabControl();
+                visibleTabs.Items.Add(new TabItem { Header = "Tab1", Content = new TextBlock { Text = "Body1" } });
+                visibleTabs.SelectedIndex = 0;
+
+                var stack = new StackPanel();
+                stack.Children.Add(collapsedTabs);
+                stack.Children.Add(visibleTabs);
+                win.Content = stack;
+
+                win.Show();
+                try
+                {
+                    win.UpdateLayout();
+
+                    Border collapsedHeader = Assert.IsType<Border>(collapsedTabs.Template.FindName("HeaderBorder", collapsedTabs));
+                    Assert.Equal(new Thickness(0), collapsedHeader.BorderThickness);
+                    Assert.Equal(0d, collapsedHeader.ActualHeight);
+
+                    Border visibleHeader = Assert.IsType<Border>(visibleTabs.Template.FindName("HeaderBorder", visibleTabs));
+                    Assert.True(visibleHeader.ActualHeight > 0);
+                    Assert.Equal(1d, visibleHeader.BorderThickness.Bottom);
+                }
+                finally
+                {
+                    win.Close();
+                }
+            });
+        }
+
         private static T? FindFirstVisualChild<T>(DependencyObject parent) where T : DependencyObject
         {
             int count = VisualTreeHelper.GetChildrenCount(parent);

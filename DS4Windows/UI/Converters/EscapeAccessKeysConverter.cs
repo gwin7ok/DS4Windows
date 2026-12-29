@@ -1,4 +1,4 @@
-﻿/*
+/*
 DS4Windows
 Copyright (C) 2023  Travis Nickles
 
@@ -25,16 +25,16 @@ namespace DS4Windows.UI.Converters
 {
     public class EscapeAccessKeysConverter : IValueConverter
     {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            string temp = value.ToString() ?? string.Empty;
+            string temp = value?.ToString() ?? string.Empty;
             temp = Regex.Replace(temp, "_{1}", "__");
             return temp;
         }
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            string temp = value.ToString() ?? string.Empty;
+            string temp = value?.ToString() ?? string.Empty;
             temp = Regex.Replace(temp, "_{2}", "_");
             return temp;
         }

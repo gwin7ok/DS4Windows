@@ -359,13 +359,13 @@
                                Content=""
                                Canvas.Left="0"
                                Canvas.Top="224"
-                               Width="295"
+                               Width="265"
                                HorizontalContentAlignment="Left"
                                Foreground="{DynamicResource ForegroundBrush}" />
                         <!-- Phase9 UI 変更: Controls タブの全ての割り当てを Default に戻す（確認つき）。コントローラーの画像の右下 -->
                         <Button x:Name="resetAllControlsBtn"
                                 Content="{lex:Loc ResetAllControls}"
-                                Canvas.Left="300"
+                                Canvas.Right="0"
                                 Canvas.Top="224"
                                 Padding="8,1"
                                 Command="{Binding ResetAllControlsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
