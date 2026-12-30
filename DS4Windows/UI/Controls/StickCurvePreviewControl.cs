@@ -24,33 +24,55 @@ namespace DS4Windows.UI.Controls
             ClipToBounds = true;
             SnapsToDevicePixels = true;
             DataContextChanged += OnDataContextChanged;
+            Loaded += OnLoaded;
             Unloaded += OnUnloaded;
         }
 
         /// <summary>外部（軸別デッドゾーン変更やライブテーマ切替）から再描画を促す。</summary>
         public void Refresh()
         {
+            if (IsLoaded && _subscribedVm == null && DataContext is StickSideViewModel vm)
+            {
+                AttachViewModel(vm);
+            }
+
+            InvalidateVisual();
+        }
+
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            // タブ切替で Unloaded 後に再表示された場合、DataContextChanged は再発火しないため Loaded で再購読する
+            AttachViewModel(DataContext as StickSideViewModel);
             InvalidateVisual();
         }
 
         private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
-            if (_subscribedVm != null)
-            {
-                _subscribedVm.CurveParametersChanged -= OnCurveParametersChanged;
-                _subscribedVm = null;
-            }
-
-            if (e.NewValue is StickSideViewModel vm)
-            {
-                _subscribedVm = vm;
-                _subscribedVm.CurveParametersChanged += OnCurveParametersChanged;
-            }
-
+            AttachViewModel(e.NewValue as StickSideViewModel);
             InvalidateVisual();
         }
 
         private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            DetachViewModel();
+        }
+
+        private void AttachViewModel(StickSideViewModel? vm)
+        {
+            if (ReferenceEquals(_subscribedVm, vm))
+            {
+                return;
+            }
+
+            DetachViewModel();
+            if (vm != null)
+            {
+                _subscribedVm = vm;
+                _subscribedVm.CurveParametersChanged += OnCurveParametersChanged;
+            }
+        }
+
+        private void DetachViewModel()
         {
             if (_subscribedVm != null)
             {
@@ -85,7 +107,8 @@ namespace DS4Windows.UI.Controls
             var cardRect = new Rect(0.5, 0.5, Math.Max(0, width - 1.0), Math.Max(0, height - 1.0));
             drawingContext.DrawRoundedRectangle(cardBg, new Pen(borderBrush, 1.0), cardRect, 4, 4);
 
-            StickCurvePreviewData? data = _subscribedVm?.BuildCurvePreview();
+            StickSideViewModel? vm = _subscribedVm ?? DataContext as StickSideViewModel;
+            StickCurvePreviewData? data = vm?.BuildCurvePreview();
             double dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
             var typeface = new Typeface(SystemFonts.MessageFontFamily, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
             var titleTypeface = new Typeface(SystemFonts.MessageFontFamily, FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);

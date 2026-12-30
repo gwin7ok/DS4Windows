@@ -1,6 +1,10 @@
 #nullable enable
 using System;
+using System.Collections.Generic;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Threading;
 using DS4Windows.Core.Settings;
 using DS4Windows.UI;
 using DS4Windows.UI.Controls;
@@ -94,6 +98,124 @@ namespace DS4WindowsTests
             var data = sticks.Left.BuildCurvePreview();
             Assert.True(data.IsAxial);
             Assert.Equal(3, data.CurveMode);
+        }
+
+        [Fact]
+        public void StickCurvePreviewControl_ReSubscribesAndUpdatesAfterTabSwitch()
+        {
+            WpfPanelTestRunner.Run(() =>
+            {
+                var themeUri = new Uri("/DS4Windows;component/UI/Themes/ModernLightTheme.xaml", UriKind.Relative);
+                var themeDict = (ResourceDictionary)Application.LoadComponent(themeUri);
+                var merged = Application.Current!.Resources.MergedDictionaries;
+                merged.Add(themeDict);
+                try
+                {
+                    var sticks = new StickSettingsViewModel(new StickSlotSettings(0));
+                    var sideView = new StickSideSettingsView { DataContext = sticks.Left };
+                    sideView.AxialStick.UseDevice(new AxialStickControlViewModel(sticks.Left.Mod));
+                    var preview = Assert.IsType<StickCurvePreviewControl>(sideView.FindName("curvePreview"));
+
+                    var tabControl = new TabControl();
+                    tabControl.Items.Add(new TabItem { Header = "Axis Config", Content = sideView });
+                    tabControl.Items.Add(new TabItem { Header = "Other", Content = new TextBlock { Text = "Other" } });
+                    tabControl.SelectedIndex = 0;
+
+                    var win = new Window
+                    {
+                        Width = 460,
+                        Height = 640,
+                        Left = -20000,
+                        Top = -20000,
+                        ShowInTaskbar = false,
+                        ShowActivated = false,
+                        WindowStyle = WindowStyle.None,
+                        Content = tabControl,
+                    };
+                    win.Show();
+                    try
+                    {
+                        FlushRender(win);
+                        Assert.True(preview.IsLoaded);
+                        Assert.True(CountCurveGeometries(VisualTreeHelper.GetDrawing(preview)) >= 1);
+
+                        // 別タブへ切り替えて Unloaded を発生させた後、Axis Config タブへ戻す（Loaded のみ再発火、DataContextChanged は起きない）
+                        tabControl.SelectedIndex = 1;
+                        FlushRender(win);
+                        Assert.False(preview.IsLoaded);
+
+                        tabControl.SelectedIndex = 0;
+                        FlushRender(win);
+                        Assert.True(preview.IsLoaded);
+
+                        DrawingGroup? beforeRadial = VisualTreeHelper.GetDrawing(preview);
+                        Assert.NotNull(beforeRadial);
+                        Assert.True(CountCurveGeometries(beforeRadial) >= 1);
+
+                        // Radial 設定値変更（RS 側で変化しなくなっていた不具合の回帰検証）
+                        sticks.Left.DeadZone = 0.35;
+                        FlushRender(win);
+                        DrawingGroup? afterRadial = VisualTreeHelper.GetDrawing(preview);
+                        Assert.NotNull(afterRadial);
+                        Assert.False(ReferenceEquals(beforeRadial, afterRadial));
+                        Assert.True(CountCurveGeometries(afterRadial) >= 1);
+
+                        // Axial 切替＋軸別設定値変更（LS 側で真っ白になっていた不具合の回帰検証）
+                        sticks.Left.DeadTypeIndex = 1;
+                        sideView.AxialStick.AxialVM.DeadZoneX = 0.25;
+                        sideView.AxialStick.AxialVM.DeadZoneY = 0.45;
+                        FlushRender(win);
+                        DrawingGroup? afterAxial = VisualTreeHelper.GetDrawing(preview);
+                        Assert.NotNull(afterAxial);
+                        Assert.False(ReferenceEquals(afterRadial, afterAxial));
+                        Assert.True(CountCurveGeometries(afterAxial) >= 2);
+                    }
+                    finally
+                    {
+                        win.Close();
+                    }
+                }
+                finally
+                {
+                    merged.Remove(themeDict);
+                }
+            });
+        }
+
+        private static void FlushRender(Window window)
+        {
+            window.UpdateLayout();
+            window.Dispatcher.Invoke(static () => { }, DispatcherPriority.Render);
+            window.Dispatcher.Invoke(static () => { }, DispatcherPriority.ContextIdle);
+        }
+
+        private static int CountCurveGeometries(Drawing? root)
+        {
+            if (root == null)
+            {
+                return 0;
+            }
+
+            int count = 0;
+            var stack = new Stack<Drawing>();
+            stack.Push(root);
+            while (stack.Count > 0)
+            {
+                Drawing current = stack.Pop();
+                if (current is GeometryDrawing gd && gd.Geometry is StreamGeometry)
+                {
+                    count++;
+                }
+                else if (current is DrawingGroup group)
+                {
+                    foreach (Drawing child in group.Children)
+                    {
+                        stack.Push(child);
+                    }
+                }
+            }
+
+            return count;
         }
     }
 }
