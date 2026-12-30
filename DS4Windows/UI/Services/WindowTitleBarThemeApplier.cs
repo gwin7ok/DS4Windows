@@ -9,8 +9,8 @@ using DS4Windows.Core.Settings;
 namespace DS4Windows.UI.Services
 {
     /// <summary>
-    /// Applies DWM immersive dark mode and title bar/border colors to standard WPF windows
-    /// in sync with <see cref="AppThemeChoice"/>.
+    /// Applies DWM immersive dark mode to standard WPF windows in sync with <see cref="AppThemeChoice"/>,
+    /// while keeping Windows system title bar and border color settings across all themes.
     /// </summary>
     public static class WindowTitleBarThemeApplier
     {
@@ -49,13 +49,7 @@ namespace DS4Windows.UI.Services
 
         public static (bool UseDark, uint CaptionColorRef, uint TextColorRef, uint BorderColorRef) ResolveColors(AppThemeChoice themeChoice)
         {
-            return themeChoice switch
-            {
-                AppThemeChoice.ModernDark => (true, ToColorRef(0x0B, 0x0E, 0x14), ToColorRef(0xE6, 0xE9, 0xF0), ToColorRef(0x2B, 0x31, 0x3F)),
-                AppThemeChoice.ModernLight => (false, ToColorRef(0xF1, 0xF3, 0xFB), ToColorRef(0x18, 0x1C, 0x21), ToColorRef(0xC3, 0xC6, 0xD7)),
-                AppThemeChoice.Dark => (true, DwmwaColorDefault, DwmwaColorDefault, DwmwaColorDefault),
-                _ => (false, DwmwaColorDefault, DwmwaColorDefault, DwmwaColorDefault),
-            };
+            return (IsDarkTheme(themeChoice), DwmwaColorDefault, DwmwaColorDefault, DwmwaColorDefault);
         }
 
         public static void EnsureClassHandlerRegistered()

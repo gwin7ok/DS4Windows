@@ -5,13 +5,13 @@ All notable changes to this project are recorded in this file.
 ## [Unreleased]
 
 ### Added
-- Themes: added `Modern Light` and `Modern Dark` skins (App Theme dropdown order: `Default` / `Light` / `Dark` / `Modern Light` / `Modern Dark`) with harmonized surface hierarchies, WCAG AA contrast ratios, and Windows 10/11 DWM title bar synchronization.
+- Themes: added `Modern Light` and `Modern Dark` skins (App Theme dropdown order: `Default` / `Light` / `Dark` / `Modern Light` / `Modern Dark`) with harmonized surface hierarchies and WCAG AA contrast ratios; all skins respect Windows system title bar and border color settings (`DWMWA_COLOR_DEFAULT`) with immersive dark title bar mode synced for `Dark` and `Modern Dark`.
 - Profile Editor (`Axis Config`): added an always-visible real-time stick response curve and deadzone preview (`StickCurvePreviewControl`) under LS and RS (showing Radial and Axial X/Y curves, Anti-Deadzone step transitions, Max Zone/Max Output guides, and live parameter summaries).
 - Profile Editor: added a high-contrast read-only profile name badge for existing profiles, an unsaved changes indicator (`*`), a temporary "Applied" confirmation message after clicking Apply, and `Ctrl+S` save shortcut support.
 - Empty states & color readouts: added click-through empty-state guidance on Auto Profiles and Macro Recorder (`RecordBox`), inline `0–255` RGB numeric readouts on Lightbar and Output Picker Extra color sliders, and a compact Close (`Esc`) button on the Output Picker (`BindingWindow`).
 
 ### Changed
-- Themes: unified `Default` (`Light`), `Dark`, `Modern Light`, and `Modern Dark` onto a shared control template (`ModernThemeBase.xaml`) so switching skins preserves exact layout positions with zero shift while keeping each skin's palette.
+- Themes: changed the `Default` theme choice to use `Modern Light` (select `Light` explicitly to keep the classic light palette) and unified `Default`, `Light`, `Dark`, `Modern Light`, and `Modern Dark` onto a shared control template (`ModernThemeBase.xaml`) so switching skins preserves exact layout positions with zero shift while keeping each skin's palette.
 - Themes: unified `Light` and `Modern Light` output picker window and Controls tab controller canvas backgrounds to match each skin's controller diagram backdrop, and lightened the `Modern Dark` controller canvas backdrop for clearer line-art visibility.
 - Changelog / Updater: matched Markdown document body font family and size (with proportionally scaled headings and code spans) to the Windows system message font (`SystemFonts.MessageFontFamily` / `MessageFontSize`).
 - Settings tab: reorganized into balanced 2-column grouped cards (Controller, App/Notifications/Startup, and Appearance/Updates/Language on the left; OSC, UDP, Advanced, vertical Utils links, and Log Settings on the right).

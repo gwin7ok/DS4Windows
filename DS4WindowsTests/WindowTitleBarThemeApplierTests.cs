@@ -33,9 +33,9 @@ namespace DS4WindowsTests
         [InlineData(AppThemeChoice.Default, false, WindowTitleBarThemeApplier.DwmwaColorDefault, WindowTitleBarThemeApplier.DwmwaColorDefault, WindowTitleBarThemeApplier.DwmwaColorDefault)]
         [InlineData(AppThemeChoice.Light, false, WindowTitleBarThemeApplier.DwmwaColorDefault, WindowTitleBarThemeApplier.DwmwaColorDefault, WindowTitleBarThemeApplier.DwmwaColorDefault)]
         [InlineData(AppThemeChoice.Dark, true, WindowTitleBarThemeApplier.DwmwaColorDefault, WindowTitleBarThemeApplier.DwmwaColorDefault, WindowTitleBarThemeApplier.DwmwaColorDefault)]
-        [InlineData(AppThemeChoice.ModernLight, false, 0x00FBF3F1u, 0x00211C18u, 0x00D7C6C3u)]
-        [InlineData(AppThemeChoice.ModernDark, true, 0x00140E0Bu, 0x00F0E9E6u, 0x003F312Bu)]
-        public void ResolveColors_ReturnsCustomColorsForModernThemes_AndDefaultResetForLegacyThemes(
+        [InlineData(AppThemeChoice.ModernLight, false, WindowTitleBarThemeApplier.DwmwaColorDefault, WindowTitleBarThemeApplier.DwmwaColorDefault, WindowTitleBarThemeApplier.DwmwaColorDefault)]
+        [InlineData(AppThemeChoice.ModernDark, true, WindowTitleBarThemeApplier.DwmwaColorDefault, WindowTitleBarThemeApplier.DwmwaColorDefault, WindowTitleBarThemeApplier.DwmwaColorDefault)]
+        public void ResolveColors_UsesSystemTitleBarColorsAcrossAllThemes(
             AppThemeChoice themeChoice,
             bool expectedUseDark,
             uint expectedCaption,

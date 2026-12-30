@@ -51,6 +51,19 @@ namespace DS4WindowsTests
         }
 
         [Fact]
+        public void ResolveThemeSource_MapsDefaultToModernLight_AndPreservesExplicitThemes()
+        {
+            Assert.Equal("UI/Themes/ModernLightTheme.xaml", AppThemeAndCultureService.ResolveThemeSource(AppThemeChoice.Default));
+            Assert.Equal("UI/Themes/DefaultTheme.xaml", AppThemeAndCultureService.ResolveThemeSource(AppThemeChoice.Light));
+            Assert.Equal("UI/Themes/DarkTheme.xaml", AppThemeAndCultureService.ResolveThemeSource(AppThemeChoice.Dark));
+            Assert.Equal("UI/Themes/ModernLightTheme.xaml", AppThemeAndCultureService.ResolveThemeSource(AppThemeChoice.ModernLight));
+            Assert.Equal("UI/Themes/ModernDarkTheme.xaml", AppThemeAndCultureService.ResolveThemeSource(AppThemeChoice.ModernDark));
+
+            string appXaml = SourceText.Read("DS4Windows/App.xaml");
+            Assert.Contains("Source=\"UI/Themes/ModernLightTheme.xaml\"", appXaml, StringComparison.Ordinal);
+        }
+
+        [Fact]
         public void ImageLocationPaths_RaisesItsChangedEvents_WhenTheAttachedSourceChangesTheTheme()
         {
             var source = new FakeThemeSource();
