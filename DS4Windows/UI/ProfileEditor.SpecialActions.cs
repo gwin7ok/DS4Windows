@@ -76,6 +76,7 @@ namespace DS4Windows.UI
                     Application.Current.Dispatcher.Invoke(() => specialActionsVM.ReplaceEditedAction(item, currentIndex, newName));
 
                     CloseLeftPaneEditor();
+                    SetDirty(true);
                     // After editing an existing special action, re-apply the
                     // current sort so any name/type changes are reflected
                     // according to the current sort column and direction.
@@ -128,6 +129,7 @@ namespace DS4Windows.UI
             if (specialActionsVM != null)
             {
                 specialActionsVM.CommitEnabledActionsToProfile();
+                SetDirty(true);
             }
         }
         private void Ds4LightbarColorBtn_MouseEnter(object sender, MouseEventArgs e)

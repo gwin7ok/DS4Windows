@@ -71,6 +71,7 @@ namespace DS4Windows.UI
                 }
 
                 profileSettingsVM.RefreshCustomsFlags();
+                SetDirty(true);
             };
             editor.Cancel += (sender2, args) => CloseLeftPaneEditor();
 
@@ -93,6 +94,7 @@ namespace DS4Windows.UI
 
             profileSettingsVM.RefreshCustomsFlags();
             highlightControlDisplayLb.Content = "";
+            SetDirty(true);
             AppLogger.LogUser(AppLogLevel.Info, "Log_Editor_ControlsReset");
         }
 
@@ -143,6 +145,7 @@ namespace DS4Windows.UI
 
                 profileSettingsVM.RefreshCustomsFlags();
                 highlightControlDisplayLb.Content = "";
+                SetDirty(true);
             }
         }
 
@@ -161,6 +164,7 @@ namespace DS4Windows.UI
                 StopEditorBindings();
                 presetWin.ApplyPreset();
                 RefreshEditorBindings();
+                SetDirty(true);
             }
         }
 
@@ -184,10 +188,19 @@ namespace DS4Windows.UI
                 _ => throw new IndexOutOfRangeException("Wrong stick index. Must be 0 for left or 1 for right.")
             };
 
+            StickSideViewModel calibratedSide = stick == Stick.Left ? profileSettingsVM.Sticks.Left : profileSettingsVM.Sticks.Right;
+            sbyte beforeDriftX = calibratedSide.DriftXAxis;
+            sbyte beforeDriftY = calibratedSide.DriftYAxis;
+
             // 実機（targetDevice）の現在の入力を読み、補正値は profileSettingsVM 経由で作業スロットへ書く
             StickCalibrationWindow window = editorWindowFactory.CreateStickCalibrationWindow(stick, targetDevice, profileSettingsVM);
             window.Owner = Application.Current.MainWindow;
             window.ShowDialog();
+
+            if (calibratedSide.DriftXAxis != beforeDriftX || calibratedSide.DriftYAxis != beforeDriftY)
+            {
+                SetDirty(true);
+            }
         }
     }
 }

@@ -1,5 +1,9 @@
 ﻿using System;
 using System.ComponentModel;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
 using DS4Windows.UI.Services;
 using DS4Windows.UI.ViewModels;
 
@@ -26,10 +30,138 @@ namespace DS4Windows.UI
             profileSettingsVM.Triggers.PropertyChanged += TriggersVM_PropertyChanged;
             profileSettingsVM.Sticks.Left.PropertyChanged += SticksVM_PropertyChanged;
             profileSettingsVM.Sticks.Right.PropertyChanged += SticksVM_PropertyChanged;
+            profileSettingsVM.Lightbar.PropertyChanged += LightbarVM_PropertyChanged;
             sticksPanel.CustomCurveEditorRequested += SticksPanel_CustomCurveEditorRequested;
             sticksPanel.CalibrationRequested += CalibrateStick_OnClick;
             triggersPanel.CustomCurveEditorRequested += TriggersPanel_CustomCurveEditorRequested;
 
+            // XAML イベント属性を増やさずに編集中の変更を広く検知するため、ルーティングイベントをコードビハインドで購読する
+            AddHandler(TextBoxBase.TextChangedEvent, new TextChangedEventHandler(EditorInput_TextChanged));
+            AddHandler(RangeBase.ValueChangedEvent, new RoutedPropertyChangedEventHandler<double>(EditorInput_RangeValueChanged));
+            AddHandler(ToggleButton.CheckedEvent, new RoutedEventHandler(EditorInput_ToggleChanged));
+            AddHandler(ToggleButton.UncheckedEvent, new RoutedEventHandler(EditorInput_ToggleChanged));
+            AddHandler(Selector.SelectionChangedEvent, new SelectionChangedEventHandler(EditorInput_SelectionChanged));
+        }
+
+        private bool ShouldIgnoreDirtyEvent(object? originalSource)
+        {
+            if (isLoadingProfile || leftPaneEditor != null)
+            {
+                return true;
+            }
+
+            if (originalSource is DependencyObject dep)
+            {
+                if (IsInsideControl(dep, conReadingsUserCon))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private bool IsInsideControl(DependencyObject source, DependencyObject ancestor)
+        {
+            DependencyObject? current = source;
+            while (current != null)
+            {
+                if (ReferenceEquals(current, ancestor))
+                {
+                    return true;
+                }
+
+                if (ReferenceEquals(current, this))
+                {
+                    return false;
+                }
+
+                current = current is Visual || current is System.Windows.Media.Media3D.Visual3D
+                    ? VisualTreeHelper.GetParent(current)
+                    : LogicalTreeHelper.GetParent(current);
+            }
+
+            return false;
+        }
+
+        private void EditorInput_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (ShouldIgnoreDirtyEvent(e.OriginalSource))
+            {
+                return;
+            }
+
+            if (e.OriginalSource is TextBoxBase textBox && textBox.IsReadOnly)
+            {
+                return;
+            }
+
+            SetDirty(true);
+        }
+
+        private void EditorInput_RangeValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            if (ShouldIgnoreDirtyEvent(e.OriginalSource))
+            {
+                return;
+            }
+
+            if (e.OriginalSource is Slider)
+            {
+                SetDirty(true);
+            }
+        }
+
+        private void EditorInput_ToggleChanged(object sender, RoutedEventArgs e)
+        {
+            if (ShouldIgnoreDirtyEvent(e.OriginalSource))
+            {
+                return;
+            }
+
+            // ウィンドウサイズ保持チェックボックスや ComboBox/Expander の開閉トグルはプロファイル設定の変更ではない
+            if (ReferenceEquals(e.OriginalSource, keepSizeCheckBox))
+            {
+                return;
+            }
+
+            if (e.OriginalSource is CheckBox || e.OriginalSource is RadioButton)
+            {
+                SetDirty(true);
+            }
+        }
+
+        private void EditorInput_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ShouldIgnoreDirtyEvent(e.OriginalSource))
+            {
+                return;
+            }
+
+            // タブ切替や一覧の行選択ではなく、設定値を選ぶ ComboBox の変更だけを未保存として扱う
+            if (e.OriginalSource is ComboBox)
+            {
+                SetDirty(true);
+            }
+        }
+
+        private void LightbarVM_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (isLoadingProfile)
+            {
+                return;
+            }
+
+            switch (e.PropertyName)
+            {
+                case nameof(LightbarSettingsViewModel.MainColor):
+                case nameof(LightbarSettingsViewModel.LowColor):
+                case nameof(LightbarSettingsViewModel.FlashColor):
+                case nameof(LightbarSettingsViewModel.ChargingColor):
+                case nameof(LightbarSettingsViewModel.Rainbow):
+                    SetDirty(true);
+                    break;
+            }
         }
 
         /// <summary>
@@ -125,12 +257,26 @@ namespace DS4Windows.UI
             profileSettingsVM.Triggers.PropertyChanged -= TriggersVM_PropertyChanged;
             profileSettingsVM.Sticks.Left.PropertyChanged -= SticksVM_PropertyChanged;
             profileSettingsVM.Sticks.Right.PropertyChanged -= SticksVM_PropertyChanged;
+            profileSettingsVM.Lightbar.PropertyChanged -= LightbarVM_PropertyChanged;
             sticksPanel.CustomCurveEditorRequested -= SticksPanel_CustomCurveEditorRequested;
             sticksPanel.CalibrationRequested -= CalibrateStick_OnClick;
             triggersPanel.CustomCurveEditorRequested -= TriggersPanel_CustomCurveEditorRequested;
-            sticksPanel.AxialLeft.AxialVM.PropertyChanged -= AxialStick_PropertyChanged;
-            sticksPanel.AxialRight.AxialVM.PropertyChanged -= AxialStick_PropertyChanged;
+            if (sticksPanel.AxialLeft.AxialVM != null) sticksPanel.AxialLeft.AxialVM.PropertyChanged -= AxialStick_PropertyChanged;
+            if (sticksPanel.AxialRight.AxialVM != null) sticksPanel.AxialRight.AxialVM.PropertyChanged -= AxialStick_PropertyChanged;
 
+            RemoveHandler(TextBoxBase.TextChangedEvent, new TextChangedEventHandler(EditorInput_TextChanged));
+            RemoveHandler(RangeBase.ValueChangedEvent, new RoutedPropertyChangedEventHandler<double>(EditorInput_RangeValueChanged));
+            RemoveHandler(ToggleButton.CheckedEvent, new RoutedEventHandler(EditorInput_ToggleChanged));
+            RemoveHandler(ToggleButton.UncheckedEvent, new RoutedEventHandler(EditorInput_ToggleChanged));
+            RemoveHandler(Selector.SelectionChangedEvent, new SelectionChangedEventHandler(EditorInput_SelectionChanged));
+
+            if (applyStatusTimer != null)
+            {
+                applyStatusTimer.Stop();
+                applyStatusTimer.Elapsed -= ApplyStatusTimer_Elapsed;
+                applyStatusTimer.Dispose();
+                applyStatusTimer = null;
+            }
 
             inputTimer?.Stop();
             if (inputTimer != null) inputTimer.Elapsed -= InputDS4;

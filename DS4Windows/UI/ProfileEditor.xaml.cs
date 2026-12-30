@@ -94,6 +94,12 @@ namespace DS4Windows.UI
 
         private bool keepsize;
         private bool controllerReadingsTabActive = false;
+        private bool isLoadingProfile;
+        private bool isDirty;
+        private System.Timers.Timer? applyStatusTimer;
+
+        /// <summary>読み込みまたは最後の保存／適用以降にプロファイル設定へ変更があったか。</summary>
+        public bool IsDirty => isDirty;
 
         // 読み取り専用のままにする。書き込みの経路は KeepSizeCheckBox_Click（Click イベント）だけで、XAML のバインディングは使わない
         // （以前の IsChecked="{Binding Keepsize, Mode=TwoWay}" は、DataContext がメインウィンドウの MainWindowsViewModel のため解決せず、外した）。
