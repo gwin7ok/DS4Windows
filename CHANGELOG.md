@@ -4,6 +4,8 @@ All notable changes to this project are recorded in this file.
 
 ## [Unreleased]
 
+## [4.6.0] - 2026-12-30
+
 ### Added
 - Themes: added `Modern Light` and `Modern Dark` skins (App Theme dropdown order: `Default` / `Light` / `Dark` / `Modern Light` / `Modern Dark`) with harmonized surface hierarchies and WCAG AA contrast ratios; all skins respect Windows system title bar and border color settings (`DWMWA_COLOR_DEFAULT`) with immersive dark title bar mode synced for `Dark` and `Modern Dark`.
 - Profile Editor (`Axis Config`): added an always-visible real-time stick response curve and deadzone preview (`StickCurvePreviewControl`) under LS and RS (showing Radial and Axial X/Y curves, Anti-Deadzone step transitions, Max Zone/Max Output guides, and live parameter summaries).
