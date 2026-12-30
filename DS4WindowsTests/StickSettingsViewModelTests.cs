@@ -34,8 +34,8 @@ namespace DS4WindowsTests
             var missing = new List<string>();
             foreach (string value in XamlTestHelper.AllAttributeValues(xaml.Root))
             {
-                // Source= で別の資源を指す Binding（Tag の controlIndexCheck）は、ViewModel の項目ではない
-                if (value.Contains("Source=")) continue;
+                // Source= や ElementName= で別の資源・画面要素を指す Binding は、ViewModel の項目ではない
+                if (value.Contains("Source=") || value.Contains("ElementName=")) continue;
                 foreach (Match m in BindingPath.Matches(value))
                 {
                     if (!properties.Contains(m.Groups["path"].Value)) missing.Add(m.Groups["path"].Value);

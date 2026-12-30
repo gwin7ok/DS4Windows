@@ -35,10 +35,10 @@
                                 </Style.Triggers>
                             </Style>
                         </StackPanel.Style>
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Height="30">
-                            <Button x:Name="removeAutoBtn" Content="{lex:Loc Remove}" Height="20" Padding="1" Width="80"
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" MinHeight="30">
+                            <Button x:Name="removeAutoBtn" Content="{lex:Loc Remove}" MinHeight="22" Padding="1" Width="80" Style="{DynamicResource DestructiveButtonStyle}"
                         IsEnabled="{Binding Exists}" Command="{Binding DataContext.RemoveAutoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
-                            <Button x:Name="saveAutoBtn" Content="{lex:Loc Save}" Margin="20,0,0,0" Height="20" Width="80" Command="{Binding DataContext.SaveAutoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                            <Button x:Name="saveAutoBtn" Content="{lex:Loc Save}" Margin="20,0,0,0" MinHeight="22" Width="80" Style="{DynamicResource PrimaryButtonStyle}" Command="{Binding DataContext.SaveAutoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
                         </StackPanel>
                         <Grid x:Name="autoProfilesGrid" Margin="0,8">
                             <Grid.RowDefinitions>
@@ -56,7 +56,7 @@
                                 <ColumnDefinition/>
                             </Grid.ColumnDefinitions>
 
-                            <Label Content="{lex:Loc Controller1Text}" Margin="{StaticResource spaceMargin}" />
+                            <Label Content="{lex:Loc Controller1Text}" Target="{Binding ElementName=cont1AutoProf}" Margin="{StaticResource spaceMargin}" />
                             <ComboBox x:Name="cont1AutoProf" Grid.Column="1" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon1}">
                                 <ComboBox.Resources>
@@ -76,7 +76,7 @@
                                 </ComboBox.ItemsSource>
                             </ComboBox>
 
-                            <Label Content="{lex:Loc Controller2Text}" Grid.Row="1" Margin="{StaticResource spaceMargin}" />
+                            <Label Content="{lex:Loc Controller2Text}" Target="{Binding ElementName=cont2AutoProf}" Grid.Row="1" Margin="{StaticResource spaceMargin}" />
                             <ComboBox x:Name="cont2AutoProf" Grid.Row="1" Grid.Column="1" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon2}">
                                 <ComboBox.Resources>
@@ -96,7 +96,7 @@
                                 </ComboBox.ItemsSource>
                             </ComboBox>
 
-                            <Label Content="{lex:Loc Controller3Text}" Grid.Row="2" Margin="{StaticResource spaceMargin}" />
+                            <Label Content="{lex:Loc Controller3Text}" Target="{Binding ElementName=cont3AutoProf}" Grid.Row="2" Margin="{StaticResource spaceMargin}" />
                             <ComboBox x:Name="cont3AutoProf" Grid.Row="2" Grid.Column="1" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon3}">
                                 <ComboBox.Resources>
@@ -116,7 +116,7 @@
                                 </ComboBox.ItemsSource>
                             </ComboBox>
 
-                            <Label Content="{lex:Loc Controller4Text}" Grid.Row="3" Margin="{StaticResource spaceMargin}" />
+                            <Label Content="{lex:Loc Controller4Text}" Target="{Binding ElementName=cont4AutoProf}" Grid.Row="3" Margin="{StaticResource spaceMargin}" />
                             <ComboBox x:Name="cont4AutoProf" Grid.Row="3" Grid.Column="1" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon4}">
                                 <ComboBox.Resources>
@@ -136,7 +136,7 @@
                                 </ComboBox.ItemsSource>
                             </ComboBox>
 
-                        <Label Content="{lex:Loc Controller5Text}" Grid.Row="4" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
+                        <Label Content="{lex:Loc Controller5Text}" Target="{Binding ElementName=cont5AutoProf}" Grid.Row="4" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
                         <ComboBox x:Name="cont5AutoProf" Grid.Row="4" Grid.Column="1" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon5}">
                                 <ComboBox.Resources>
@@ -156,7 +156,7 @@
                                 </ComboBox.ItemsSource>
                             </ComboBox>
 
-                        <Label Content="{lex:Loc Controller6Text}" Grid.Row="5" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
+                        <Label Content="{lex:Loc Controller6Text}" Target="{Binding ElementName=cont6AutoProf}" Grid.Row="5" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
                         <ComboBox x:Name="cont6AutoProf" Grid.Row="5" Grid.Column="1" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon6}">
                                 <ComboBox.Resources>
@@ -177,7 +177,7 @@
                             </ComboBox>
 
 
-                        <Label Content="{lex:Loc Controller7Text}" Grid.Row="6" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
+                        <Label Content="{lex:Loc Controller7Text}" Target="{Binding ElementName=cont7AutoProf}" Grid.Row="6" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
                         <ComboBox x:Name="cont7AutoProf" Grid.Row="6" Grid.Column="1" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon7}">
                                 <ComboBox.Resources>
@@ -197,7 +197,7 @@
                                 </ComboBox.ItemsSource>
                             </ComboBox>
 
-                        <Label Content="{lex:Loc Controller8Text}" Grid.Row="7" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
+                        <Label Content="{lex:Loc Controller8Text}" Target="{Binding ElementName=cont8AutoProf}" Grid.Row="7" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
                         <ComboBox x:Name="cont8AutoProf" Grid.Row="7" Grid.Column="1" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon8}">
                                 <ComboBox.Resources>
@@ -248,8 +248,8 @@
                 <CheckBox x:Name="revertDefaultProfileOnUnknownCk" Content="{lex:Loc RevertToDefaultProfileOnUnknown}" Margin="0,10,0,0" IsChecked="{Binding RevertDefaultProfileOnUnknown}" />
                 <CheckBox x:Name="showAutoDebugCk" Content="{lex:Loc ShowAutoProfileDebugMessages}" Margin="0,10,0,0" IsChecked="{Binding AutoDebug}" />
                 <StackPanel Orientation="Vertical" Margin="0,8,0,0">
-                    <Label Content="{lex:Loc AutoProfiles.DisplaySwitchVia}" />
-                    <ComboBox ItemsSource="{Binding DisplayProfileSwitchList}" DisplayMemberPath="DisplayName" SelectedValuePath="ChoiceValue"
+                    <Label Content="{lex:Loc AutoProfiles.DisplaySwitchVia}" Target="{Binding ElementName=displayProfileSwitchCombo}" />
+                    <ComboBox x:Name="displayProfileSwitchCombo" ItemsSource="{Binding DisplayProfileSwitchList}" DisplayMemberPath="DisplayName" SelectedValuePath="ChoiceValue"
                               SelectedValue="{Binding ProfileSwitchChoice}" />
                 </StackPanel>
 
@@ -270,31 +270,54 @@
                 </Button>
                 <Button x:Name="hideUncheckedBtn" Content="{lex:Loc HideUnchecked}" Margin="20,0,0,0" Command="{Binding HideUncheckedCommand}" />
             </StackPanel>
-            <ListView x:Name="programListLV" PreviewMouseUp="ProgramListLV_PreviewMouseUp" ScrollViewer.HorizontalScrollBarVisibility="Visible" ScrollViewer.CanContentScroll="True" SelectedIndex="{Binding SelectedIndex}" SelectedItem="{Binding SelectedItem}" Margin="8,0,0,8">
-                <ListView.View>
-                    <GridView>
-                        <GridViewColumn Header="{lex:Loc MainWindow_ColName}" Width="200">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal">
-                                        <CheckBox IsChecked="{Binding Exists,Mode=OneWay}" IsEnabled="False" Margin="0,10,0,0" />
-                                        <Image Source="{Binding Path, Converter={x:Static localConverters:FileIconConverter.Instance}}" Width="30" Margin="0,0,10,0" />
-                                        <TextBlock Text="{Binding Filename}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <GridViewColumn Header="{lex:Loc Path}" Width="600" DisplayMemberBinding="{Binding Path}"/>
-                        <GridViewColumn Header="{lex:Loc MainWindow_ColWindowTitle}" Width="Auto" DisplayMemberBinding="{Binding Title}"/>
-                    </GridView>
-                </ListView.View>
-                <ListView.ContextMenu>
-                    <ContextMenu>
-                        <MenuItem Header="{lex:Loc MoveUp}" Name="MoveUp" Command="{Binding MoveUpCommand}"/>
-                        <MenuItem Header="{lex:Loc MoveDown}" Name="MoveDown" Command="{Binding MoveDownCommand}"/>
-                    </ContextMenu>
-                </ListView.ContextMenu>
-            </ListView>
+            <Grid Margin="8,0,0,8">
+                <ListView x:Name="programListLV" PreviewMouseUp="ProgramListLV_PreviewMouseUp" ScrollViewer.HorizontalScrollBarVisibility="Visible" ScrollViewer.CanContentScroll="True" SelectedIndex="{Binding SelectedIndex}" SelectedItem="{Binding SelectedItem}" Margin="0">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="{lex:Loc MainWindow_ColName}" Width="200">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <CheckBox IsChecked="{Binding Exists,Mode=OneWay}" IsEnabled="False" Margin="0,10,0,0" />
+                                            <Image Source="{Binding Path, Converter={x:Static localConverters:FileIconConverter.Instance}}" Width="30" Margin="0,0,10,0" />
+                                            <TextBlock Text="{Binding Filename}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{lex:Loc Path}" Width="600" DisplayMemberBinding="{Binding Path}"/>
+                            <GridViewColumn Header="{lex:Loc MainWindow_ColWindowTitle}" Width="Auto" DisplayMemberBinding="{Binding Title}"/>
+                        </GridView>
+                    </ListView.View>
+                    <ListView.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="{lex:Loc MoveUp}" Name="MoveUp" Command="{Binding MoveUpCommand}"/>
+                            <MenuItem Header="{lex:Loc MoveDown}" Name="MoveDown" Command="{Binding MoveDownCommand}"/>
+                        </ContextMenu>
+                    </ListView.ContextMenu>
+                </ListView>
+                <TextBlock x:Name="emptyAutoProfilesGuide"
+                           Text="{lex:Loc AutoProfiles_EmptyGuide}"
+                           Foreground="{DynamicResource Modern.Text.Secondary}"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           MaxWidth="420"
+                           Margin="24"
+                           IsHitTestVisible="False">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=programListLV, Path=Items.Count}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
         </DockPanel>
     </DockPanel>
 </UserControl>

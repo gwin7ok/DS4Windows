@@ -2662,4 +2662,79 @@ Scan Code: Keys are interpreted differently. May be needed for certain games
   <data name="ModernDark" xml:space="preserve">
     <value>Modern Dark</value>
   </data>
+  <data name="MainWindow_ExColumnTip" xml:space="preserve">
+    <value>Exclusive Mode / HidHide status for this controller</value>
+  </data>
+  <data name="MainWindow_ColAction" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="MainWindow_LightbarColorTip" xml:space="preserve">
+    <value>Click to customize this controller's lightbar color</value>
+  </data>
+  <data name="AutoProfiles_EmptyGuide" xml:space="preserve">
+    <value>No auto-profile rules yet. Click "Add Programs" above to switch profiles automatically when an app or game launches.</value>
+  </data>
+  <data name="RecordBox_EmptyGuide" xml:space="preserve">
+    <value>No macro steps yet. Click "Record" on the right to capture keyboard, mouse, or controller inputs, or insert a Wait / Mouse Move step.</value>
+  </data>
+  <data name="SettingsSectionController" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="SettingsSectionAppBehavior" xml:space="preserve">
+    <value>Application &amp; Notifications</value>
+  </data>
+  <data name="SettingsSectionAppearanceUpdates" xml:space="preserve">
+    <value>Appearance, Updates &amp; Language</value>
+  </data>
+  <data name="SettingsSectionAdvanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="A11y_ExplainCustomExeName" xml:space="preserve">
+    <value>Explain custom executable name</value>
+  </data>
+  <data name="A11y_ControllerLightbarColor" xml:space="preserve">
+    <value>Customize controller lightbar color</value>
+  </data>
+  <data name="A11y_ProfileLightbarColor" xml:space="preserve">
+    <value>Choose profile lightbar color</value>
+  </data>
+  <data name="A11y_CustomCurveEditor" xml:space="preserve">
+    <value>Open custom curve editor</value>
+  </data>
+  <data name="A11y_LowBatteryColor" xml:space="preserve">
+    <value>Choose low battery lightbar color</value>
+  </data>
+  <data name="A11y_FlashColor" xml:space="preserve">
+    <value>Choose low battery flash color</value>
+  </data>
+  <data name="A11y_ChargingColor" xml:space="preserve">
+    <value>Choose charging lightbar color</value>
+  </data>
+  <data name="A11y_ExtrasColor" xml:space="preserve">
+    <value>Choose extra action lightbar color</value>
+  </data>
+  <data name="A11y_BatteryEmptyColor" xml:space="preserve">
+    <value>Choose 0% battery color</value>
+  </data>
+  <data name="A11y_BatteryFullColor" xml:space="preserve">
+    <value>Choose 100% battery color</value>
+  </data>
+  <data name="A11y_PickWindowTarget" xml:space="preserve">
+    <value>Drag to pick target window</value>
+  </data>
+  <data name="A11y_LaunchProgramIcon" xml:space="preserve">
+    <value>Selected program icon</value>
+  </data>
+  <data name="ProfileEditor_AppliedStatus" xml:space="preserve">
+    <value>Applied</value>
+  </data>
+  <data name="ProfileEditor_UnsavedTooltip" xml:space="preserve">
+    <value>Unsaved changes</value>
+  </data>
+  <data name="StickCurvePreview_Title" xml:space="preserve">
+    <value>Response Curve</value>
+  </data>
+  <data name="StickCurvePreview_InputAxis" xml:space="preserve">
+    <value>Input</value>
+  </data>
 </root>

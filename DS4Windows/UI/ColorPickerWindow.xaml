@@ -10,6 +10,9 @@
         Style="{DynamicResource WindowStyle}"
         lex:ResxLocalizationProvider.DefaultAssembly="DS4Windows"
         lex:ResxLocalizationProvider.DefaultDictionary="Strings">
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding CloseWindowCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+    </Window.InputBindings>
     <DockPanel>
         <xctk:ColorCanvas x:Name="colorPicker" SelectedColorChanged="ColorPicker_SelectedColorChanged" Background="{DynamicResource BackgroundBrush}" UsingAlphaChannel="False" />
     </DockPanel>

@@ -6,16 +6,23 @@ All notable changes to this project are recorded in this file.
 
 ### Added
 - Themes: added `Modern Light` and `Modern Dark` skins (App Theme dropdown order: `Default` / `Light` / `Dark` / `Modern Light` / `Modern Dark`) with harmonized surface hierarchies, WCAG AA contrast ratios, and Windows 10/11 DWM title bar synchronization.
+- Profile Editor (`Axis Config`): added an always-visible real-time stick response curve and deadzone preview (`StickCurvePreviewControl`) under LS and RS (showing Radial and Axial X/Y curves, Anti-Deadzone step transitions, Max Zone/Max Output guides, and live parameter summaries).
+- Profile Editor: added a high-contrast read-only profile name badge for existing profiles, an unsaved changes indicator (`*`), a temporary "Applied" confirmation message after clicking Apply, and `Ctrl+S` save shortcut support.
+- Empty states & color readouts: added click-through empty-state guidance on Auto Profiles and Macro Recorder (`RecordBox`), inline `0–255` RGB numeric readouts on Lightbar and Output Picker Extra color sliders, and a compact Close (`Esc`) button on the Output Picker (`BindingWindow`).
 
 ### Changed
 - Themes: unified `Default` (`Light`), `Dark`, `Modern Light`, and `Modern Dark` onto a shared control template (`ModernThemeBase.xaml`) so switching skins preserves exact layout positions with zero shift while keeping each skin's palette.
 - Themes: unified `Light` and `Modern Light` output picker window and Controls tab controller canvas backgrounds to match each skin's controller diagram backdrop, and lightened the `Modern Dark` controller canvas backdrop for clearer line-art visibility.
 - Changelog / Updater: matched Markdown document body font family and size (with proportionally scaled headings and code spans) to the Windows system message font (`SystemFonts.MessageFontFamily` / `MessageFontSize`).
+- Settings tab: reorganized into balanced 2-column grouped cards (Controller, App/Notifications/Startup, and Appearance/Updates/Language on the left; OSC, UDP, Advanced, vertical Utils links, and Log Settings on the right).
+- Visual hierarchy, dialogs & accessibility: added shared `PrimaryButtonStyle`, `DestructiveButtonStyle`, `ColorSwatchButtonStyle`, and unified validation error templates across all four themes; applied consistent `Esc` cancel / `Enter` default key bindings across dialogs (preserving `Esc` capture while macro recording is active); improved Controllers tab `Ex` tooltip, `Action` header, and lightbar color swatch button; and added `AutomationProperties.Name` and `<Label Target=...>` bindings across main forms.
+- Profile Editor (`Other` tab): positioned the "for readout" checkbox before the controller selection label and replaced the legacy right-to-left `FlowDirection` layout hack with standard horizontal layout.
 
 ### Fixed
 - Themes: fixed live theme switching for open Changelog/Updater windows, Controllers tab USB/BT/Exclusive icons, Controller Readings text colors, Language Select dialog borders, and status bar warning text, and fixed hover button name visibility (`KeyHighlight.Foreground`) in the output picker across all themes.
 - Mouse wheel scrolling: extended Windows "one screen at a time" page-scroll support (`PageScrollWheelHandler`) to `FlowDocumentScrollViewer` (Changelog and Updater windows), `RichTextBox` (Log detail dialog), and multiline `TextBox` edges (About License/Credits) while preserving `Ctrl` zoom and outer scrolling over single-line inputs.
 - UI layout: restored live R/G/B color backgrounds on Lightbar and Output Picker Extra sliders, hid stray divider lines on hidden-tab `TabControl` switchers, aligned the Controls tab "Reset All to Default" button inside the controller panel, wrapped `L2 & R2` `Full Btn Pull` labels, added spacing below the `SixAxis` reading caption and inside the Hotkeys tab, and escaped underscores in the main window status bar so profile names display verbatim.
+- UI layout & text clipping: replaced fixed `Height="20"` constraints with `MinHeight="22"` on input controls to prevent font clipping, enabled automatic vertical scrolling on the Special Action triggers list, added ellipsis trimming with full-text tooltips on Special Actions list cells, and fixed Macro Recorder action button alignment.
 
 ## [4.5.0] - 2026-12-23
 

@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:DS4Windows.UI"
+             xmlns:controls="clr-namespace:DS4Windows.UI.Controls"
              xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
              xmlns:lex="http://wpflocalizeextension.codeplex.com"
              mc:Ignorable="d"
@@ -23,8 +24,9 @@
     </UserControl.Resources>
     <StackPanel>
         <StackPanel Orientation="Horizontal">
-            <Label Content="{lex:Loc OutputMode}"/>
-            <ComboBox MinWidth="160"
+            <Label Content="{lex:Loc OutputMode}" Target="{Binding ElementName=outputModeCombo}"/>
+            <ComboBox x:Name="outputModeCombo"
+                      MinWidth="160"
                       SelectedIndex="{Binding OutputIndex,FallbackValue='0'}"
                       VerticalContentAlignment="Center"
                       Margin="10,0,0,0">
@@ -45,8 +47,9 @@
                 <DockPanel>
                     <StackPanel Orientation="Horizontal"
                                 DockPanel.Dock="Top">
-                        <Label Content="{lex:Loc DeadZoneType}"/>
-                        <ComboBox MinWidth="160"
+                        <Label Content="{lex:Loc DeadZoneType}" Target="{Binding ElementName=deadZoneTypeCombo}"/>
+                        <ComboBox x:Name="deadZoneTypeCombo"
+                                  MinWidth="160"
                                   SelectedIndex="{Binding DeadTypeIndex,FallbackValue='0'}"
                                   VerticalContentAlignment="Center"
                                   Margin="10,0,0,0">
@@ -78,10 +81,12 @@
 
                                 <Label Content="{lex:Loc DeadZone}"
                                        ContentStringFormat="{}{0}:"
+                                       Target="{Binding ElementName=radialDeadZoneUD}"
                                        Grid.Row="0"
                                        Grid.Column="0"/>
                                 <!-- 2026-09-26: UpdateSourceTrigger=LostFocus を撤廃（Six Axis の Dead Zone と同じく即時に設定へ書き込み、Controller Readings の円を即時に更新する。Phase6-Step7b-Plan.md の範囲外の追加修正） -->
-                                <xctk:DoubleUpDown d:IsHidden="True"
+                                <xctk:DoubleUpDown x:Name="radialDeadZoneUD"
+                                                   d:IsHidden="True"
                                                    Value="{Binding DeadZone}"
                                                    FormatString="F2"
                                                    Style="{StaticResource NumberInputSmall}"
@@ -94,9 +99,11 @@
 
                                 <Label Content="{lex:Loc MaxZone}"
                                        ContentStringFormat="{}{0}:"
+                                       Target="{Binding ElementName=radialMaxZoneUD}"
                                        Grid.Row="1"
                                        Grid.Column="0"/>
-                                <xctk:DoubleUpDown d:IsHidden="True"
+                                <xctk:DoubleUpDown x:Name="radialMaxZoneUD"
+                                                   d:IsHidden="True"
                                                    Value="{Binding MaxZone}"
                                                    FormatString="F2"
                                                    Style="{StaticResource NumberInputSmall}"
@@ -109,9 +116,11 @@
 
                                 <Label Content="{lex:Loc AntiDeadZone}"
                                        ContentStringFormat="{}{0}:"
+                                       Target="{Binding ElementName=radialAntiDeadZoneUD}"
                                        Grid.Row="2"
                                        Grid.Column="0"/>
-                                <xctk:DoubleUpDown d:IsHidden="True"
+                                <xctk:DoubleUpDown x:Name="radialAntiDeadZoneUD"
+                                                   d:IsHidden="True"
                                                    Value="{Binding AntiDeadZone}"
                                                    FormatString="F2"
                                                    Style="{StaticResource NumberInputSmall}"
@@ -196,6 +205,11 @@
                         </TabItem>
                     </TabControl>
 
+                    <controls:StickCurvePreviewControl x:Name="curvePreview"
+                                                       DockPanel.Dock="Top"
+                                                       Margin="0,2,0,8"
+                                                       AutomationProperties.Name="{lex:Loc StickCurvePreview_Title}"/>
+
                     <Grid DockPanel.Dock="Top">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition/>
@@ -219,9 +233,11 @@
 
                         <Label Content="{lex:Loc OutputCurve}"
                                ContentStringFormat="{}{0}:"
+                               Target="{Binding ElementName=outputCurveCombo}"
                                Grid.Row="0"
                                Grid.Column="0"/>
-                        <ComboBox Grid.Row="0"
+                        <ComboBox x:Name="outputCurveCombo"
+                                  Grid.Row="0"
                                   Grid.Column="1"
                                   SelectedIndex="{Binding OutputCurveIndex}"
                                   Margin="{StaticResource spaceMargin}">
@@ -241,6 +257,8 @@
                                     Content="..."
                                     Width="20"
                                     Padding="1,0"
+                                    ToolTip="{lex:Loc A11y_CustomCurveEditor}"
+                                    AutomationProperties.Name="{lex:Loc A11y_CustomCurveEditor}"
                                     DockPanel.Dock="Right"
                                     Command="{Binding CustomEditorCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                     Margin="{StaticResource spaceMargin}"/>

@@ -12,10 +12,13 @@ namespace DS4Windows.UI
 
         public ICommand RecordMacroBtnCommand { get; private set; } = null!; // InitCommands で必ず設定する
 
+        public ICommand CloseWindowCommand { get; private set; } = null!; // InitCommands で必ず設定する
+
         private void InitCommands()
         {
             TestRumbleBtnCommand = CommandGuard.CreateSync(TestRumbleBtn, name: nameof(TestRumbleBtnCommand));
             RecordMacroBtnCommand = CommandGuard.CreateSync(RecordMacroBtn, name: nameof(RecordMacroBtnCommand));
+            CloseWindowCommand = CommandGuard.CreateSync(Close, name: nameof(CloseWindowCommand));
         }
     }
 }

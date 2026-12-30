@@ -29,6 +29,7 @@
                     </ComboBox>
 
                     <Button x:Name="slotChangeAcceptBtn" Content="{lex:Loc Accept}" IsEnabled="{Binding Dirty,FallbackValue=False}"
+                            Style="{DynamicResource PrimaryButtonStyle}"
                             Command="{Binding SlotChangeAcceptBtnCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" Margin="0,8,0,0" />
                 </StackPanel>
             </StackPanel>

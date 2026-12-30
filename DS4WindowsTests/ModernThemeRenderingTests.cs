@@ -1,5 +1,6 @@
 #nullable enable
 using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -449,6 +450,71 @@ namespace DS4WindowsTests
                 finally
                 {
                     win.Close();
+                }
+            });
+        }
+
+        [Theory]
+        [InlineData("DefaultTheme")]
+        [InlineData("DarkTheme")]
+        [InlineData("ModernLightTheme")]
+        [InlineData("ModernDarkTheme")]
+        public void AllThemes_DefinePrimaryDestructiveSwatchAndValidationStyles(string theme)
+        {
+            WpfPanelTestRunner.Run(() =>
+            {
+                ResourceDictionary dict = LoadThemeDictionary(theme);
+
+                Style primaryStyle = Assert.IsType<Style>(dict["PrimaryButtonStyle"]);
+                Style destructiveStyle = Assert.IsType<Style>(dict["DestructiveButtonStyle"]);
+                Style swatchStyle = Assert.IsType<Style>(dict["ColorSwatchButtonStyle"]);
+                ControlTemplate errorTemplate = Assert.IsType<ControlTemplate>(dict["ModernValidationErrorTemplate"]);
+
+                var primaryBtn = new Button { Content = "Save" };
+                primaryBtn.Resources.MergedDictionaries.Add(dict);
+                primaryBtn.Style = primaryStyle;
+                primaryBtn.ApplyTemplate();
+                Assert.Same(dict["AccentBrush"], primaryBtn.Background);
+                Assert.Same(dict["Modern.Text.OnAccent"], primaryBtn.Foreground);
+
+                var destructiveBtn = new Button { Content = "Delete" };
+                destructiveBtn.Resources.MergedDictionaries.Add(dict);
+                destructiveBtn.Style = destructiveStyle;
+                destructiveBtn.ApplyTemplate();
+                Assert.Same(dict["SecondaryBrush"], destructiveBtn.Background);
+                Assert.Same(dict["ForegroundBrush"], destructiveBtn.Foreground);
+                Assert.Contains(destructiveStyle.Triggers, t =>
+                    t is Trigger tr && tr.Property == UIElement.IsMouseOverProperty && Equals(tr.Value, true)
+                    && tr.Setters.OfType<Setter>().Any(s => s.Property == Control.ForegroundProperty));
+
+                var swatchBtn = new Button { Background = Brushes.DeepSkyBlue };
+                swatchBtn.Resources.MergedDictionaries.Add(dict);
+                swatchBtn.Style = swatchStyle;
+                swatchBtn.ApplyTemplate();
+                Border swatchBorder = Assert.IsType<Border>(swatchBtn.Template.FindName("swatchBorder", swatchBtn));
+                Assert.Same(Brushes.DeepSkyBlue, swatchBorder.Background);
+
+                Type[] validatedTypes =
+                {
+                    typeof(Button),
+                    typeof(CheckBox),
+                    typeof(TextBox),
+                    typeof(PasswordBox),
+                    typeof(ComboBox),
+                    typeof(ListView),
+                    typeof(IntegerUpDown),
+                    typeof(DoubleUpDown),
+                    typeof(DecimalUpDown),
+                    typeof(SByteUpDown),
+                    typeof(UIntegerUpDown),
+                };
+
+                foreach (Type controlType in validatedTypes)
+                {
+                    Style controlStyle = Assert.IsType<Style>(dict[controlType]);
+                    Setter? errorSetter = FindSetter(controlStyle, Validation.ErrorTemplateProperty);
+                    Assert.NotNull(errorSetter);
+                    Assert.Same(errorTemplate, errorSetter!.Value);
                 }
             });
         }

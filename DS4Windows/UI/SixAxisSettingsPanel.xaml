@@ -184,6 +184,8 @@
                                 Tag="SX"
                                 Width="20"
                                 Padding="1,0"
+                                ToolTip="{lex:Loc A11y_CustomCurveEditor}"
+                                AutomationProperties.Name="{lex:Loc A11y_CustomCurveEditor}"
                                 DockPanel.Dock="Right"
                                 Command="{Binding CustomEditorCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Tag, RelativeSource={RelativeSource Self}}"
                                 Margin="{StaticResource spaceMargin}"/>
@@ -199,6 +201,8 @@
                                 Tag="SZ"
                                 Width="20"
                                 Padding="1,0"
+                                ToolTip="{lex:Loc A11y_CustomCurveEditor}"
+                                AutomationProperties.Name="{lex:Loc A11y_CustomCurveEditor}"
                                 DockPanel.Dock="Right"
                                 Command="{Binding CustomEditorCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Tag, RelativeSource={RelativeSource Self}}"
                                 Margin="{StaticResource spaceMargin}"/>

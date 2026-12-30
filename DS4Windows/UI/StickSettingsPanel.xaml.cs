@@ -36,5 +36,12 @@ namespace DS4Windows.UI
             leftView.AssignOuterBindAssociation(mappingList, DS4Controls.LSOuter);
             rightView.AssignOuterBindAssociation(mappingList, DS4Controls.RSOuter);
         }
+
+        /// <summary>テーマ切替時に左右の応答カーブプレビューを再描画する。</summary>
+        public void RefreshThemeColors()
+        {
+            leftView.RefreshThemeColors();
+            rightView.RefreshThemeColors();
+        }
     }
 }

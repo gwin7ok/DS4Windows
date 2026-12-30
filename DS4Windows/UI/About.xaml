@@ -10,6 +10,9 @@
         Style="{DynamicResource WindowStyle}"
         lex:ResxLocalizationProvider.DefaultAssembly="DS4Windows"
         lex:ResxLocalizationProvider.DefaultDictionary="Strings">
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding CloseWindowCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+    </Window.InputBindings>
     <DockPanel>
         <Label x:Name="headerLb" Content="{lex:Loc About_DS4WindowsGwin7okBuildVersion}" DockPanel.Dock="Top" HorizontalAlignment="Center" />
 

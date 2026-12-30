@@ -32,7 +32,7 @@
         </Canvas>
 
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right" Margin="0,0,30,0">
-            <Button x:Name="saveBtn" Content="{lex:Loc Save}" Width="80" Command="{Binding SaveBtnCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+            <Button x:Name="saveBtn" Content="{lex:Loc Save}" Width="80" Style="{DynamicResource PrimaryButtonStyle}" Command="{Binding SaveBtnCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
             <Button x:Name="cancelBtn" Content="{lex:Loc Cancel}" Width="80" Command="{Binding CancelBtnCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" Margin="20,0,0,0" />
         </StackPanel>
     </DockPanel>

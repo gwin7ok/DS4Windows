@@ -94,6 +94,13 @@ namespace DS4Windows.UI
 
         private bool keepsize;
         private bool controllerReadingsTabActive = false;
+        private bool isLoadingProfile;
+        private bool isDirty;
+        private System.Timers.Timer? applyStatusTimer;
+        private Window? shortcutHostWindow;
+
+        /// <summary>読み込みまたは最後の保存／適用以降にプロファイル設定へ変更があったか。</summary>
+        public bool IsDirty => isDirty;
 
         // 読み取り専用のままにする。書き込みの経路は KeepSizeCheckBox_Click（Click イベント）だけで、XAML のバインディングは使わない
         // （以前の IsChecked="{Binding Keepsize, Mode=TwoWay}" は、DataContext がメインウィンドウの MainWindowsViewModel のため解決せず、外した）。
@@ -448,10 +455,11 @@ namespace DS4Windows.UI
             backend.ResetGyroCalibration(calibrationDevice);
         }
 
-        /// <summary>テーマ切替時に内包する ControllerReadingsControl のブラシ色を再同期する。</summary>
+        /// <summary>テーマ切替時に内包する ControllerReadingsControl と応答カーブプレビューのブラシ色を再同期する。</summary>
         public void RefreshThemeColors()
         {
             conReadingsUserCon.RefreshThemeColors();
+            sticksPanel.RefreshThemeColors();
         }
 
         private void ExportActions()

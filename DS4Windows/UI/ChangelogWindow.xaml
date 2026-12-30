@@ -12,7 +12,7 @@
     <DockPanel Margin="8,0">
         <TextBlock x:Name="captionTextBlock" Text="{Binding IntroText}" DockPanel.Dock="Top" Margin="0,4" />
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,0,0,8">
-            <Button x:Name="closeBtn" Content="{lex:Loc Close}" MinWidth="80" Click="CloseBtn_Click" />
+            <Button x:Name="closeBtn" Content="{lex:Loc Close}" MinWidth="80" IsCancel="True" Click="CloseBtn_Click" />
         </StackPanel>
 
         <mdxam:MarkdownScrollViewer Margin="0,8" Markdown="{Binding Markdown}"

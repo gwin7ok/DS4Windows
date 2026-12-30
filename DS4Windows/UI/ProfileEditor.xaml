@@ -14,6 +14,11 @@
              mc:Ignorable="d"
              d:DesignHeight="550"
              d:DesignWidth="1000">
+    <UserControl.InputBindings>
+        <KeyBinding Key="S"
+                    Modifiers="Control"
+                    Command="{Binding SaveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+    </UserControl.InputBindings>
     <UserControl.Resources>
         <DataTemplate x:Key="NameHeaderTemplate">
             <Button Command="{Binding SortColumnCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Tag, RelativeSource={RelativeSource Self}}"
@@ -101,9 +106,31 @@
                      VerticalContentAlignment="Center"
                      InputMethod.IsInputMethodEnabled="True"
                      InputMethod.PreferredImeState="Off"/>
+            <Border x:Name="profileNameBadge"
+                    Visibility="Collapsed"
+                    Background="{DynamicResource SecondaryBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="4"
+                    Padding="8,2"
+                    VerticalAlignment="Center">
+                <TextBlock x:Name="profileNameBadgeText"
+                           Foreground="{DynamicResource ForegroundBrush}"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock x:Name="dirtyIndicatorText"
+                       Text="*"
+                       Foreground="{DynamicResource AccentBrush}"
+                       FontWeight="Bold"
+                       ToolTip="{lex:Loc ProfileEditor_UnsavedTooltip}"
+                       VerticalAlignment="Center"
+                       Margin="4,0,0,0"
+                       Visibility="Collapsed"/>
             <Button x:Name="saveBtn"
                     Content="{lex:Loc SaveProfile}"
                     Margin="10,0,0,0"
+                    Style="{DynamicResource PrimaryButtonStyle}"
                     Command="{Binding SaveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
             <Button x:Name="cancelBtn"
                     Content="{lex:Loc Cancel}"
@@ -113,6 +140,13 @@
                     Content="{lex:Loc Apply}"
                     Margin="10,0,0,0"
                     Command="{Binding ApplyCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+            <TextBlock x:Name="applyStatusText"
+                       Text="{lex:Loc ProfileEditor_AppliedStatus}"
+                       Foreground="{DynamicResource Readings.Calibration}"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center"
+                       Margin="8,0,0,0"
+                       Visibility="Collapsed"/>
             <Button x:Name="presetBtn"
                     Content="{lex:Loc Ui_SelectPreset}"
                     Margin="10,0,0,0"
@@ -291,6 +325,7 @@
                                 Canvas.Top="28"
                                 Background="{x:Null}"
                                 BorderBrush="{x:Null}"
+                                AutomationProperties.Name="{lex:Loc A11y_ProfileLightbarColor}"
                                 MouseEnter="Ds4LightbarColorBtn_MouseEnter"
                                 MouseLeave="Ds4LightbarColorBtn_MouseLeave"
                                 Click="Ds4LightbarColorBtn_Click">
@@ -368,6 +403,7 @@
                                 Canvas.Right="0"
                                 Canvas.Top="224"
                                 Padding="8,1"
+                                Style="{DynamicResource DestructiveButtonStyle}"
                                 Command="{Binding ResetAllControlsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
                     </controls:ControllerVisualizerControl>
 
@@ -456,6 +492,7 @@
                                     Content="{lex:Loc RemoveAction}"
                                     IsEnabled="{Binding ItemSelected}"
                                     Margin="5,0,0,0"
+                                    Style="{DynamicResource DestructiveButtonStyle}"
                                     Command="{Binding RemoveActionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
                             <Button Content="{lex:Loc ExportSpecialActions}"
                                     Margin="5 0 0 0"
@@ -495,6 +532,8 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock Text="{Binding ActionName}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding ActionName}"
                                                            Margin="4,0,0,0">
                                                     <!-- 4.0.1: 欠落しているときだけ灰色。通常はテーマの文字色（以前は Converter が黒を固定で返し、ダークテーマで読めなかった） -->
                                                     <TextBlock.Style>
@@ -516,17 +555,25 @@
                                         <GridViewColumn.Header>
                                             <ContentControl ContentTemplate="{StaticResource TriggerHeaderTemplate}"/>
                                         </GridViewColumn.Header>
-                                        <GridViewColumn.DisplayMemberBinding>
-                                            <Binding Path="Controls"/>
-                                        </GridViewColumn.DisplayMemberBinding>
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Controls}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding Controls}"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
                                     <GridViewColumn Width="200">
                                         <GridViewColumn.Header>
                                             <ContentControl ContentTemplate="{StaticResource ActionHeaderTemplate}"/>
                                         </GridViewColumn.Header>
-                                        <GridViewColumn.DisplayMemberBinding>
-                                            <Binding Path="ActionDescription"/>
-                                        </GridViewColumn.DisplayMemberBinding>
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding ActionDescription}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding ActionDescription}"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
                                 </GridView>
                             </ListView.View>

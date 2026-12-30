@@ -32,6 +32,9 @@ namespace DS4Windows.UI
             get => axialVM!;   // 画面を作ったときに、必ず作られる
         }
 
+        /// <summary>軸別デッドゾーンの値が変更されたときに発生する（応答カーブプレビュー更新用）。</summary>
+        public event System.EventHandler? ParametersChanged;
+
         public AxialStickUserControl()
         {
             InitializeComponent();
@@ -39,13 +42,30 @@ namespace DS4Windows.UI
 
         public void UseDevice(AxialStickControlViewModel viewModel)
         {
+            if (axialVM != null)
+            {
+                axialVM.ParametersChanged -= AxialVM_ParametersChanged;
+            }
+
             axialVM = viewModel ?? throw new System.ArgumentNullException(nameof(viewModel));
+            axialVM.ParametersChanged += AxialVM_ParametersChanged;
             mainGrid.DataContext = axialVM;
+            ParametersChanged?.Invoke(this, System.EventArgs.Empty);
         }
 
         public void UnregisterDataContext()
         {
+            if (axialVM != null)
+            {
+                axialVM.ParametersChanged -= AxialVM_ParametersChanged;
+            }
+
             mainGrid.DataContext = null;
+        }
+
+        private void AxialVM_ParametersChanged(object? sender, System.EventArgs e)
+        {
+            ParametersChanged?.Invoke(this, System.EventArgs.Empty);
         }
     }
 }

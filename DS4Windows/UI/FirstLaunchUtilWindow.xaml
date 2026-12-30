@@ -17,7 +17,7 @@
     <!-- Window will likely be used for other first launch configuration in the future.
          For now, only deal with device mapper support -->
     <DockPanel>
-        <Button Content="{lex:Loc Close}" Click="Button_Click" DockPanel.Dock="Bottom" Margin="16,16,16,16" />
+        <Button Content="{lex:Loc Close}" IsCancel="True" Click="Button_Click" DockPanel.Dock="Bottom" Margin="16,16,16,16" />
 
         <TabControl Name="pagesTabControl" TabStripPlacement="Left">
             <TabItem Header="{lex:Loc FirstLaunch.DeviceSupport}" Visibility="Collapsed">

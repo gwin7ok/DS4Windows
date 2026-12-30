@@ -24,87 +24,157 @@ namespace DS4Windows.UI
         /// <param name="profile">編集するプロファイル。null は新規作成（プリセット選択から始める）</param>
         public void Reload(ProfileEntity? profile = null)
         {
-            ClearEditorDataContexts();
-
-            AppLogger.LogDebug($"[ProfileEditor] Reload: editSlot={deviceNum}, targetDevice={targetDevice}, profile={(profile != null ? profile.Name : "(new profile)")}");
-
-            if (profile != null)
+            isLoadingProfile = true;
+            try
             {
-                currentProfile = profile;
-                backend.LoadProfileForEditing(deviceNum, profile.Name ?? string.Empty);
-                // 廃止された「シフト」「ジャイロスワイプ」の設定が残っていれば、警告して、削除するか残すかを選ばせる（ViewModel が判断する）
-                profileSettingsVM.ApplyRemovedSettingNotices(profile.Name ?? string.Empty);
-                profileNameTxt.Text = profile.Name;
-                profileNameTxt.IsEnabled = false;
-            }
-            else
-            {
-                currentProfile = null;
-                PresetOptionWindow presetWin = editorWindowFactory.CreatePresetOptionWindow();
-                presetWin.SetupData(deviceNum);
-                presetWin.ShowDialog();
-                if (presetWin.Result == MessageBoxResult.Cancel)
+                ClearEditorDataContexts();
+
+                AppLogger.LogDebug($"[ProfileEditor] Reload: editSlot={deviceNum}, targetDevice={targetDevice}, profile={(profile != null ? profile.Name : "(new profile)")}");
+
+                if (profile != null)
                 {
-                    profileSettingsVM.LoadBlankProfile();
+                    currentProfile = profile;
+                    backend.LoadProfileForEditing(deviceNum, profile.Name ?? string.Empty);
+                    // 廃止された「シフト」「ジャイロスワイプ」の設定が残っていれば、警告して、削除するか残すかを選ばせる（ViewModel が判断する）
+                    profileSettingsVM.ApplyRemovedSettingNotices(profile.Name ?? string.Empty);
+                    ApplyProfileNameHeader(profile.Name ?? string.Empty, isExistingProfile: true);
                 }
+                else
+                {
+                    currentProfile = null;
+                    ApplyProfileNameHeader(string.Empty, isExistingProfile: false);
+                    PresetOptionWindow presetWin = editorWindowFactory.CreatePresetOptionWindow();
+                    presetWin.SetupData(deviceNum);
+                    presetWin.ShowDialog();
+                    if (presetWin.Result == MessageBoxResult.Cancel)
+                    {
+                        profileSettingsVM.LoadBlankProfile();
+                    }
+                }
+
+                // プロファイルロード完了後に、XMLから読み込まれた ProfileActions を使ってリストを初期化・復元
+                string currentProfileActions = backend.GetEnabledActionsText(deviceNum);
+                specialActionsVM.LoadActions(currentProfile == null, currentProfileActions);
+
+                lightbarPanel.RefreshColorByBatteryLayout(profileSettingsVM.Lightbar);
+
+                // Controller Readings は、実機（なければコントローラー0）の入力に対して、
+                // 作業スロット（編集中の設定）で計算した結果を表示する
+                int readingsDevice = profileSettingsVM.FuncDevNum;
+                generalPanel.UseControllerUD.Value = readingsDevice + 1;
+                conReadingsUserCon.UseDevice(readingsDevice, ControllerLimits.TestProfileIndex);
+                contReadingsTab.IsEnabled = true;
+
+                conReadingsUserCon.EnableControl(false);
+                sticksPanel.AxialLeft.UseDevice(_viewModelFactory.CreateAxialStickControlViewModel(profileSettingsVM.Sticks.Left.Mod));
+                sticksPanel.AxialRight.UseDevice(_viewModelFactory.CreateAxialStickControlViewModel(profileSettingsVM.Sticks.Right.Mod));
+
+                mappingListVM.UpdateMappings();
+                profileSettingsVM.UpdateLateProperties();
+                // mappingListVM はプロファイル読み込み前の出力種別で生成されるため、読み込み後の
+                // 出力種別（Xbox 360／DS4）でボタン名表記を明示的に揃える（出力の種類の選択の SelectionChanged の発生有無に依存しない）
+                mappingListVM.UpdateMappingDevType(profileSettingsVM.Output.ContType);
+                touchpadPanel.PopulateDisInvertMenu(profileSettingsVM.Touchpad);
+                gyroPanel.PopulateTriggerMenus(profileSettingsVM.Gyro);
+                AssignEditorDataContexts();
+                // 読み込んだプロファイルのタッチパッド出力モードに合わせて、Button Activation Mode の表示位置を揃える
+                // （コンストラクタでの配置は読み込み前の値で行われ、TouchpadOutputIndex の setter を通らない変更では更新されない）
+                TouchpadButtonControlDisplaySetup();
+
+                // 入力の表示へ渡す値の判断は ReadingsDeadZoneSnapshot が行い、ここは値を渡すだけにする
+                var dead = ReadingsDeadZoneSnapshot.Create(profileSettingsVM, sticksPanel.AxialLeft.AxialVM, sticksPanel.AxialRight.AxialVM);
+                if (dead.LsDeadX is { } lsDeadX && dead.LsDeadY is { } lsDeadY) { conReadingsUserCon.LsDeadX = lsDeadX; conReadingsUserCon.LsDeadY = lsDeadY; }
+                if (dead.RsDeadX is { } rsDeadX && dead.RsDeadY is { } rsDeadY) { conReadingsUserCon.RsDeadX = rsDeadX; conReadingsUserCon.RsDeadY = rsDeadY; }
+                conReadingsUserCon.LsDeadAxial = profileSettingsVM.Sticks.Left.IsAxialDeadZone;
+                conReadingsUserCon.RsDeadAxial = profileSettingsVM.Sticks.Right.IsAxialDeadZone;
+                conReadingsUserCon.L2Dead = dead.L2Dead;
+                conReadingsUserCon.R2Dead = dead.R2Dead;
+                conReadingsUserCon.SixAxisXDead = dead.SixAxisXDead;
+                conReadingsUserCon.SixAxisZDead = dead.SixAxisZDead;
+                conReadingsUserCon.LsDriftX = dead.LsDriftX;
+                conReadingsUserCon.LsDriftY = dead.LsDriftY;
+                conReadingsUserCon.RsDriftX = dead.RsDriftX;
+                conReadingsUserCon.RsDriftY = dead.RsDriftY;
+
+                sticksPanel.AxialLeft.AxialVM.PropertyChanged += AxialStick_PropertyChanged;
+                sticksPanel.AxialRight.AxialVM.PropertyChanged += AxialStick_PropertyChanged;
+
+                // 初期表示も統一ソートメソッドを使用
+                // NOTE: 呼び出しを削除しました。レンダリング完了後に Dispatcher.BeginInvoke で
+                //       `SortSpecialActionsList(currentSortColumn, currentSortAsc)` を実行して
+                //       ヘッダー内の DataTemplate 部分が確実に生成されてから ▲/▼ を反映します。
+
+                if (profileSettingsVM.General.UseControllerReadout)
+                {
+                    inputTimer?.Start();
+                }
+
+                SetDirty(false);
+                HideApplyStatus();
             }
-
-            // プロファイルロード完了後に、XMLから読み込まれた ProfileActions を使ってリストを初期化・復元
-            string currentProfileActions = backend.GetEnabledActionsText(deviceNum);
-            specialActionsVM.LoadActions(currentProfile == null, currentProfileActions);
-
-            lightbarPanel.RefreshColorByBatteryLayout(profileSettingsVM.Lightbar);
-
-            // Controller Readings は、実機（なければコントローラー0）の入力に対して、
-            // 作業スロット（編集中の設定）で計算した結果を表示する
-            int readingsDevice = profileSettingsVM.FuncDevNum;
-            generalPanel.UseControllerUD.Value = readingsDevice + 1;
-            conReadingsUserCon.UseDevice(readingsDevice, ControllerLimits.TestProfileIndex);
-            contReadingsTab.IsEnabled = true;
-
-            conReadingsUserCon.EnableControl(false);
-            sticksPanel.AxialLeft.UseDevice(_viewModelFactory.CreateAxialStickControlViewModel(profileSettingsVM.Sticks.Left.Mod));
-            sticksPanel.AxialRight.UseDevice(_viewModelFactory.CreateAxialStickControlViewModel(profileSettingsVM.Sticks.Right.Mod));
-
-            mappingListVM.UpdateMappings();
-            profileSettingsVM.UpdateLateProperties();
-            // mappingListVM はプロファイル読み込み前の出力種別で生成されるため、読み込み後の
-            // 出力種別（Xbox 360／DS4）でボタン名表記を明示的に揃える（出力の種類の選択の SelectionChanged の発生有無に依存しない）
-            mappingListVM.UpdateMappingDevType(profileSettingsVM.Output.ContType);
-            touchpadPanel.PopulateDisInvertMenu(profileSettingsVM.Touchpad);
-            gyroPanel.PopulateTriggerMenus(profileSettingsVM.Gyro);
-            AssignEditorDataContexts();
-            // 読み込んだプロファイルのタッチパッド出力モードに合わせて、Button Activation Mode の表示位置を揃える
-            // （コンストラクタでの配置は読み込み前の値で行われ、TouchpadOutputIndex の setter を通らない変更では更新されない）
-            TouchpadButtonControlDisplaySetup();
-
-            // 入力の表示へ渡す値の判断は ReadingsDeadZoneSnapshot が行い、ここは値を渡すだけにする
-            var dead = ReadingsDeadZoneSnapshot.Create(profileSettingsVM, sticksPanel.AxialLeft.AxialVM, sticksPanel.AxialRight.AxialVM);
-            if (dead.LsDeadX is { } lsDeadX && dead.LsDeadY is { } lsDeadY) { conReadingsUserCon.LsDeadX = lsDeadX; conReadingsUserCon.LsDeadY = lsDeadY; }
-            if (dead.RsDeadX is { } rsDeadX && dead.RsDeadY is { } rsDeadY) { conReadingsUserCon.RsDeadX = rsDeadX; conReadingsUserCon.RsDeadY = rsDeadY; }
-            conReadingsUserCon.LsDeadAxial = profileSettingsVM.Sticks.Left.IsAxialDeadZone;
-            conReadingsUserCon.RsDeadAxial = profileSettingsVM.Sticks.Right.IsAxialDeadZone;
-            conReadingsUserCon.L2Dead = dead.L2Dead;
-            conReadingsUserCon.R2Dead = dead.R2Dead;
-            conReadingsUserCon.SixAxisXDead = dead.SixAxisXDead;
-            conReadingsUserCon.SixAxisZDead = dead.SixAxisZDead;
-            conReadingsUserCon.LsDriftX = dead.LsDriftX;
-            conReadingsUserCon.LsDriftY = dead.LsDriftY;
-            conReadingsUserCon.RsDriftX = dead.RsDriftX;
-            conReadingsUserCon.RsDriftY = dead.RsDriftY;
-
-            sticksPanel.AxialLeft.AxialVM.PropertyChanged += AxialStick_PropertyChanged;
-            sticksPanel.AxialRight.AxialVM.PropertyChanged += AxialStick_PropertyChanged;
-
-            // 初期表示も統一ソートメソッドを使用
-            // NOTE: 呼び出しを削除しました。レンダリング完了後に Dispatcher.BeginInvoke で
-            //       `SortSpecialActionsList(currentSortColumn, currentSortAsc)` を実行して
-            //       ヘッダー内の DataTemplate 部分が確実に生成されてから ▲/▼ を反映します。
-
-            if (profileSettingsVM.General.UseControllerReadout)
+            finally
             {
-                inputTimer?.Start();
+                // 初回レイアウト・テンプレート展開時に WPF が発火する初期バインディング通知を未保存と誤検知しないよう、
+                // ContextIdle 完了後に読み込み中フラグを解除する
+                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ContextIdle, (Action)(() =>
+                {
+                    SetDirty(false);
+                    isLoadingProfile = false;
+                }));
             }
+        }
+
+        /// <summary>既存プロファイルは高コントラストの読み取り専用バッジ、新規作成時は入力欄を表示する。</summary>
+        public void ApplyProfileNameHeader(string name, bool isExistingProfile)
+        {
+            profileNameTxt.Text = name;
+            profileNameTxt.IsEnabled = !isExistingProfile;
+            profileNameTxt.Visibility = isExistingProfile ? Visibility.Collapsed : Visibility.Visible;
+            profileNameBadgeText.Text = name;
+            profileNameBadge.Visibility = isExistingProfile ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        public void SetDirty(bool dirty)
+        {
+            if (isDirty == dirty && dirtyIndicatorText.Visibility == (dirty ? Visibility.Visible : Visibility.Collapsed))
+            {
+                return;
+            }
+
+            isDirty = dirty;
+            dirtyIndicatorText.Visibility = dirty ? Visibility.Visible : Visibility.Collapsed;
+            if (dirty)
+            {
+                HideApplyStatus();
+            }
+            OnPropertyChanged(nameof(IsDirty));
+        }
+
+        public void ShowApplyStatus()
+        {
+            applyStatusText.Visibility = Visibility.Visible;
+            if (applyStatusTimer == null)
+            {
+                applyStatusTimer = new System.Timers.Timer(2500) { AutoReset = false };
+                applyStatusTimer.Elapsed += ApplyStatusTimer_Elapsed;
+            }
+
+            applyStatusTimer.Stop();
+            applyStatusTimer.Start();
+        }
+
+        private void HideApplyStatus()
+        {
+            applyStatusTimer?.Stop();
+            applyStatusText.Visibility = Visibility.Collapsed;
+        }
+
+        private void ApplyStatusTimer_Elapsed(object? sender, System.Timers.ElapsedEventArgs e)
+        {
+            Dispatcher.BeginInvoke((Action)(() =>
+            {
+                applyStatusText.Visibility = Visibility.Collapsed;
+            }));
         }
 
         /// <summary>
@@ -134,33 +204,41 @@ namespace DS4Windows.UI
 
         private void RefreshEditorBindings()
         {
-            // 注意: profileSettingsVM は INotifyPropertyChanged 非実装のため、直後のDataContext代入
-            // （同一インスタンスの再代入）だけではWPFのバインディングは更新されない。本メソッドの
-            // 呼び出し元（PresetBtn_Click）が必ず先にStopEditorBindings()（DataContext=null）を
-            // 呼んでいることが、UI反映を成立させる前提条件になっている。詳細はUpdateLateProperties()の
-            // コメント、および docs-forDIMG/MadeByAgent/Archive/Phase5-Step14-FormSettings-Unification-Status.md タスク(c)-1 を参照。
-            specialActionsVM.LoadActions(currentProfile == null);
-            mappingListVM.UpdateMappings();
-            profileSettingsVM.UpdateLateProperties();
-            // プリセット適用後の出力種別でボタン名表記を明示的に揃える（Reload と同じ理由）
-            mappingListVM.UpdateMappingDevType(profileSettingsVM.Output.ContType);
-            touchpadPanel.PopulateDisInvertMenu(profileSettingsVM.Touchpad);
-            gyroPanel.PopulateTriggerMenus(profileSettingsVM.Gyro);
-            AssignEditorDataContexts();
-            touchButtonUC.RegisterDataContext();
-            // プリセット適用でタッチパッド出力モードが変わっても、Button Activation Mode の表示位置が追従するようにする
-            TouchpadButtonControlDisplaySetup();
+            isLoadingProfile = true;
+            try
+            {
+                // 注意: profileSettingsVM は INotifyPropertyChanged 非実装のため、直後のDataContext代入
+                // （同一インスタンスの再代入）だけではWPFのバインディングは更新されない。本メソッドの
+                // 呼び出し元（PresetBtn_Click）が必ず先にStopEditorBindings()（DataContext=null）を
+                // 呼んでいることが、UI反映を成立させる前提条件になっている。詳細はUpdateLateProperties()の
+                // コメント、および docs-forDIMG/MadeByAgent/Archive/Phase5-Step14-FormSettings-Unification-Status.md タスク(c)-1 を参照。
+                specialActionsVM.LoadActions(currentProfile == null);
+                mappingListVM.UpdateMappings();
+                profileSettingsVM.UpdateLateProperties();
+                // プリセット適用後の出力種別でボタン名表記を明示的に揃える（Reload と同じ理由）
+                mappingListVM.UpdateMappingDevType(profileSettingsVM.Output.ContType);
+                touchpadPanel.PopulateDisInvertMenu(profileSettingsVM.Touchpad);
+                gyroPanel.PopulateTriggerMenus(profileSettingsVM.Gyro);
+                AssignEditorDataContexts();
+                touchButtonUC.RegisterDataContext();
+                // プリセット適用でタッチパッド出力モードが変わっても、Button Activation Mode の表示位置が追従するようにする
+                TouchpadButtonControlDisplaySetup();
 
-            conReadingsUserCon.LsDeadX = profileSettingsVM.Sticks.Left.DeadZone;
-            conReadingsUserCon.RsDeadX = profileSettingsVM.Sticks.Right.DeadZone;
-            conReadingsUserCon.L2Dead = profileSettingsVM.Triggers.L2DeadZone;
-            conReadingsUserCon.R2Dead = profileSettingsVM.Triggers.R2DeadZone;
-            conReadingsUserCon.SixAxisXDead = profileSettingsVM.SixAxis.SXDeadZone;
-            conReadingsUserCon.SixAxisZDead = profileSettingsVM.SixAxis.SZDeadZone;
-            conReadingsUserCon.LsDriftX = profileSettingsVM.Sticks.Left.DriftXAxis;
-            conReadingsUserCon.LsDriftY = profileSettingsVM.Sticks.Left.DriftYAxis;
-            conReadingsUserCon.RsDriftX = profileSettingsVM.Sticks.Right.DriftXAxis;
-            conReadingsUserCon.RsDriftY = profileSettingsVM.Sticks.Right.DriftYAxis;
+                conReadingsUserCon.LsDeadX = profileSettingsVM.Sticks.Left.DeadZone;
+                conReadingsUserCon.RsDeadX = profileSettingsVM.Sticks.Right.DeadZone;
+                conReadingsUserCon.L2Dead = profileSettingsVM.Triggers.L2DeadZone;
+                conReadingsUserCon.R2Dead = profileSettingsVM.Triggers.R2DeadZone;
+                conReadingsUserCon.SixAxisXDead = profileSettingsVM.SixAxis.SXDeadZone;
+                conReadingsUserCon.SixAxisZDead = profileSettingsVM.SixAxis.SZDeadZone;
+                conReadingsUserCon.LsDriftX = profileSettingsVM.Sticks.Left.DriftXAxis;
+                conReadingsUserCon.LsDriftY = profileSettingsVM.Sticks.Left.DriftYAxis;
+                conReadingsUserCon.RsDriftX = profileSettingsVM.Sticks.Right.DriftXAxis;
+                conReadingsUserCon.RsDriftY = profileSettingsVM.Sticks.Right.DriftYAxis;
+            }
+            finally
+            {
+                isLoadingProfile = false;
+            }
         }
 
         private void CancelEdit()
@@ -206,6 +284,11 @@ namespace DS4Windows.UI
             if (saved)
             {
                 AppLogger.LogUser(AppLogLevel.Info, "Log_Editor_ProfileSaved", profileName);
+                SetDirty(false);
+                if (isApply)
+                {
+                    ShowApplyStatus();
+                }
                 // 保存（Save）と適用（Apply）の違いは、画面を閉じるかどうかだけ。
                 // どちらも親画面へ ProfileSaved を通知し、MainWindow.SyncProfileListAndControllers が、
                 // プロファイル一覧を読み込み直したうえで、このプロファイルを使っているスロットにだけ再適用する。
@@ -277,6 +360,7 @@ namespace DS4Windows.UI
             if (dialog.ShowDialog() == true)
             {
                 profileSettingsVM.General.UpdateLaunchProgram(dialog.FileName);
+                SetDirty(true);
             }
         }
 
@@ -314,6 +398,7 @@ namespace DS4Windows.UI
             {
                 specialActionsVM.AddSavedAction(actionName);
                 CloseLeftPaneEditor();
+                SetDirty(true);
                 // After adding a new special action, re-apply the current sort
                 // so the list reflects the user's chosen sort column and order.
                 SortSpecialActionsList(specialActionsVM.CurrentSortColumn, specialActionsVM.CurrentSortAscending);
@@ -335,7 +420,12 @@ namespace DS4Windows.UI
             };
             dialog.ShowDialog();
             profileSettingsVM.Lightbar.EndForcedColor();
-            profileSettingsVM.Lightbar.UpdateMainColor(MediaColors.ToDS4(dialog.colorPicker.SelectedColor.GetValueOrDefault()));
+            DS4Color selectedColor = MediaColors.ToDS4(dialog.colorPicker.SelectedColor.GetValueOrDefault());
+            profileSettingsVM.Lightbar.UpdateMainColor(selectedColor);
+            if (!selectedColor.Equals(tempcolor))
+            {
+                SetDirty(true);
+            }
         }
 
         private void UseControllerReadoutCk_Click(object sender, RoutedEventArgs e)

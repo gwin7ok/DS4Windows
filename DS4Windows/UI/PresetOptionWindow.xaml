@@ -12,6 +12,9 @@
         mc:Ignorable="d"
         Title="{lex:Loc Ui_SelectPreset}" Height="250" Width="600" Padding="0"
         Style="{DynamicResource WindowStyle}" Closed="Window_Closed">
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding PresetCancelBtnCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+    </Window.InputBindings>
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
     </Window.Resources>
@@ -45,8 +48,8 @@
                         <ComboBox ItemsSource="{Binding OutputChoices}" DisplayMemberPath="DisplayName" SelectedValuePath="ChoiceValue" SelectedValue="{Binding ControllerChoice}" Margin="8,0,0,0" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-                        <Button x:Name="presetCancelBtn" Content="{lex:Loc Cancel}" MinWidth="60" Margin="0,0,20,0" Command="{Binding PresetCancelBtnCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
-                        <Button x:Name="presetApplyBtn" Content="{lex:Loc Apply}" MinWidth="60" Command="{Binding PresetApplyBtnCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+                        <Button x:Name="presetCancelBtn" Content="{lex:Loc Cancel}" MinWidth="60" Margin="0,0,20,0" IsCancel="True" Command="{Binding PresetCancelBtnCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+                        <Button x:Name="presetApplyBtn" Content="{lex:Loc Apply}" MinWidth="60" IsDefault="True" Style="{DynamicResource PrimaryButtonStyle}" Command="{Binding PresetApplyBtnCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
                     </StackPanel>
                     <Label Content="{lex:Loc Description}" FontSize="10" FontWeight="Bold" DockPanel.Dock="Top" />
                     <TextBlock Text="{Binding PresetDescription, Mode=OneWay}" DockPanel.Dock="Bottom" TextWrapping="Wrap" />

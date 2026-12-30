@@ -17,7 +17,7 @@
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,0,0,8">
             <Button x:Name="skipVersionBtn" Content="{lex:Loc SkipVersion}" MinWidth="80" Command="{Binding SkipVersionBtnCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
             <Button x:Name="yesBtn" Content="{lex:Loc OpenReleasePageButton}" MinWidth="140" Command="{Binding YesBtnCommand, RelativeSource={RelativeSource AncestorType=Window}}" Margin="10,0,0,0" />
-            <Button x:Name="noBtn" Content="{lex:Loc CloseButton}" MinWidth="80" Command="{Binding NoBtnCommand, RelativeSource={RelativeSource AncestorType=Window}}" Margin="10,0,0,0" />
+            <Button x:Name="noBtn" Content="{lex:Loc CloseButton}" MinWidth="80" IsCancel="True" Command="{Binding NoBtnCommand, RelativeSource={RelativeSource AncestorType=Window}}" Margin="10,0,0,0" />
         </StackPanel>
 
         <mdxam:MarkdownScrollViewer Margin="0,8" Markdown="{Binding Markdown}"

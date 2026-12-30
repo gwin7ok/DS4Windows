@@ -15,7 +15,7 @@
              d:DesignHeight="350" d:DesignWidth="420">
     <DockPanel>
         <DockPanel DockPanel.Dock="Top" Margin="4,8,4,8">
-            <Label Content="{lex:Loc AssignmentEditor_Name}" DockPanel.Dock="Left" />
+            <Label Content="{lex:Loc AssignmentEditor_Name}" Target="{Binding ElementName=actionNameTxt}" DockPanel.Dock="Left" />
             <TextBox x:Name="actionNameTxt" Text="{Binding ActionName,FallbackValue=Name,ValidatesOnNotifyDataErrors=True}"
                      IsReadOnly="{Binding ActionNameReadOnly}"
                      Margin="8,0,0,0" DockPanel.Dock="Right" VerticalContentAlignment="Center" InputMethod.IsInputMethodEnabled="True" InputMethod.PreferredImeState="Off" />
@@ -23,11 +23,12 @@
         <DockPanel DockPanel.Dock="Bottom">
             <DockPanel DockPanel.Dock="Left">
                 <ListView x:Name="triggersListView" Tag="{Binding TriggerError, ValidatesOnNotifyDataErrors=True}" Width="200"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                           ItemsSource="{Binding TriggerOptions}">
                     <ListView.View>
                         <GridView>
                             <GridView.Columns>
-                                <GridViewColumn Header="{lex:Loc Trigger}" Width="170">
+                                <GridViewColumn Header="{lex:Loc Trigger}" Width="168">
                                     <GridViewColumn.HeaderContainerStyle>
                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                             <Setter Property="HorizontalContentAlignment" Value="Left" />
@@ -111,8 +112,8 @@
                                     <Image Grid.Column="1" Source="{Binding ProgramIconPath, Converter={x:Static localConverters:FileIconConverter.Instance}}" Width="32" Height="32" Margin="10,0,0,0" />
                                 </Grid>
                                 <StackPanel Margin="{StaticResource spaceMargin}">
-                                    <Label Content="{lex:Loc AssignmentEditor_Arguments}"/>
-                                    <TextBox Text="{Binding Arguments}" />
+                                    <Label Content="{lex:Loc AssignmentEditor_Arguments}" Target="{Binding ElementName=launchProgArgsTxt}"/>
+                                    <TextBox x:Name="launchProgArgsTxt" Text="{Binding Arguments}" />
                                 </StackPanel>
                             </StackPanel>
                         </TabItem>
@@ -144,8 +145,8 @@
                         <TabItem x:Name="pressKetActTab" Visibility="Collapsed" Header="{lex:Loc AssignmentEditor_PressKey}">
                             <StackPanel Margin="{StaticResource spaceMargin}">
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,6" VerticalAlignment="Center">
-                                    <Label Content="{lex:Loc AssignmentEditor_SwitchMode}" VerticalAlignment="Center" />
-                                    <ComboBox Width="120" Margin="8,0,0,0" SelectedValue="{Binding SwitchMode, Mode=TwoWay}" SelectedValuePath="Tag">
+                                    <Label Content="{lex:Loc AssignmentEditor_SwitchMode}" Target="{Binding ElementName=switchModeCombo}" VerticalAlignment="Center" />
+                                    <ComboBox x:Name="switchModeCombo" Width="120" Margin="8,0,0,0" SelectedValue="{Binding SwitchMode, Mode=TwoWay}" SelectedValuePath="Tag">
                                         <ComboBoxItem Content="{lex:Loc AssignmentEditor_Press}" Tag="Press" />
                                         <ComboBoxItem Content="{lex:Loc Toggle}" Tag="Toggle" />
                                     </ComboBox>
@@ -159,8 +160,8 @@
                                         Margin="{StaticResource spaceMargin}" Click="PressKeySelectBtn_Click" />
                                 <!-- Phase10-Step6 後の Step5（SA 側のアナログ出力）: 出力先が軸・トリガー・マウス移動のときだけ、強さ（0〜100%）を指定する（Controls のモードには出さない） -->
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,6" VerticalAlignment="Center" Visibility="{Binding ShowAnalogStrength, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}">
-                                    <Label Content="{lex:Loc AssignmentEditor_Strength}" VerticalAlignment="Center" />
-                                    <xctk:IntegerUpDown Value="{Binding AnalogStrength, Mode=TwoWay}" Minimum="0" Maximum="100" Width="70" Margin="8,0,0,0" />
+                                    <Label Content="{lex:Loc AssignmentEditor_Strength}" Target="{Binding ElementName=analogStrengthUD}" VerticalAlignment="Center" />
+                                    <xctk:IntegerUpDown x:Name="analogStrengthUD" Value="{Binding AnalogStrength, Mode=TwoWay}" Minimum="0" Maximum="100" Width="70" Margin="8,0,0,0" />
                                     <Label Content="%" VerticalAlignment="Center" />
                                 </StackPanel>
                                 <!-- Unload trigger UI removed: Key-type SpecialActions now use single-trigger toggle by design -->
@@ -184,7 +185,7 @@
                                 <CheckBox Content="{lex:Loc SpecialActionEdit.ViaLightbar}" IsChecked="{Binding Lightbar,ValidatesOnNotifyDataErrors=True}" Margin="{StaticResource spaceMargin}" />
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,8">
                                     <StackPanel HorizontalAlignment="Left">
-                                        <Button x:Name="batteryLowColorBtn" Width="20" Height="20" Click="BatteryEmptyColorBtn_Click">
+                                        <Button x:Name="batteryLowColorBtn" Width="20" Height="20" Style="{DynamicResource ColorSwatchButtonStyle}" ToolTip="{lex:Loc A11y_BatteryEmptyColor}" AutomationProperties.Name="{lex:Loc A11y_BatteryEmptyColor}" Click="BatteryEmptyColorBtn_Click">
                                             <Button.Background>
                                                 <SolidColorBrush Color="{Binding EmptyColor, Converter={x:Static localConverters:DS4ColorToMediaColorConverter.Instance}, FallbackValue=#FFFF0000}"/>
                                             </Button.Background>
@@ -200,7 +201,7 @@
                                         </Button.Background>
                                     </Button>
                                     <StackPanel Width="50">
-                                        <Button x:Name="batteryFullColorBtn" Width="20" Height="20"
+                                        <Button x:Name="batteryFullColorBtn" Width="20" Height="20" Style="{DynamicResource ColorSwatchButtonStyle}" ToolTip="{lex:Loc A11y_BatteryFullColor}" AutomationProperties.Name="{lex:Loc A11y_BatteryFullColor}"
                                                 HorizontalAlignment="Center" Click="BatteryFullColorBtn_Click">
                                             <Button.Background>
                                                 <SolidColorBrush Color="{Binding FullColor, Converter={x:Static localConverters:DS4ColorToMediaColorConverter.Instance}, FallbackValue=#FF00FF00}"/>
@@ -241,7 +242,8 @@
                                 </StackPanel>
                                 <local:WindowTargetEditor x:Name="focusWindowTarget" Path="{Binding WindowPath, ValidatesOnNotifyDataErrors=True}"
                                                           Title="{Binding TitleText, ValidatesOnNotifyDataErrors=True}"
-                                                          TitleMatchMode="{Binding TitleMatchMode}" />
+                                                          TitleMatchMode="{Binding TitleMatchMode}"
+                                                          Validation.ErrorTemplate="{DynamicResource ModernValidationErrorTemplate}" />
                                 <!-- 前面化に成功したあと、そのウィンドウの中央へマウスポインターを移動する -->
                                 <CheckBox Content="{lex:Loc SpecialActionEdit.FocusWindowCenterCursor}" Margin="0,8,0,0"
                                           IsChecked="{Binding CenterCursor}" />
@@ -255,7 +257,7 @@
                     </TabControl>
 
                     <UniformGrid Rows="1">
-                        <Button x:Name="saveBtn" Content="{lex:Loc Save}" Margin="0,0,5,0" Click="SaveBtn_Click" DataContext="{Binding DataContext, ElementName=actionTypeCombo}" IsEnabled="{Binding CanSave, FallbackValue=False}" />
+                        <Button x:Name="saveBtn" Content="{lex:Loc Save}" Margin="0,0,5,0" Style="{DynamicResource PrimaryButtonStyle}" Click="SaveBtn_Click" DataContext="{Binding DataContext, ElementName=actionTypeCombo}" IsEnabled="{Binding CanSave, FallbackValue=False}" />
                         <Button x:Name="cancelBtn" Content="{lex:Loc Cancel}" Margin="5,0,0,0" Click="CancelBtn_Click" />
                     </UniformGrid>
                 </StackPanel>
