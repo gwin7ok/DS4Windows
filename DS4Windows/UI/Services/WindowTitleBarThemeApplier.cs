@@ -42,11 +42,6 @@ namespace DS4Windows.UI.Services
             return windowStyle != WindowStyle.None && !allowsTransparency;
         }
 
-        public static uint ToColorRef(byte r, byte g, byte b)
-        {
-            return ((uint)b << 16) | ((uint)g << 8) | r;
-        }
-
         public static (bool UseDark, uint CaptionColorRef, uint TextColorRef, uint BorderColorRef) ResolveColors(AppThemeChoice themeChoice)
         {
             return (IsDarkTheme(themeChoice), DwmwaColorDefault, DwmwaColorDefault, DwmwaColorDefault);

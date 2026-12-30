@@ -5,7 +5,7 @@
         <ResourceDictionary Source="/DS4Windows;component/UI/Themes/ModernThemeBase.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
-    <!-- 既存互換 45 ブラシ（Modern Dark） -->
+    <!-- 既存互換 46 ブラシ（Modern Dark） -->
     <SolidColorBrush x:Key="BackgroundBrush" Color="#FF101419"/>
     <SolidColorBrush x:Key="ForegroundBrush" Color="#FFE6E9F0"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="#FF242933"/>
@@ -53,7 +53,7 @@
     <SolidColorBrush x:Key="Template.Document.TableRow" Color="#FF14181F"/>
     <SolidColorBrush x:Key="Template.Document.TableRowAlt" Color="#FF1B2028"/>
 
-    <!-- モダン拡張 20 ブラシ（Modern Dark） -->
+    <!-- 共通テンプレート用 20 ブラシ（Modern Dark） -->
     <SolidColorBrush x:Key="Modern.Surface.Card" Color="#FF181C21"/>
     <SolidColorBrush x:Key="Modern.Surface.Hover" Color="#FF272D38"/>
     <SolidColorBrush x:Key="Modern.Surface.Pressed" Color="#FF303846"/>

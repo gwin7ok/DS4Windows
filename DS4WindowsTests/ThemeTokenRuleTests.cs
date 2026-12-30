@@ -12,7 +12,7 @@ namespace DS4WindowsTests
     /// <summary>
     /// テーマの色の規則を XAML で検査する。
     /// 1) ブラシのキーは <c>…Brush</c>（または <c>Xxx.Yyy</c> の区切り）で、<c>…Color</c> で終わらない（Color 型は <c>…Color</c>）。
-    /// 2) 両テーマの色（ブラシ）のキーは 1 対 1。ただし <c>Template.*</c> は Dark が移植した標準テンプレート専用で、Default は持たなくてよい。
+    /// 2) 全 4 スキン（DefaultTheme / DarkTheme / ModernLightTheme / ModernDarkTheme）のブラシ・画像キー集合と並び順は 1 対 1 で一致し、共通ベース（ModernThemeBase）には色定義を置かない。
     /// 3) 色の直書き（#RRGGBB）は、テーマの <c>SolidColorBrush</c>／<c>Color</c> の定義にだけ置く。画面・スタイルは名前で参照する。
     /// ソースファイルが見つからない環境では、検査を行わず合格とする。
     /// </summary>
@@ -52,40 +52,30 @@ namespace DS4WindowsTests
         }
 
         [Fact]
-        public void ModernThemeBrushKeys_AreSymmetric_AndCoverAllDefaultThemeKeys()
+        public void AllFourThemes_HaveIdenticalBrushAndImageKeysInOrder_AndBaseDefinesNoColors()
         {
+            XElement defaultTheme = Load(DefaultPath);
+            XElement darkTheme = Load(DarkPath);
             XElement modernLight = Load(ModernLightPath);
             XElement modernDark = Load(ModernDarkPath);
             XElement modernBase = Load(ModernBasePath);
-            XElement defaultTheme = Load(DefaultPath);
-            if (modernLight == null || modernDark == null || modernBase == null || defaultTheme == null) return;
+            if (defaultTheme == null || darkTheme == null || modernLight == null || modernDark == null || modernBase == null) return;
 
-            static HashSet<string> KeysOf(XElement root, string typeName) =>
-                new HashSet<string>(Definitions(root, typeName).Select(d => d.Key), StringComparer.Ordinal);
+            static string[] OrderedKeysOf(XElement root, string typeName) =>
+                Definitions(root, typeName).Select(d => d.Key).ToArray();
 
-            HashSet<string> lightBrushes = KeysOf(modernLight, "SolidColorBrush");
-            HashSet<string> darkBrushes = KeysOf(modernDark, "SolidColorBrush");
-            Assert.True(lightBrushes.SetEquals(darkBrushes),
-                "ModernLight のみ: " + string.Join(", ", lightBrushes.Except(darkBrushes)) +
-                " / ModernDark のみ: " + string.Join(", ", darkBrushes.Except(lightBrushes)));
+            string[] refBrushes = OrderedKeysOf(modernLight, "SolidColorBrush");
+            string[] refStrings = OrderedKeysOf(modernLight, "String");
 
-            HashSet<string> lightStrings = KeysOf(modernLight, "String");
-            HashSet<string> darkStrings = KeysOf(modernDark, "String");
-            Assert.True(lightStrings.SetEquals(darkStrings),
-                "ModernLight String のみ: " + string.Join(", ", lightStrings.Except(darkStrings)) +
-                " / ModernDark String のみ: " + string.Join(", ", darkStrings.Except(lightStrings)));
-
-            HashSet<string> defaultBrushes = KeysOf(defaultTheme, "SolidColorBrush");
-            HashSet<string> defaultStrings = KeysOf(defaultTheme, "String");
-
-            Assert.True(lightBrushes.IsSupersetOf(defaultBrushes),
-                "ModernLight に不足している Default ブラシ: " + string.Join(", ", defaultBrushes.Except(lightBrushes)));
-            Assert.True(darkBrushes.IsSupersetOf(defaultBrushes),
-                "ModernDark に不足している Default ブラシ: " + string.Join(", ", defaultBrushes.Except(darkBrushes)));
-            Assert.True(lightStrings.IsSupersetOf(defaultStrings),
-                "ModernLight に不足している Default String: " + string.Join(", ", defaultStrings.Except(lightStrings)));
-            Assert.True(darkStrings.IsSupersetOf(defaultStrings),
-                "ModernDark に不足している Default String: " + string.Join(", ", defaultStrings.Except(darkStrings)));
+            foreach (XElement theme in new[] { defaultTheme, darkTheme, modernDark })
+            {
+                Assert.Equal(refBrushes, OrderedKeysOf(theme, "SolidColorBrush"));
+                Assert.Equal(refStrings, OrderedKeysOf(theme, "String"));
+                Assert.Empty(theme.Elements().Where(e =>
+                    e.Name.LocalName != "SolidColorBrush"
+                    && e.Name.LocalName != "String"
+                    && e.Name.LocalName != "ResourceDictionary.MergedDictionaries"));
+            }
 
             int baseDirectColorDefs = modernBase.Elements()
                 .Count(e => e.Name.LocalName == "SolidColorBrush" || e.Name.LocalName == "Color");
@@ -93,16 +83,34 @@ namespace DS4WindowsTests
         }
 
         [Fact]
-        public void NumberSizeStyles_InModernThemeBase_MatchDefaultThemeDimensions()
+        public void NumberSizeStyles_InAllFourThemes_MatchExpectedSharedDimensions()
         {
             XElement modernBase = Load(ModernBasePath);
-            XElement defaultTheme = Load(DefaultPath);
-            if (modernBase == null || defaultTheme == null) return;
+            if (modernBase == null) return;
 
             Dictionary<string, string> baseSizes = GetNumberSizeStyles(modernBase);
-            Dictionary<string, string> defaultSizes = GetNumberSizeStyles(defaultTheme);
-            Assert.NotEmpty(baseSizes);
-            Assert.Equal(defaultSizes.OrderBy(x => x.Key), baseSizes.OrderBy(x => x.Key));
+            foreach (string expectedKey in new[]
+            {
+                "ReadingValueLabel",
+                "ReadingValueLabelWide",
+                "ReadingValueLabelCentered",
+                "NumberInputBase",
+                "NumberInputSmall",
+                "NumberInputMedium",
+                "NumberInputLarge",
+                "NumberInputWide",
+            })
+            {
+                Assert.True(baseSizes.ContainsKey(expectedKey), $"ModernThemeBase に {expectedKey} がない");
+            }
+
+            foreach (string themePath in new[] { DefaultPath, DarkPath, ModernLightPath, ModernDarkPath })
+            {
+                XElement theme = Load(themePath);
+                if (theme == null) continue;
+                Dictionary<string, string> themeSizes = GetNumberSizeStyles(theme);
+                Assert.Equal(baseSizes.OrderBy(x => x.Key), themeSizes.OrderBy(x => x.Key));
+            }
         }
 
         [Theory]
@@ -248,14 +256,14 @@ namespace DS4WindowsTests
         }
 
         [Fact]
-        public void BrushKeys_AreTheSameInBothThemes_ExceptTheDarkTemplatePalette()
+        public void BrushKeys_AreTheSameInBothThemes()
         {
             XElement dark = Load(DarkPath);
             XElement light = Load(DefaultPath);
             if (dark == null || light == null) return;
 
             HashSet<string> Keys(XElement root) => new HashSet<string>(
-                Definitions(root, "SolidColorBrush").Select(d => d.Key).Where(k => !k.StartsWith("Template.", StringComparison.Ordinal)));
+                Definitions(root, "SolidColorBrush").Select(d => d.Key));
 
             HashSet<string> d = Keys(dark);
             HashSet<string> l = Keys(light);
