@@ -20,6 +20,13 @@ namespace DS4Windows.UI
             CustomEditorCommand = DS4Windows.UI.ViewModels.Util.CommandGuard.CreateSync(() => CustomCurveEditorRequested?.Invoke(this, EventArgs.Empty), name: nameof(CustomEditorCommand));
             CalibrationCommand = DS4Windows.UI.ViewModels.Util.CommandGuard.CreateSync(() => CalibrationRequested?.Invoke(this, EventArgs.Empty), name: nameof(CalibrationCommand));
             InitializeComponent();
+            axialStickControl.ParametersChanged += (s, e) => curvePreview.Refresh();
+        }
+
+        /// <summary>テーマ切替時に応答カーブプレビューのブラシ色を再描画する。</summary>
+        public void RefreshThemeColors()
+        {
+            curvePreview.Refresh();
         }
 
         /// <summary>カスタム曲線の編集が求められた。</summary>

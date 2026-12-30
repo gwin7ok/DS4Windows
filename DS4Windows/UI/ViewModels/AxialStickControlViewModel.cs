@@ -26,6 +26,9 @@ namespace DS4Windows.UI.ViewModels
     {
         private StickDeadZoneInfo stickInfo;
 
+        /// <summary>軸別デッドゾーンのいずれかの値が変わったときに発生する（応答カーブプレビュー更新用）。</summary>
+        public event EventHandler? ParametersChanged;
+
         public double DeadZoneX
         {
             get => Math.Round(stickInfo.xAxisDeadInfo.deadZone / 127d, 2);
@@ -35,6 +38,7 @@ namespace DS4Windows.UI.ViewModels
                 if (temp == value) return;
                 stickInfo.xAxisDeadInfo.deadZone = (int)Math.Round(value * 127d);
                 OnPropertyChanged(nameof(DeadZoneX));
+                ParametersChanged?.Invoke(this, EventArgs.Empty);
             }
         }
         public double DeadZoneY
@@ -46,42 +50,67 @@ namespace DS4Windows.UI.ViewModels
                 if (temp == value) return;
                 stickInfo.yAxisDeadInfo.deadZone = (int)Math.Round(value * 127d);
                 OnPropertyChanged(nameof(DeadZoneY));
+                ParametersChanged?.Invoke(this, EventArgs.Empty);
             }
         }
         public double MaxZoneX
         {
             get => stickInfo.xAxisDeadInfo.maxZone / 100.0;
-            set => stickInfo.xAxisDeadInfo.maxZone = (int)(value * 100.0);
+            set
+            {
+                stickInfo.xAxisDeadInfo.maxZone = (int)(value * 100.0);
+                ParametersChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
 
         public double MaxZoneY
         {
             get => stickInfo.yAxisDeadInfo.maxZone / 100.0;
-            set => stickInfo.yAxisDeadInfo.maxZone = (int)(value * 100.0);
+            set
+            {
+                stickInfo.yAxisDeadInfo.maxZone = (int)(value * 100.0);
+                ParametersChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
 
         public double AntiDeadZoneX
         {
             get => stickInfo.xAxisDeadInfo.antiDeadZone / 100.0;
-            set => stickInfo.xAxisDeadInfo.antiDeadZone = (int)(value * 100.0);
+            set
+            {
+                stickInfo.xAxisDeadInfo.antiDeadZone = (int)(value * 100.0);
+                ParametersChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
 
         public double AntiDeadZoneY
         {
             get => stickInfo.yAxisDeadInfo.antiDeadZone / 100.0;
-            set => stickInfo.yAxisDeadInfo.antiDeadZone = (int)(value * 100.0);
+            set
+            {
+                stickInfo.yAxisDeadInfo.antiDeadZone = (int)(value * 100.0);
+                ParametersChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
 
         public double MaxOutputX
         {
             get => stickInfo.xAxisDeadInfo.maxOutput / 100.0;
-            set => stickInfo.xAxisDeadInfo.maxOutput = value * 100.0;
+            set
+            {
+                stickInfo.xAxisDeadInfo.maxOutput = value * 100.0;
+                ParametersChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
 
         public double MaxOutputY
         {
             get => stickInfo.yAxisDeadInfo.maxOutput / 100.0;
-            set => stickInfo.yAxisDeadInfo.maxOutput = value * 100.0;
+            set
+            {
+                stickInfo.yAxisDeadInfo.maxOutput = value * 100.0;
+                ParametersChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
 
         public AxialStickControlViewModel(StickDeadZoneInfo deadInfo)

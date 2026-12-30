@@ -454,10 +454,11 @@ namespace DS4Windows.UI
             backend.ResetGyroCalibration(calibrationDevice);
         }
 
-        /// <summary>テーマ切替時に内包する ControllerReadingsControl のブラシ色を再同期する。</summary>
+        /// <summary>テーマ切替時に内包する ControllerReadingsControl と応答カーブプレビューのブラシ色を再同期する。</summary>
         public void RefreshThemeColors()
         {
             conReadingsUserCon.RefreshThemeColors();
+            sticksPanel.RefreshThemeColors();
         }
 
         private void ExportActions()

@@ -1764,4 +1764,10 @@ Disabled:
   <data name="ProfileEditor_UnsavedTooltip" xml:space="preserve">
     <value>未保存の変更があります</value>
   </data>
+  <data name="StickCurvePreview_Title" xml:space="preserve">
+    <value>応答カーブ</value>
+  </data>
+  <data name="StickCurvePreview_InputAxis" xml:space="preserve">
+    <value>入力</value>
+  </data>
 </root>

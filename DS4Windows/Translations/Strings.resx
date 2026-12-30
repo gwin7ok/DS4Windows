@@ -2731,4 +2731,10 @@ Scan Code: Keys are interpreted differently. May be needed for certain games
   <data name="ProfileEditor_UnsavedTooltip" xml:space="preserve">
     <value>Unsaved changes</value>
   </data>
+  <data name="StickCurvePreview_Title" xml:space="preserve">
+    <value>Response Curve</value>
+  </data>
+  <data name="StickCurvePreview_InputAxis" xml:space="preserve">
+    <value>Input</value>
+  </data>
 </root>

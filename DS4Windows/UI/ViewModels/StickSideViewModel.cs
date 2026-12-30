@@ -2,6 +2,7 @@ using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using DS4Windows.Core.Settings;
 using DS4Windows.Core.Utilities;
+using DS4Windows.Processing.Services.Conditioning;
 
 namespace DS4Windows.UI.ViewModels
 {
@@ -26,6 +27,20 @@ namespace DS4Windows.UI.ViewModels
         /// <summary>左側なら true。</summary>
         public bool IsLeft => isLeft;
 
+        /// <summary>応答カーブまたはデッドゾーンに関わる設定が変わったときに発生する（プレビュー再描画用）。</summary>
+        public event EventHandler? CurveParametersChanged;
+
+        /// <summary>現在のスティック設定から応答カーブのプレビュー点列を生成する。</summary>
+        public StickCurvePreviewData BuildCurvePreview()
+        {
+            return StickResponseCurveSampler.Sample(Mod, Sens, OutputCurveIndex, Bezier);
+        }
+
+        private void RaiseCurveParametersChanged()
+        {
+            CurveParametersChanged?.Invoke(this, EventArgs.Empty);
+        }
+
         /// <summary>デッドゾーンの設定（軸別デッドゾーンの部品が、中身を直接読み書きする）。</summary>
         public StickDeadZoneInfo Mod => isLeft ? sticks.LSMod : sticks.RSMod;
 
@@ -44,37 +59,58 @@ namespace DS4Windows.UI.ViewModels
                 if (temp == value) return;
                 Mod.deadZone = (int)Math.Round(value * 127d);
                 OnPropertyChanged(nameof(DeadZone));
+                RaiseCurveParametersChanged();
             }
         }
 
         public double MaxZone
         {
             get => Mod.maxZone / 100.0;
-            set => Mod.maxZone = (int)Math.Round(value * 100.0);
+            set
+            {
+                Mod.maxZone = (int)Math.Round(value * 100.0);
+                RaiseCurveParametersChanged();
+            }
         }
 
         public double AntiDeadZone
         {
             get => Mod.antiDeadZone / 100.0;
-            set => Mod.antiDeadZone = (int)Math.Round(value * 100.0);
+            set
+            {
+                Mod.antiDeadZone = (int)Math.Round(value * 100.0);
+                RaiseCurveParametersChanged();
+            }
         }
 
         public double VerticalScale
         {
             get => Mod.verticalScale / 100.0;
-            set => Mod.verticalScale = value * 100.0;
+            set
+            {
+                Mod.verticalScale = value * 100.0;
+                RaiseCurveParametersChanged();
+            }
         }
 
         public double MaxOutput
         {
             get => Mod.maxOutput / 100.0;
-            set => Mod.maxOutput = value * 100.0;
+            set
+            {
+                Mod.maxOutput = value * 100.0;
+                RaiseCurveParametersChanged();
+            }
         }
 
         public bool MaxOutputForce
         {
             get => Mod.maxOutputForce;
-            set => Mod.maxOutputForce = value;
+            set
+            {
+                Mod.maxOutputForce = value;
+                RaiseCurveParametersChanged();
+            }
         }
 
         /// <summary>デッドゾーンの種類が Axial（軸ごと）か。</summary>
@@ -92,13 +128,18 @@ namespace DS4Windows.UI.ViewModels
                 if (temp == Mod.deadzoneType) return;
                 Mod.deadzoneType = temp;
                 OnPropertyChanged(nameof(DeadTypeIndex));
+                RaiseCurveParametersChanged();
             }
         }
 
         public double Sens
         {
             get => isLeft ? sticks.LSSens : sticks.RSSens;
-            set { if (isLeft) sticks.LSSens = value; else sticks.RSSens = value; }
+            set
+            {
+                if (isLeft) sticks.LSSens = value; else sticks.RSSens = value;
+                RaiseCurveParametersChanged();
+            }
         }
 
         public bool SquareStick
@@ -126,6 +167,7 @@ namespace DS4Windows.UI.ViewModels
             {
                 if (isLeft) sticks.LSCurveMode = value; else sticks.RSCurveMode = value;
                 OnPropertyChanged(nameof(CustomCurveSelected));
+                RaiseCurveParametersChanged();
             }
         }
 
@@ -146,7 +188,11 @@ namespace DS4Windows.UI.ViewModels
         public string CustomCurve
         {
             get => Bezier.CustomDefinition;
-            set => Bezier.InitBezierCurve(value, BezierCurve.AxisType.LSRS, true);
+            set
+            {
+                Bezier.InitBezierCurve(value, BezierCurve.AxisType.LSRS, true);
+                RaiseCurveParametersChanged();
+            }
         }
 
         public int Fuzz
