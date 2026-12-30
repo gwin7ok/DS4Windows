@@ -490,41 +490,41 @@
                                 </StackPanel>
                             </GroupBox>
 
-                            <GroupBox Header="{lex:Loc Utils}" Margin="{StaticResource sectionMargin}" Padding="8,6">
-                                <WrapPanel Orientation="Horizontal">
-                                    <Button x:Name="profFolderBtn" BorderThickness="0" Margin="0,2,16,4" Background="{x:Null}" BorderBrush="{x:Null}"
+                            <GroupBox x:Name="utilsSettingsGroupBox" Header="{lex:Loc Utils}" Margin="{StaticResource sectionMargin}" Padding="8,6">
+                                <StackPanel x:Name="utilsLinksPanel" Orientation="Vertical" HorizontalAlignment="Left">
+                                    <Button x:Name="profFolderBtn" HorizontalAlignment="Left" BorderThickness="0" Margin="0,2,4,4" Background="{x:Null}" BorderBrush="{x:Null}"
                                         Style="{StaticResource NoBGHoverBtn}" Command="{Binding DataContext.OpenProfilesFolderCommand, RelativeSource={RelativeSource AncestorType=Window}}">
                                         <TextBlock Text="{lex:Loc ProfileFolder}" TextDecorations="Underline" Foreground="{DynamicResource LinkAccentBrush}" Cursor="Hand" />
                                     </Button>
-                                    <Button x:Name="controlPanelBtn" BorderThickness="0" Margin="0,2,16,4" Background="{x:Null}" BorderBrush="{x:Null}"
+                                    <Button x:Name="controlPanelBtn" HorizontalAlignment="Left" BorderThickness="0" Margin="0,2,4,4" Background="{x:Null}" BorderBrush="{x:Null}"
                                         Style="{StaticResource NoBGHoverBtn}" Command="{Binding DataContext.OpenControlPanelCommand, RelativeSource={RelativeSource AncestorType=Window}}" >
                                         <TextBlock Text="{lex:Loc ControlPanel}" TextDecorations="Underline" Foreground="{DynamicResource LinkAccentBrush}" Cursor="Hand" />
                                     </Button>
-                                    <Button x:Name="html5GameBtn" BorderThickness="0" Margin="0,2,16,4" Background="{x:Null}" BorderBrush="{x:Null}"
+                                    <Button x:Name="html5GameBtn" HorizontalAlignment="Left" BorderThickness="0" Margin="0,2,4,4" Background="{x:Null}" BorderBrush="{x:Null}"
                                         Style="{StaticResource NoBGHoverBtn}" Command="{Binding DataContext.OpenGamepadTesterCommand, RelativeSource={RelativeSource AncestorType=Window}}" >
                                         <TextBlock Text="{lex:Loc GamepadTest}" TextDecorations="Underline" Foreground="{DynamicResource LinkAccentBrush}" Cursor="Hand" />
                                     </Button>
-                                    <Button x:Name="xinputCheckerBtn" BorderThickness="0" Margin="0,2,16,4" Background="{x:Null}" BorderBrush="{x:Null}"
+                                    <Button x:Name="xinputCheckerBtn" HorizontalAlignment="Left" BorderThickness="0" Margin="0,2,4,4" Background="{x:Null}" BorderBrush="{x:Null}"
                                         Style="{StaticResource NoBGHoverBtn}" Command="{Binding DataContext.OpenXInputCheckerCommand, RelativeSource={RelativeSource AncestorType=Window}}" >
                                         <TextBlock Text="{lex:Loc XInputChecker}" TextDecorations="Underline" Foreground="{DynamicResource LinkAccentBrush}" Cursor="Hand" />
                                     </Button>
-                                    <Button x:Name="hidHideBtn" BorderThickness="0" Margin="0,2,16,4" Background="{x:Null}" BorderBrush="{x:Null}"
+                                    <Button x:Name="hidHideBtn" HorizontalAlignment="Left" BorderThickness="0" Margin="0,2,4,4" Background="{x:Null}" BorderBrush="{x:Null}"
                                         Style="{StaticResource NoBGHoverBtn}" Command="{Binding DataContext.OpenHidHideClientCommand, RelativeSource={RelativeSource AncestorType=Window}}" Visibility="{Binding HidHideClientFound, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}" >
                                         <TextBlock Text="{lex:Loc HidHideConfigClient}" TextDecorations="Underline" Foreground="{DynamicResource LinkAccentBrush}" Cursor="Hand" />
                                     </Button>
-                                    <Button x:Name="driverSetupBtn" BorderThickness="0" Margin="0,2,16,4" Background="{x:Null}" BorderBrush="{x:Null}"
+                                    <Button x:Name="driverSetupBtn" HorizontalAlignment="Left" BorderThickness="0" Margin="0,2,4,4" Background="{x:Null}" BorderBrush="{x:Null}"
                                        Style="{StaticResource NoBGHoverBtn}" Command="{Binding DataContext.DriverSetupCommand, RelativeSource={RelativeSource AncestorType=Window}}">
                                         <TextBlock Text="{lex:Loc DriverSetup}" TextDecorations="Underline" Foreground="{DynamicResource LinkAccentBrush}" Cursor="Hand" />
                                     </Button>
-                                    <Button x:Name="checkUpdatesBtn" BorderThickness="0" Margin="0,2,16,4" Background="{x:Null}" BorderBrush="{x:Null}"
+                                    <Button x:Name="checkUpdatesBtn" HorizontalAlignment="Left" BorderThickness="0" Margin="0,2,4,4" Background="{x:Null}" BorderBrush="{x:Null}"
                                         Style="{StaticResource NoBGHoverBtn}" Command="{Binding DataContext.CheckUpdatesCommand, RelativeSource={RelativeSource AncestorType=Window}}">
                                         <TextBlock Text="{lex:Loc CheckUpdateNow}" TextDecorations="Underline" Foreground="{DynamicResource LinkAccentBrush}" Cursor="Hand" />
                                     </Button>
-                                    <Button x:Name="checklogViewBtn" BorderThickness="0" Margin="0,2,16,4" Background="{x:Null}" BorderBrush="{x:Null}"
+                                    <Button x:Name="checklogViewBtn" HorizontalAlignment="Left" BorderThickness="0" Margin="0,2,4,0" Background="{x:Null}" BorderBrush="{x:Null}"
                                         Style="{StaticResource NoBGHoverBtn}" Command="{Binding DataContext.ShowChangelogCommand, RelativeSource={RelativeSource AncestorType=Window}}">
                                         <TextBlock Text="{lex:Loc Changelog}" TextDecorations="Underline" Foreground="{DynamicResource LinkAccentBrush}" Cursor="Hand" />
                                     </Button>
-                                </WrapPanel>
+                                </StackPanel>
                             </GroupBox>
 
                             <GroupBox Header="{lex:Loc LogSettings}" Padding="8,6" Margin="0">

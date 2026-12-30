@@ -14,6 +14,13 @@
     <StackPanel>
             <StackPanel Orientation="Horizontal"
                         Margin="0,8,0,0">
+                <CheckBox x:Name="useControllerReadoutCk"
+                          Content="{lex:Loc GeneralSettingsPanel_ForReadout}"
+                          VerticalAlignment="Center"
+                          Margin="0,0,12,0"
+                          IsChecked="{Binding UseControllerReadout}"
+                          ToolTip="{lex:Loc Resources:UseControllerForMapping}"
+                          Command="{Binding UseControllerReadoutCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
                 <Label Content="{lex:Loc UseController}"
                        Target="{Binding ElementName=useControllerUD}"
                        ToolTip="{lex:Loc Resources:UseControllerForMapping}"/>
@@ -27,13 +34,6 @@
                                     Maximum="4"
                                     IsEnabled="False"
                                     ToolTip="{lex:Loc Resources:UseControllerForMapping}"/>
-                <CheckBox x:Name="useControllerReadoutCk"
-                          Content="{lex:Loc GeneralSettingsPanel_ForReadout}"
-                          VerticalAlignment="Center"
-                          Margin="8,0,0,0"
-                          IsChecked="{Binding UseControllerReadout}"
-                          ToolTip="{lex:Loc Resources:UseControllerForMapping}"
-                          Command="{Binding UseControllerReadoutCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal"
                         MinHeight="32"

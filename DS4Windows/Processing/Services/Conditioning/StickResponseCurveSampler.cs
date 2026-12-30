@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using DS4Windows.Core.Settings;
 using DS4Windows.Core.Utilities;
 
@@ -10,7 +11,8 @@ namespace DS4Windows.Processing.Services.Conditioning
     /// </summary>
     public static class StickResponseCurveSampler
     {
-        public const int DefaultSampleSteps = 64;
+        public const int DefaultSampleSteps = 127;
+        private const double StepJumpThreshold = 0.03;
 
         private static readonly StickDeadZoneProcessor DeadZoneProcessor = new StickDeadZoneProcessor();
         private static readonly OutputCurveProcessor CurveProcessor = new OutputCurveProcessor();
@@ -35,9 +37,13 @@ namespace DS4Windows.Processing.Services.Conditioning
             BezierCurve safeBezier = ResolveSafeBezier(curveMode, customBezier);
             bool isAxial = mod.deadzoneType == StickDeadZoneInfo.DeadZoneType.Axial;
 
-            var primary = new (double Input, double Output)[steps + 1];
-            var secondary = isAxial ? new (double Input, double Output)[steps + 1] : Array.Empty<(double Input, double Output)>();
+            var primary = new List<(double Input, double Output)>(steps + 2);
+            var secondary = isAxial ? new List<(double Input, double Output)>(steps + 2) : new List<(double Input, double Output)>(0);
             bool hasDistinctY = false;
+
+            double prevInput = 0.0;
+            double prevOutX = 0.0;
+            double prevOutY = 0.0;
 
             for (int i = 0; i <= steps; i++)
             {
@@ -45,22 +51,41 @@ namespace DS4Windows.Processing.Services.Conditioning
                 byte raw = (byte)Math.Clamp((int)Math.Round(128.0 + input * 127.0), 128, 255);
 
                 double outX = EvaluateSingleAxis(mod, sensitivity, curveMode, safeBezier, rawX: raw, rawY: 128, readY: false);
-                primary[i] = (input, outX);
+                if (i > 0 && prevOutX <= 0.0 && outX > StepJumpThreshold)
+                {
+                    // アンチデッドゾーンによる不連続ジャンプはデッドゾーン境界で垂直に立ち上げる
+                    primary.Add((prevInput, outX));
+                }
+
+                primary.Add((input, outX));
+                prevOutX = outX;
 
                 if (isAxial)
                 {
                     double outY = EvaluateSingleAxis(mod, sensitivity, curveMode, safeBezier, rawX: 128, rawY: raw, readY: true);
-                    secondary[i] = (input, outY);
+                    if (i > 0 && prevOutY <= 0.0 && outY > StepJumpThreshold)
+                    {
+                        secondary.Add((prevInput, outY));
+                    }
+
+                    secondary.Add((input, outY));
+                    prevOutY = outY;
+
                     if (Math.Abs(outX - outY) > 0.015)
                     {
                         hasDistinctY = true;
                     }
                 }
+
+                prevInput = input;
             }
 
             double deadZoneX = isAxial
                 ? Math.Clamp(mod.xAxisDeadInfo.deadZone / 127.0, 0.0, 1.0)
                 : Math.Clamp(mod.deadZone / 127.0, 0.0, 1.0);
+            double deadZoneY = isAxial
+                ? Math.Clamp(mod.yAxisDeadInfo.deadZone / 127.0, 0.0, 1.0)
+                : deadZoneX;
             double maxZoneX = isAxial
                 ? Math.Clamp(mod.xAxisDeadInfo.maxZone / 100.0, 0.0, 1.0)
                 : Math.Clamp(mod.maxZone / 100.0, 0.0, 1.0);
@@ -77,6 +102,7 @@ namespace DS4Windows.Processing.Services.Conditioning
                 isAxial,
                 hasDistinctY,
                 deadZoneX,
+                deadZoneY,
                 maxZoneX,
                 antiDeadZoneX,
                 maxOutputX,

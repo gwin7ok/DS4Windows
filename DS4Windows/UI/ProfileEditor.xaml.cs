@@ -97,6 +97,7 @@ namespace DS4Windows.UI
         private bool isLoadingProfile;
         private bool isDirty;
         private System.Timers.Timer? applyStatusTimer;
+        private Window? shortcutHostWindow;
 
         /// <summary>読み込みまたは最後の保存／適用以降にプロファイル設定へ変更があったか。</summary>
         public bool IsDirty => isDirty;

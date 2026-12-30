@@ -114,7 +114,13 @@ namespace DS4Windows.UI
             }
             finally
             {
-                isLoadingProfile = false;
+                // 初回レイアウト・テンプレート展開時に WPF が発火する初期バインディング通知を未保存と誤検知しないよう、
+                // ContextIdle 完了後に読み込み中フラグを解除する
+                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ContextIdle, (Action)(() =>
+                {
+                    SetDirty(false);
+                    isLoadingProfile = false;
+                }));
             }
         }
 

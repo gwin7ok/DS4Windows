@@ -81,7 +81,6 @@ namespace DS4Windows.UI.Controls
             Brush foregroundBrush = ResolveBrush("ForegroundBrush", SystemColors.ControlTextBrush);
             Brush accentBrush = ResolveBrush("AccentBrush", SystemColors.HighlightBrush);
             Brush secondaryAxisBrush = ResolveBrush("Readings.Calibration", Brushes.SeaGreen);
-            Brush deadZoneFill = ResolveBrush("Readings.DeadZoneFill", Brushes.Transparent);
 
             var cardRect = new Rect(0.5, 0.5, Math.Max(0, width - 1.0), Math.Max(0, height - 1.0));
             drawingContext.DrawRoundedRectangle(cardBg, new Pen(borderBrush, 1.0), cardRect, 4, 4);
@@ -100,12 +99,18 @@ namespace DS4Windows.UI.Controls
                 return;
             }
 
-            string summary = string.Format(
-                CultureInfo.InvariantCulture,
-                "DZ {0:0.00}  ADZ {1:0.00}  MZ {2:0.00}",
-                data.DeadZoneX,
-                data.AntiDeadZoneX,
-                data.MaxZoneX);
+            string summary = data.IsAxial && data.HasDistinctSecondaryAxis
+                ? string.Format(
+                    CultureInfo.InvariantCulture,
+                    "X DZ {0:0.00}  Y DZ {1:0.00}",
+                    data.DeadZoneX,
+                    data.DeadZoneY)
+                : string.Format(
+                    CultureInfo.InvariantCulture,
+                    "DZ {0:0.00}  ADZ {1:0.00}  MZ {2:0.00}",
+                    data.DeadZoneX,
+                    data.AntiDeadZoneX,
+                    data.MaxZoneX);
             var summaryText = new FormattedText(summary, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, typeface, 10.5, secondaryTextBrush, dpi);
             drawingContext.DrawText(summaryText, new Point(Math.Max(titleText.Width + 16, width - summaryText.Width - 8), 4.5));
 
@@ -122,13 +127,6 @@ namespace DS4Windows.UI.Controls
             }
 
             var plotRect = new Rect(plotLeft, plotTop, plotWidth, plotHeight);
-
-            // デッドゾーン帯の塗りつぶし
-            if (data.DeadZoneX > 0.001)
-            {
-                double dzWidth = Math.Clamp(data.DeadZoneX, 0.0, 1.0) * plotWidth;
-                drawingContext.DrawRectangle(deadZoneFill, null, new Rect(plotLeft, plotTop, dzWidth, plotHeight));
-            }
 
             // グリッド（25%, 50%, 75%）
             Brush gridBrush = CreateTranslucentBrush(borderBrush, 0.45);
@@ -168,12 +166,11 @@ namespace DS4Windows.UI.Controls
                 drawingContext.DrawLine(limitPen, new Point(plotLeft, moY), new Point(plotRight, moY));
             }
 
-            // Axial で Y 軸が X 軸と異なる場合は Y 軸の破線カーブを重ねて描画する
+            // Axial で Y 軸が X 軸と異なる場合は Y 軸を緑の実線で重ねて描画する
             if (data.IsAxial && data.HasDistinctSecondaryAxis && data.SecondaryPoints.Count >= 2)
             {
-                var yPen = new Pen(secondaryAxisBrush, 1.6)
+                var yPen = new Pen(secondaryAxisBrush, 2.0)
                 {
-                    DashStyle = DashStyles.Dash,
                     LineJoin = PenLineJoin.Round,
                 };
                 DrawCurve(drawingContext, data.SecondaryPoints, plotLeft, plotBottom, plotWidth, plotHeight, yPen);

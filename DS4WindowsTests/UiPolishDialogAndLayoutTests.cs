@@ -110,6 +110,8 @@ namespace DS4WindowsTests
             {
                 XElement readoutCk = XamlTestHelper.FindByName(general, "useControllerReadoutCk");
                 Assert.Null(XamlTestHelper.Attr(readoutCk, "FlowDirection"));
+                // 「設定対象」ラベルより先頭（左側）に配置されていること
+                Assert.Same(readoutCk, readoutCk.Parent!.Elements().First());
 
                 var upDownHeights = general.Descendants()
                     .Where(e => e.Name.LocalName.EndsWith("UpDown", StringComparison.Ordinal))

@@ -3,9 +3,11 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Media;
 using DS4Windows.UI.Services;
 using DS4Windows.UI.ViewModels;
+using Xceed.Wpf.Toolkit;
 
 namespace DS4Windows.UI
 {
@@ -41,11 +43,74 @@ namespace DS4Windows.UI
             AddHandler(ToggleButton.CheckedEvent, new RoutedEventHandler(EditorInput_ToggleChanged));
             AddHandler(ToggleButton.UncheckedEvent, new RoutedEventHandler(EditorInput_ToggleChanged));
             AddHandler(Selector.SelectionChangedEvent, new SelectionChangedEventHandler(EditorInput_SelectionChanged));
+
+            // フォーカスがメインウィンドウやタブ見出し側にある状態でも Ctrl+S で保存できるよう親ウィンドウを購読する
+            Loaded += ProfileEditor_LoadedForShortcuts;
+        }
+
+        private void ProfileEditor_LoadedForShortcuts(object sender, RoutedEventArgs e)
+        {
+            AttachShortcutHostWindow();
+        }
+
+        private void AttachShortcutHostWindow()
+        {
+            Window? window = Window.GetWindow(this);
+            if (ReferenceEquals(window, shortcutHostWindow))
+            {
+                return;
+            }
+
+            DetachShortcutHostWindow();
+            if (window != null)
+            {
+                shortcutHostWindow = window;
+                shortcutHostWindow.PreviewKeyDown += ShortcutHostWindow_PreviewKeyDown;
+            }
+        }
+
+        private void DetachShortcutHostWindow()
+        {
+            if (shortcutHostWindow != null)
+            {
+                shortcutHostWindow.PreviewKeyDown -= ShortcutHostWindow_PreviewKeyDown;
+                shortcutHostWindow = null;
+            }
+        }
+
+        private void ShortcutHostWindow_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.S || Keyboard.Modifiers != ModifierKeys.Control)
+            {
+                return;
+            }
+
+            if (!IsVisible || leftPaneEditor != null)
+            {
+                return;
+            }
+
+            // フォーカス中の入力欄の未確定テキスト（LostFocus 更新）を先に反映してから保存する
+            if (Keyboard.FocusedElement is TextBox focusedTextBox)
+            {
+                focusedTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+            }
+
+            if (SaveCommand.CanExecute(null))
+            {
+                SaveCommand.Execute(null);
+                e.Handled = true;
+            }
         }
 
         private bool ShouldIgnoreDirtyEvent(object? originalSource)
         {
             if (isLoadingProfile || leftPaneEditor != null)
+            {
+                return true;
+            }
+
+            if (originalSource is FrameworkElement fe && !fe.IsLoaded)
             {
                 return true;
             }
@@ -56,6 +121,24 @@ namespace DS4Windows.UI
                 {
                     return true;
                 }
+            }
+
+            return false;
+        }
+
+        private static bool HasInteractiveSpinnerAncestor(DependencyObject source)
+        {
+            DependencyObject? current = source;
+            while (current != null)
+            {
+                if (current is ButtonSpinner spinner)
+                {
+                    return spinner.IsMouseOver || spinner.IsKeyboardFocusWithin;
+                }
+
+                current = current is Visual || current is System.Windows.Media.Media3D.Visual3D
+                    ? VisualTreeHelper.GetParent(current)
+                    : LogicalTreeHelper.GetParent(current);
             }
 
             return false;
@@ -91,12 +174,21 @@ namespace DS4Windows.UI
                 return;
             }
 
-            if (e.OriginalSource is TextBoxBase textBox && textBox.IsReadOnly)
+            if (e.OriginalSource is TextBoxBase textBox)
             {
-                return;
-            }
+                if (textBox.IsReadOnly)
+                {
+                    return;
+                }
 
-            SetDirty(true);
+                // 初期バインディングによる値流し込みではなく、フォーカス入力またはスピナー操作時のみ未保存にする
+                if (!textBox.IsKeyboardFocusWithin && !HasInteractiveSpinnerAncestor(textBox))
+                {
+                    return;
+                }
+
+                SetDirty(true);
+            }
         }
 
         private void EditorInput_RangeValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
@@ -106,7 +198,7 @@ namespace DS4Windows.UI
                 return;
             }
 
-            if (e.OriginalSource is Slider)
+            if (e.OriginalSource is Slider slider && (slider.IsMouseCaptureWithin || slider.IsMouseOver || slider.IsKeyboardFocusWithin))
             {
                 SetDirty(true);
             }
@@ -125,7 +217,11 @@ namespace DS4Windows.UI
                 return;
             }
 
-            if (e.OriginalSource is CheckBox || e.OriginalSource is RadioButton)
+            if (e.OriginalSource is CheckBox cb && (cb.IsMouseOver || cb.IsKeyboardFocusWithin || cb.IsFocused))
+            {
+                SetDirty(true);
+            }
+            else if (e.OriginalSource is RadioButton rb && (rb.IsMouseOver || rb.IsKeyboardFocusWithin || rb.IsFocused))
             {
                 SetDirty(true);
             }
@@ -138,8 +234,8 @@ namespace DS4Windows.UI
                 return;
             }
 
-            // タブ切替や一覧の行選択ではなく、設定値を選ぶ ComboBox の変更だけを未保存として扱う
-            if (e.OriginalSource is ComboBox)
+            // タブ切替や一覧の行選択・初期バインディングではなく、ユーザー操作による ComboBox 選択変更だけを未保存として扱う
+            if (e.OriginalSource is ComboBox combo && (combo.IsDropDownOpen || combo.IsKeyboardFocusWithin || combo.IsMouseOver))
             {
                 SetDirty(true);
             }
@@ -269,6 +365,8 @@ namespace DS4Windows.UI
             RemoveHandler(ToggleButton.CheckedEvent, new RoutedEventHandler(EditorInput_ToggleChanged));
             RemoveHandler(ToggleButton.UncheckedEvent, new RoutedEventHandler(EditorInput_ToggleChanged));
             RemoveHandler(Selector.SelectionChangedEvent, new SelectionChangedEventHandler(EditorInput_SelectionChanged));
+            Loaded -= ProfileEditor_LoadedForShortcuts;
+            DetachShortcutHostWindow();
 
             if (applyStatusTimer != null)
             {

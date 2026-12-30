@@ -47,6 +47,31 @@ namespace DS4WindowsTests
             Assert.InRange(data.PrimaryPoints.Last().Output, 0.55, 0.65);
         }
 
+        [Fact]
+        public void AntiDeadZone_ProducesVerticalStepAtDeadZoneBoundary()
+        {
+            var mod = new StickDeadZoneInfo();
+            mod.Reset();
+            mod.deadZone = 25;       // ~0.20
+            mod.antiDeadZone = 30;   // 0.30
+
+            StickCurvePreviewData data = StickResponseCurveSampler.Sample(mod, sensitivity: 1.0, curveMode: 0, customBezier: null);
+
+            bool hasVerticalStep = false;
+            for (int i = 1; i < data.PrimaryPoints.Count; i++)
+            {
+                var prev = data.PrimaryPoints[i - 1];
+                var curr = data.PrimaryPoints[i];
+                if (Math.Abs(prev.Input - curr.Input) < 1e-9 && prev.Output == 0.0 && curr.Output >= 0.25)
+                {
+                    hasVerticalStep = true;
+                    break;
+                }
+            }
+
+            Assert.True(hasVerticalStep, "アンチデッドゾーン境界で同一 Input の垂直立ち上がり点が出力されていない");
+        }
+
         [Theory]
         [InlineData(1)] // EnhancedPrecision
         [InlineData(2)] // Quadratic
@@ -107,11 +132,11 @@ namespace DS4WindowsTests
 
             Assert.True(data.IsAxial);
             Assert.True(data.HasDistinctSecondaryAxis);
-            Assert.Equal(data.PrimaryPoints.Count, data.SecondaryPoints.Count);
+            Assert.True(data.PrimaryPoints.Count >= StickResponseCurveSampler.DefaultSampleSteps + 1);
+            Assert.True(data.SecondaryPoints.Count >= StickResponseCurveSampler.DefaultSampleSteps + 1);
             // 入力 0.30 付近では X 軸は出力が出始めているが、Y 軸（DZ ~0.47）はまだ 0
-            int idx = (int)Math.Round(StickResponseCurveSampler.DefaultSampleSteps * 0.30);
-            Assert.True(data.PrimaryPoints[idx].Output > 0.10);
-            Assert.Equal(0.0, data.SecondaryPoints[idx].Output, precision: 3);
+            Assert.True(data.PrimaryPoints.First(p => p.Input >= 0.30).Output > 0.10);
+            Assert.Equal(0.0, data.SecondaryPoints.First(p => p.Input >= 0.30).Output, precision: 3);
         }
     }
 }

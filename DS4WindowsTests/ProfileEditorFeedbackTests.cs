@@ -60,47 +60,71 @@ namespace DS4WindowsTests
                     var keepSizeCk = Assert.IsType<CheckBox>(editor.FindName("keepSizeCheckBox"));
                     var sidebarTabs = Assert.IsType<TabControl>(editor.FindName("sidebarTabControl"));
 
-                    // 既存プロファイル表示: 高コントラスト読み取り専用バッジを出し、入力欄を隠す
-                    editor.ApplyProfileNameHeader("SampleProfile", isExistingProfile: true);
-                    editor.SetDirty(false);
-                    Assert.Equal(Visibility.Collapsed, nameTxt.Visibility);
-                    Assert.Equal(Visibility.Visible, badge.Visibility);
-                    Assert.Equal("SampleProfile", badgeText.Text);
-                    Assert.False(editor.IsDirty);
-                    Assert.Equal(Visibility.Collapsed, dirtyIndicator.Visibility);
+                    var win = new Window
+                    {
+                        Width = 1000,
+                        Height = 650,
+                        Left = -20000,
+                        Top = -20000,
+                        ShowInTaskbar = false,
+                        ShowActivated = false,
+                        WindowStyle = WindowStyle.None,
+                        Content = editor,
+                    };
+                    win.Show();
+                    try
+                    {
+                        win.UpdateLayout();
 
-                    // ウィンドウサイズ保持チェックやタブ切替では未保存扱いにならない
-                    keepSizeCk.IsChecked = true;
-                    sidebarTabs.SelectedIndex = 1;
-                    Assert.False(editor.IsDirty);
-                    Assert.Equal(Visibility.Collapsed, dirtyIndicator.Visibility);
+                        // 既存プロファイル表示: 高コントラスト読み取り専用バッジを出し、入力欄を隠す
+                        editor.ApplyProfileNameHeader("SampleProfile", isExistingProfile: true);
+                        editor.SetDirty(false);
+                        Assert.Equal(Visibility.Collapsed, nameTxt.Visibility);
+                        Assert.Equal(Visibility.Visible, badge.Visibility);
+                        Assert.Equal("SampleProfile", badgeText.Text);
+                        Assert.False(editor.IsDirty);
+                        Assert.Equal(Visibility.Collapsed, dirtyIndicator.Visibility);
 
-                    // 新規作成表示: 編集可能なテキスト欄を出し、バッジを隠す
-                    editor.ApplyProfileNameHeader(string.Empty, isExistingProfile: false);
-                    editor.SetDirty(false);
-                    Assert.Equal(Visibility.Visible, nameTxt.Visibility);
-                    Assert.True(nameTxt.IsEnabled);
-                    Assert.Equal(Visibility.Collapsed, badge.Visibility);
+                        // ウィンドウサイズ保持チェックやタブ切替・非フォーカスのバインディング更新では未保存扱いにならない
+                        keepSizeCk.IsChecked = true;
+                        sidebarTabs.SelectedIndex = 1;
+                        nameTxt.Text = "ProgrammaticUpdate";
+                        Assert.False(editor.IsDirty);
+                        Assert.Equal(Visibility.Collapsed, dirtyIndicator.Visibility);
 
-                    // 入力変更で未保存インジケーターが点灯する
-                    nameTxt.Text = "NewProfile";
-                    Assert.True(editor.IsDirty);
-                    Assert.Equal(Visibility.Visible, dirtyIndicator.Visibility);
+                        // 新規作成表示: 編集可能なテキスト欄を出し、バッジを隠す
+                        editor.ApplyProfileNameHeader(string.Empty, isExistingProfile: false);
+                        editor.SetDirty(false);
+                        Assert.Equal(Visibility.Visible, nameTxt.Visibility);
+                        Assert.True(nameTxt.IsEnabled);
+                        Assert.Equal(Visibility.Collapsed, badge.Visibility);
 
-                    // 適用成功時のクリアと一時ステータス表示、再編集時の自動クリア
-                    editor.SetDirty(false);
-                    editor.ShowApplyStatus();
-                    Assert.False(editor.IsDirty);
-                    Assert.Equal(Visibility.Collapsed, dirtyIndicator.Visibility);
-                    Assert.Equal(Visibility.Visible, applyStatus.Visibility);
+                        // ユーザー操作による入力変更（フォーカス中）で未保存インジケーターが点灯する
+                        nameTxt.Focus();
+                        System.Windows.Input.Keyboard.Focus(nameTxt);
+                        nameTxt.Text = "NewProfile";
+                        Assert.True(editor.IsDirty);
+                        Assert.Equal(Visibility.Visible, dirtyIndicator.Visibility);
 
-                    editor.SetDirty(true);
-                    Assert.True(editor.IsDirty);
-                    Assert.Equal(Visibility.Visible, dirtyIndicator.Visibility);
-                    Assert.Equal(Visibility.Collapsed, applyStatus.Visibility);
+                        // 適用成功時のクリアと一時ステータス表示、再編集時の自動クリア
+                        editor.SetDirty(false);
+                        editor.ShowApplyStatus();
+                        Assert.False(editor.IsDirty);
+                        Assert.Equal(Visibility.Collapsed, dirtyIndicator.Visibility);
+                        Assert.Equal(Visibility.Visible, applyStatus.Visibility);
 
-                    // タイマー・イベントの後始末
-                    editor.Close();
+                        editor.SetDirty(true);
+                        Assert.True(editor.IsDirty);
+                        Assert.Equal(Visibility.Visible, dirtyIndicator.Visibility);
+                        Assert.Equal(Visibility.Collapsed, applyStatus.Visibility);
+
+                        // タイマー・イベントの後始末
+                        editor.Close();
+                    }
+                    finally
+                    {
+                        win.Close();
+                    }
                 }
                 finally
                 {

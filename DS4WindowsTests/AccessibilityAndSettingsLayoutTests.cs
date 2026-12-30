@@ -64,6 +64,11 @@ namespace DS4WindowsTests
             Assert.Contains(rightCol, XamlTestHelper.FindByName(main, "udpSettingsGroupBox").Ancestors());
             Assert.Contains(rightCol, XamlTestHelper.FindByName(main, "advancedSettingsGroupBox").Ancestors());
 
+            // Utils は 1 項目 1 行の縦積みであること
+            XElement utilsPanel = XamlTestHelper.FindByName(main, "utilsLinksPanel");
+            Assert.Equal("StackPanel", utilsPanel.Name.LocalName);
+            Assert.Equal("Vertical", XamlTestHelper.Attr(utilsPanel, "Orientation"));
+
             // 必須の名前付きコントロールがすべて維持されていること
             foreach (string requiredName in new[]
             {

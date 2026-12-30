@@ -1,5 +1,6 @@
 #nullable enable
 using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -482,6 +483,9 @@ namespace DS4WindowsTests
                 destructiveBtn.ApplyTemplate();
                 Assert.Same(dict["SecondaryBrush"], destructiveBtn.Background);
                 Assert.Same(dict["ForegroundBrush"], destructiveBtn.Foreground);
+                Assert.Contains(destructiveStyle.Triggers, t =>
+                    t is Trigger tr && tr.Property == UIElement.IsMouseOverProperty && Equals(tr.Value, true)
+                    && tr.Setters.OfType<Setter>().Any(s => s.Property == Control.ForegroundProperty));
 
                 var swatchBtn = new Button { Background = Brushes.DeepSkyBlue };
                 swatchBtn.Resources.MergedDictionaries.Add(dict);

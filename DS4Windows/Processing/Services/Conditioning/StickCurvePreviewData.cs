@@ -15,6 +15,7 @@ namespace DS4Windows.Processing.Services.Conditioning
             bool isAxial,
             bool hasDistinctSecondaryAxis,
             double deadZoneX,
+            double deadZoneY,
             double maxZoneX,
             double antiDeadZoneX,
             double maxOutputX,
@@ -27,6 +28,7 @@ namespace DS4Windows.Processing.Services.Conditioning
             IsAxial = isAxial;
             HasDistinctSecondaryAxis = hasDistinctSecondaryAxis;
             DeadZoneX = deadZoneX;
+            DeadZoneY = deadZoneY;
             MaxZoneX = maxZoneX;
             AntiDeadZoneX = antiDeadZoneX;
             MaxOutputX = maxOutputX;
@@ -42,6 +44,8 @@ namespace DS4Windows.Processing.Services.Conditioning
         public bool HasDistinctSecondaryAxis { get; }
 
         public double DeadZoneX { get; }
+
+        public double DeadZoneY { get; }
 
         public double MaxZoneX { get; }
 
