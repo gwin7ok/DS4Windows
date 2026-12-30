@@ -56,7 +56,7 @@
                                 <ColumnDefinition/>
                             </Grid.ColumnDefinitions>
 
-                            <Label Content="{lex:Loc Controller1Text}" Margin="{StaticResource spaceMargin}" />
+                            <Label Content="{lex:Loc Controller1Text}" Target="{Binding ElementName=cont1AutoProf}" Margin="{StaticResource spaceMargin}" />
                             <ComboBox x:Name="cont1AutoProf" Grid.Column="1" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon1}">
                                 <ComboBox.Resources>
@@ -76,7 +76,7 @@
                                 </ComboBox.ItemsSource>
                             </ComboBox>
 
-                            <Label Content="{lex:Loc Controller2Text}" Grid.Row="1" Margin="{StaticResource spaceMargin}" />
+                            <Label Content="{lex:Loc Controller2Text}" Target="{Binding ElementName=cont2AutoProf}" Grid.Row="1" Margin="{StaticResource spaceMargin}" />
                             <ComboBox x:Name="cont2AutoProf" Grid.Row="1" Grid.Column="1" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon2}">
                                 <ComboBox.Resources>
@@ -96,7 +96,7 @@
                                 </ComboBox.ItemsSource>
                             </ComboBox>
 
-                            <Label Content="{lex:Loc Controller3Text}" Grid.Row="2" Margin="{StaticResource spaceMargin}" />
+                            <Label Content="{lex:Loc Controller3Text}" Target="{Binding ElementName=cont3AutoProf}" Grid.Row="2" Margin="{StaticResource spaceMargin}" />
                             <ComboBox x:Name="cont3AutoProf" Grid.Row="2" Grid.Column="1" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon3}">
                                 <ComboBox.Resources>
@@ -116,7 +116,7 @@
                                 </ComboBox.ItemsSource>
                             </ComboBox>
 
-                            <Label Content="{lex:Loc Controller4Text}" Grid.Row="3" Margin="{StaticResource spaceMargin}" />
+                            <Label Content="{lex:Loc Controller4Text}" Target="{Binding ElementName=cont4AutoProf}" Grid.Row="3" Margin="{StaticResource spaceMargin}" />
                             <ComboBox x:Name="cont4AutoProf" Grid.Row="3" Grid.Column="1" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon4}">
                                 <ComboBox.Resources>
@@ -136,7 +136,7 @@
                                 </ComboBox.ItemsSource>
                             </ComboBox>
 
-                        <Label Content="{lex:Loc Controller5Text}" Grid.Row="4" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
+                        <Label Content="{lex:Loc Controller5Text}" Target="{Binding ElementName=cont5AutoProf}" Grid.Row="4" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
                         <ComboBox x:Name="cont5AutoProf" Grid.Row="4" Grid.Column="1" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon5}">
                                 <ComboBox.Resources>
@@ -156,7 +156,7 @@
                                 </ComboBox.ItemsSource>
                             </ComboBox>
 
-                        <Label Content="{lex:Loc Controller6Text}" Grid.Row="5" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
+                        <Label Content="{lex:Loc Controller6Text}" Target="{Binding ElementName=cont6AutoProf}" Grid.Row="5" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
                         <ComboBox x:Name="cont6AutoProf" Grid.Row="5" Grid.Column="1" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon6}">
                                 <ComboBox.Resources>
@@ -177,7 +177,7 @@
                             </ComboBox>
 
 
-                        <Label Content="{lex:Loc Controller7Text}" Grid.Row="6" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
+                        <Label Content="{lex:Loc Controller7Text}" Target="{Binding ElementName=cont7AutoProf}" Grid.Row="6" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
                         <ComboBox x:Name="cont7AutoProf" Grid.Row="6" Grid.Column="1" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon7}">
                                 <ComboBox.Resources>
@@ -197,7 +197,7 @@
                                 </ComboBox.ItemsSource>
                             </ComboBox>
 
-                        <Label Content="{lex:Loc Controller8Text}" Grid.Row="7" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
+                        <Label Content="{lex:Loc Controller8Text}" Target="{Binding ElementName=cont8AutoProf}" Grid.Row="7" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}" />
                         <ComboBox x:Name="cont8AutoProf" Grid.Row="7" Grid.Column="1" Visibility="{Binding ExpandedControllersShown, Mode=OneWay, Converter={x:Static localConverters:BoolToVisibleCollapsedConverter.Instance}}" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon8}">
                                 <ComboBox.Resources>
@@ -248,8 +248,8 @@
                 <CheckBox x:Name="revertDefaultProfileOnUnknownCk" Content="{lex:Loc RevertToDefaultProfileOnUnknown}" Margin="0,10,0,0" IsChecked="{Binding RevertDefaultProfileOnUnknown}" />
                 <CheckBox x:Name="showAutoDebugCk" Content="{lex:Loc ShowAutoProfileDebugMessages}" Margin="0,10,0,0" IsChecked="{Binding AutoDebug}" />
                 <StackPanel Orientation="Vertical" Margin="0,8,0,0">
-                    <Label Content="{lex:Loc AutoProfiles.DisplaySwitchVia}" />
-                    <ComboBox ItemsSource="{Binding DisplayProfileSwitchList}" DisplayMemberPath="DisplayName" SelectedValuePath="ChoiceValue"
+                    <Label Content="{lex:Loc AutoProfiles.DisplaySwitchVia}" Target="{Binding ElementName=displayProfileSwitchCombo}" />
+                    <ComboBox x:Name="displayProfileSwitchCombo" ItemsSource="{Binding DisplayProfileSwitchList}" DisplayMemberPath="DisplayName" SelectedValuePath="ChoiceValue"
                               SelectedValue="{Binding ProfileSwitchChoice}" />
                 </StackPanel>
 

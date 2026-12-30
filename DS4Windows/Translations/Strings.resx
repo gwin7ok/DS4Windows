@@ -2677,4 +2677,52 @@ Scan Code: Keys are interpreted differently. May be needed for certain games
   <data name="RecordBox_EmptyGuide" xml:space="preserve">
     <value>No macro steps yet. Click "Record" on the right to capture keyboard, mouse, or controller inputs, or insert a Wait / Mouse Move step.</value>
   </data>
+  <data name="SettingsSectionController" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="SettingsSectionAppBehavior" xml:space="preserve">
+    <value>Application &amp; Notifications</value>
+  </data>
+  <data name="SettingsSectionAppearanceUpdates" xml:space="preserve">
+    <value>Appearance, Updates &amp; Language</value>
+  </data>
+  <data name="SettingsSectionAdvanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="A11y_ExplainCustomExeName" xml:space="preserve">
+    <value>Explain custom executable name</value>
+  </data>
+  <data name="A11y_ControllerLightbarColor" xml:space="preserve">
+    <value>Customize controller lightbar color</value>
+  </data>
+  <data name="A11y_ProfileLightbarColor" xml:space="preserve">
+    <value>Choose profile lightbar color</value>
+  </data>
+  <data name="A11y_CustomCurveEditor" xml:space="preserve">
+    <value>Open custom curve editor</value>
+  </data>
+  <data name="A11y_LowBatteryColor" xml:space="preserve">
+    <value>Choose low battery lightbar color</value>
+  </data>
+  <data name="A11y_FlashColor" xml:space="preserve">
+    <value>Choose low battery flash color</value>
+  </data>
+  <data name="A11y_ChargingColor" xml:space="preserve">
+    <value>Choose charging lightbar color</value>
+  </data>
+  <data name="A11y_ExtrasColor" xml:space="preserve">
+    <value>Choose extra action lightbar color</value>
+  </data>
+  <data name="A11y_BatteryEmptyColor" xml:space="preserve">
+    <value>Choose 0% battery color</value>
+  </data>
+  <data name="A11y_BatteryFullColor" xml:space="preserve">
+    <value>Choose 100% battery color</value>
+  </data>
+  <data name="A11y_PickWindowTarget" xml:space="preserve">
+    <value>Drag to pick target window</value>
+  </data>
+  <data name="A11y_LaunchProgramIcon" xml:space="preserve">
+    <value>Selected program icon</value>
+  </data>
 </root>

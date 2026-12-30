@@ -15,6 +15,7 @@
             <StackPanel Orientation="Horizontal"
                         Margin="0,8,0,0">
                 <Label Content="{lex:Loc UseController}"
+                       Target="{Binding ElementName=useControllerUD}"
                        ToolTip="{lex:Loc Resources:UseControllerForMapping}"/>
                 <xctk:IntegerUpDown x:Name="useControllerUD"
                                     d:IsHidden="True"
@@ -38,8 +39,10 @@
                         MinHeight="32"
                         Margin="0,4,0,0">
                 <Label Content="{lex:Loc MouseSensitivity}"
+                       Target="{Binding ElementName=mouseSensUD}"
                        VerticalAlignment="Center"/>
-                <xctk:IntegerUpDown d:IsHidden="True"
+                <xctk:IntegerUpDown x:Name="mouseSensUD"
+                                    d:IsHidden="True"
                                     Style="{StaticResource NumberInputSmall}"
                                     MinHeight="22"
                                     Value="{Binding ButtonMouseSensitivity,FallbackValue=25}"
@@ -57,8 +60,10 @@
                         Margin="0,4,0,0">
                 <Label Content="{lex:Loc MouseVerticalScale}"
                        ContentStringFormat="{}{0}:"
+                       Target="{Binding ElementName=mouseVertScaleUD}"
                        VerticalAlignment="Center"/>
-                <xctk:IntegerUpDown d:IsHidden="True"
+                <xctk:IntegerUpDown x:Name="mouseVertScaleUD"
+                                    d:IsHidden="True"
                                     Style="{StaticResource NumberInputSmall}"
                                     MinHeight="22"
                                     Value="{Binding ButtonMouseVerticalScale,FallbackValue='100'}"
@@ -72,8 +77,10 @@
             </StackPanel>
             <StackPanel Orientation="Horizontal">
                 <Label Content="{lex:Loc MouseOffset}"
+                       Target="{Binding ElementName=mouseOffsetUD}"
                        VerticalAlignment="Center"/>
-                <xctk:DoubleUpDown d:IsHidden="True"
+                <xctk:DoubleUpDown x:Name="mouseOffsetUD"
+                                   d:IsHidden="True"
                                    Style="{StaticResource NumberInputSmall}"
                                    FormatString="F3"
                                    DefaultValue="0"
@@ -119,6 +126,7 @@
                         Width="20"
                         Height="20"
                         Margin="20,0,0,0"
+                        AutomationProperties.Name="{lex:Loc A11y_LaunchProgramIcon}"
                         Focusable="False">
                     <Button.Background>
                         <ImageBrush ImageSource="{Binding LaunchProgramIconPath, Converter={x:Static localConverters:FileIconConverter.Instance}}"/>
@@ -146,6 +154,7 @@
                         Margin="0,6,0,0">
                 <Label Content="{lex:Loc DS4BTPollRate}"
                        ContentStringFormat="{}{0}:"
+                       Target="{Binding ElementName=btPollRateCombo}"
                        ToolTip="{lex:Loc Resources:BTPollRate}"/>
                 <ComboBox x:Name="btPollRateCombo"
                           SelectedIndex="{Binding TempBTPollRateIndex,FallbackValue=4}"

@@ -33,7 +33,7 @@ namespace DS4WindowsTests
             var missing = new List<string>();
             foreach (string value in XamlTestHelper.AllAttributeValues(xaml.Root))
             {
-                if (value.Contains("Source=")) continue;
+                if (value.Contains("Source=") || value.Contains("ElementName=")) continue;
                 foreach (Match m in BindingPath.Matches(value))
                 {
                     if (!properties.Contains(m.Groups["path"].Value)) missing.Add(m.Groups["path"].Value);

@@ -13,17 +13,18 @@
         <DockPanel Margin="0,0,0,2">
             <Button x:Name="exeNameOnlyBtn" Content="{lex:Loc SpecialActionEdit.FocusWindowExeNameOnly}" DockPanel.Dock="Right"
                     Padding="8,0" Command="{Binding ExeNameOnlyBtnCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
-            <Label Content="{lex:Loc SpecialActionEdit.FocusWindowPath}" Padding="0,0,0,2" VerticalAlignment="Center" />
+            <Label Content="{lex:Loc SpecialActionEdit.FocusWindowPath}" Target="{Binding ElementName=windowPathTxt}" Padding="0,0,0,2" VerticalAlignment="Center" />
         </DockPanel>
         <DockPanel Margin="0,0,0,8">
             <Button Content="{lex:Loc Browse}" DockPanel.Dock="Right" Margin="8,0,0,0" Padding="8,0" Command="{Binding BrowseBtnCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
-            <TextBox Text="{Binding Path, ElementName=root, UpdateSourceTrigger=PropertyChanged}" ToolTip="{lex:Loc AutoProfPathTip}" />
+            <TextBox x:Name="windowPathTxt" Text="{Binding Path, ElementName=root, UpdateSourceTrigger=PropertyChanged}" ToolTip="{lex:Loc AutoProfPathTip}" />
         </DockPanel>
         <DockPanel Margin="0,0,0,2">
             <!-- ターゲットマーク。ドラッグして他のウィンドウの上で離すと、そのウィンドウのパスとタイトルを入れる -->
             <Border x:Name="targetMark" DockPanel.Dock="Right" Width="22" Height="22" Background="Transparent"
                     BorderBrush="{DynamicResource ForegroundBrush}" BorderThickness="1.5" Cursor="Cross"
                     ToolTip="{lex:Loc SpecialActionEdit.FocusWindowDragTip}"
+                    AutomationProperties.Name="{lex:Loc A11y_PickWindowTarget}"
                     MouseLeftButtonDown="TargetMark_MouseLeftButtonDown" MouseLeftButtonUp="TargetMark_MouseLeftButtonUp"
                     LostMouseCapture="TargetMark_LostMouseCapture">
                 <Grid>
@@ -35,9 +36,9 @@
                     <Rectangle Width="6" Height="1.5" Fill="{DynamicResource ForegroundBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False" />
                 </Grid>
             </Border>
-            <Label Content="{lex:Loc WindowTitle}" Padding="0,0,0,2" VerticalAlignment="Center" />
+            <Label Content="{lex:Loc WindowTitle}" Target="{Binding ElementName=windowTitleTxt}" Padding="0,0,0,2" VerticalAlignment="Center" />
         </DockPanel>
-        <TextBox Text="{Binding Title, ElementName=root, UpdateSourceTrigger=PropertyChanged}" ToolTip="{lex:Loc AutoProfTitleTip}" />
+        <TextBox x:Name="windowTitleTxt" Text="{Binding Title, ElementName=root, UpdateSourceTrigger=PropertyChanged}" ToolTip="{lex:Loc AutoProfTitleTip}" />
         <ComboBox x:Name="titleMatchCombo" Margin="0,4,0,0" SelectionChanged="TitleMatchCombo_SelectionChanged">
             <ComboBoxItem Content="{lex:Loc SpecialActionEdit.FocusWindowMatchExact}" />
             <ComboBoxItem Content="{lex:Loc SpecialActionEdit.FocusWindowMatchStartsWith}" />

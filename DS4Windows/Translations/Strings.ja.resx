@@ -1710,4 +1710,52 @@ Disabled:
   <data name="RecordBox_EmptyGuide" xml:space="preserve">
     <value>マクロ手順はまだありません。右側の「Record」でキー・マウス・コントローラー入力を記録するか、待ち時間・マウス移動を追加してください。</value>
   </data>
+  <data name="SettingsSectionController" xml:space="preserve">
+    <value>コントローラー</value>
+  </data>
+  <data name="SettingsSectionAppBehavior" xml:space="preserve">
+    <value>アプリ・通知・起動</value>
+  </data>
+  <data name="SettingsSectionAppearanceUpdates" xml:space="preserve">
+    <value>外観・更新・言語</value>
+  </data>
+  <data name="SettingsSectionAdvanced" xml:space="preserve">
+    <value>詳細設定</value>
+  </data>
+  <data name="A11y_ExplainCustomExeName" xml:space="preserve">
+    <value>カスタム実行ファイル名の説明</value>
+  </data>
+  <data name="A11y_ControllerLightbarColor" xml:space="preserve">
+    <value>コントローラーのライトバー色を変更</value>
+  </data>
+  <data name="A11y_ProfileLightbarColor" xml:space="preserve">
+    <value>プロファイルのライトバー色を選択</value>
+  </data>
+  <data name="A11y_CustomCurveEditor" xml:space="preserve">
+    <value>カスタムカーブエディターを開く</value>
+  </data>
+  <data name="A11y_LowBatteryColor" xml:space="preserve">
+    <value>バッテリー残量低下時のライトバー色を選択</value>
+  </data>
+  <data name="A11y_FlashColor" xml:space="preserve">
+    <value>低残量点滅時のライトバー色を選択</value>
+  </data>
+  <data name="A11y_ChargingColor" xml:space="preserve">
+    <value>充電時のライトバー色を選択</value>
+  </data>
+  <data name="A11y_ExtrasColor" xml:space="preserve">
+    <value>拡張アクションのライトバー色を選択</value>
+  </data>
+  <data name="A11y_BatteryEmptyColor" xml:space="preserve">
+    <value>バッテリー 0% 時の色を選択</value>
+  </data>
+  <data name="A11y_BatteryFullColor" xml:space="preserve">
+    <value>バッテリー 100% 時の色を選択</value>
+  </data>
+  <data name="A11y_PickWindowTarget" xml:space="preserve">
+    <value>ドラッグして対象ウィンドウを取得</value>
+  </data>
+  <data name="A11y_LaunchProgramIcon" xml:space="preserve">
+    <value>選択中のプログラムアイコン</value>
+  </data>
 </root>

@@ -92,8 +92,10 @@
                     <StackPanel Orientation="Horizontal"
                                 Margin="{StaticResource spaceMargin}">
                         <Label Content="{lex:Loc Heavy}"
+                               Target="{Binding ElementName=heavyRumbleUD}"
                                Width="50"/>
-                        <xctk:IntegerUpDown Value="{Binding HeavyRumble}"
+                        <xctk:IntegerUpDown x:Name="heavyRumbleUD"
+                                            Value="{Binding HeavyRumble}"
                                             MinWidth="60"
                                             Margin="20,0,0,0"
                                             Minimum="0"
@@ -103,8 +105,10 @@
                     <StackPanel Orientation="Horizontal"
                                 Margin="{StaticResource spaceMargin}">
                         <Label Content="{lex:Loc BindingWin.RumbleLight}"
+                               Target="{Binding ElementName=lightRumbleUD}"
                                Width="50"/>
-                        <xctk:IntegerUpDown Value="{Binding LightRumble}"
+                        <xctk:IntegerUpDown x:Name="lightRumbleUD"
+                                            Value="{Binding LightRumble}"
                                             MinWidth="60"
                                             Margin="20,0,0,0"
                                             Minimum="0"
@@ -127,7 +131,7 @@
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
-                                <Label Grid.Row="0" Grid.Column="0" Content="R" VerticalAlignment="Center"/>
+                                <Label Grid.Row="0" Grid.Column="0" Content="R" Target="{Binding ElementName=extrasColorRSlider}" VerticalAlignment="Center"/>
                                 <Slider x:Name="extrasColorRSlider"
                                         Grid.Row="0" Grid.Column="1"
                                         Value="{Binding ExtrasColorR}"
@@ -145,7 +149,7 @@
                                            VerticalAlignment="Center"
                                            Margin="4,0,0,0"/>
 
-                                <Label Grid.Row="1" Grid.Column="0" Content="G" VerticalAlignment="Center"/>
+                                <Label Grid.Row="1" Grid.Column="0" Content="G" Target="{Binding ElementName=extrasColorGSlider}" VerticalAlignment="Center"/>
                                 <Slider x:Name="extrasColorGSlider"
                                         Grid.Row="1" Grid.Column="1"
                                         Value="{Binding ExtrasColorG}"
@@ -163,7 +167,7 @@
                                            VerticalAlignment="Center"
                                            Margin="4,0,0,0"/>
 
-                                <Label Grid.Row="2" Grid.Column="0" Content="B" VerticalAlignment="Center"/>
+                                <Label Grid.Row="2" Grid.Column="0" Content="B" Target="{Binding ElementName=extrasColorBSlider}" VerticalAlignment="Center"/>
                                 <Slider x:Name="extrasColorBSlider"
                                         Grid.Row="2" Grid.Column="1"
                                         Value="{Binding ExtrasColorB}"
@@ -185,6 +189,8 @@
                                     Width="20"
                                     Height="20"
                                     Style="{DynamicResource ColorSwatchButtonStyle}"
+                                    ToolTip="{lex:Loc A11y_ExtrasColor}"
+                                    AutomationProperties.Name="{lex:Loc A11y_ExtrasColor}"
                                     Background="{Binding ExtrasColorString}"
                                     HorizontalAlignment="Right"
                                     Margin="0,10,4,0"
@@ -192,8 +198,9 @@
                         </StackPanel>
                         <StackPanel Orientation="Horizontal"
                                     Margin="{StaticResource spaceMargin}">
-                            <Label Content="{lex:Loc FlashRate}"/>
-                            <xctk:IntegerUpDown MinWidth="50"
+                            <Label Content="{lex:Loc FlashRate}" Target="{Binding ElementName=flashRateUD}"/>
+                            <xctk:IntegerUpDown x:Name="flashRateUD"
+                                                MinWidth="50"
                                                 Value="{Binding FlashRate}"
                                                 Minimum="0"
                                                 Maximum="20"/>

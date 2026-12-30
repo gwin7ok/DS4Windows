@@ -297,6 +297,7 @@
                                 Canvas.Top="28"
                                 Background="{x:Null}"
                                 BorderBrush="{x:Null}"
+                                AutomationProperties.Name="{lex:Loc A11y_ProfileLightbarColor}"
                                 MouseEnter="Ds4LightbarColorBtn_MouseEnter"
                                 MouseLeave="Ds4LightbarColorBtn_MouseLeave"
                                 Click="Ds4LightbarColorBtn_Click">
