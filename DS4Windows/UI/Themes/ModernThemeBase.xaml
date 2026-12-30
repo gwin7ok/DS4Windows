@@ -3,6 +3,7 @@
                     xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
                     xmlns:localConverters="clr-namespace:DS4Windows.UI.Converters"
                     xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit">
+    <!-- 全 4 スキン（DefaultTheme / DarkTheme / ModernLightTheme / ModernDarkTheme）共通のコントロールテンプレート・スタイル定義 -->
     <!-- Shared FocusVisualStyle -->
     <Style x:Key="ModernFocusVisualStyle">
         <Setter Property="Control.Template">
@@ -46,6 +47,8 @@
     <!-- Label Style -->
     <Style x:Key="LabelStyle"
            TargetType="{x:Type Label}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource ForegroundBrush}"/>
         <Style.Triggers>
             <Trigger Property="IsEnabled"
                      Value="False">
@@ -53,11 +56,9 @@
                         Value="{DynamicResource DisabledForegroundBrush}"/>
             </Trigger>
         </Style.Triggers>
-        <Setter Property="Foreground"
-                Value="{DynamicResource ForegroundBrush}"/>
     </Style>
 
-    <!-- 数値の表示と入力の大きさ（見切れ防止の寸法）。DefaultTheme.xaml と同じ寸法で持つ（ThemeTokenRuleTests が一致を検査する） -->
+    <!-- 数値の表示と入力の大きさ（見切れ防止の寸法。全 4 スキン共通で ThemeTokenRuleTests が維持を検査する） -->
     <Style x:Key="ReadingValueLabel" TargetType="{x:Type Label}" BasedOn="{StaticResource LabelStyle}">
         <Setter Property="Width" Value="34"/>
         <Setter Property="Padding" Value="1,2"/>

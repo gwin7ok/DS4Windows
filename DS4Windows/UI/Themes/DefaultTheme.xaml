@@ -5,25 +5,25 @@
         <ResourceDictionary Source="/DS4Windows;component/UI/Themes/ModernThemeBase.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
-    <!-- 既存互換 45 ブラシ（既存 Light / Default の配色を維持） -->
+    <!-- 既存互換 46 ブラシ（クラシック Light の配色を維持） -->
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{x:Static SystemColors.WindowColor}"/>
     <SolidColorBrush x:Key="ForegroundBrush" Color="{x:Static SystemColors.ActiveCaptionTextColor}"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="{x:Static SystemColors.ControlColor}"/>
     <SolidColorBrush x:Key="AccentBrush" Color="#FF0066CC"/>
     <SolidColorBrush x:Key="BorderBrush" Color="#FFC8C8C8"/>
-    <SolidColorBrush x:Key="BackgroundBrush" Color="{x:Static SystemColors.WindowColor}"/>
+    <SolidColorBrush x:Key="ControlBrush" Color="{x:Static SystemColors.WindowColor}"/>
     <SolidColorBrush x:Key="PaneGapBrush" Color="{x:Static SystemColors.ControlColor}"/>
     <SolidColorBrush x:Key="PaneDividerBrush" Color="Gray"/>
-    <SolidColorBrush x:Key="OutputSelectedBrush" Color="LimeGreen"/>
-    <SolidColorBrush x:Key="WarningBrush" Color="Red"/>
+    <SolidColorBrush x:Key="AltRowBrush" Color="{x:Static SystemColors.ControlLightColor}"/>
+    <SolidColorBrush x:Key="DisabledForegroundBrush" Color="{x:Static SystemColors.GrayTextColor}"/>
     <SolidColorBrush x:Key="LinkBrush" Color="#FF3881D8"/>
     <SolidColorBrush x:Key="LinkAccentBrush" Color="#FF0066CC"/>
+    <SolidColorBrush x:Key="LinkHoverBrush" Color="#FF0066CC"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="Red"/>
+    <SolidColorBrush x:Key="OutputSelectedBrush" Color="LimeGreen"/>
     <SolidColorBrush x:Key="ControllerCanvasBackground" Color="{x:Static SystemColors.WindowColor}"/>
     <SolidColorBrush x:Key="BindingCanvasBackground" Color="Transparent"/>
     <SolidColorBrush x:Key="BindingWindowBackground" Color="{x:Static SystemColors.WindowColor}"/>
-    <SolidColorBrush x:Key="ControlBrush" Color="{x:Static SystemColors.WindowColor}"/>
-    <SolidColorBrush x:Key="LinkHoverBrush" Color="#FF0066CC"/>
-    <SolidColorBrush x:Key="AltRowBrush" Color="{x:Static SystemColors.ControlLightColor}"/>
-    <SolidColorBrush x:Key="DisabledForegroundBrush" Color="{x:Static SystemColors.GrayTextColor}"/>
     <SolidColorBrush x:Key="ScrollBar.Static.Thumb" Color="#CDCDCD"/>
     <SolidColorBrush x:Key="ScrollBar.MouseOver.Background" Color="#DADADA"/>
     <SolidColorBrush x:Key="ScrollBar.MouseOver.Border" Color="#DADADA"/>
@@ -53,7 +53,7 @@
     <SolidColorBrush x:Key="Template.Document.TableRow" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="Template.Document.TableRowAlt" Color="#F6F8FA"/>
 
-    <!-- 共通テンプレート用 20 ブラシ（既存 Light の白・グレー・クラシック青に調和） -->
+    <!-- 共通テンプレート用 20 ブラシ（クラシック Light の白・グレー・クラシック青に調和） -->
     <SolidColorBrush x:Key="Modern.Surface.Card" Color="#FFFFFFFF"/>
     <SolidColorBrush x:Key="Modern.Surface.Hover" Color="#FFE5F1FB"/>
     <SolidColorBrush x:Key="Modern.Surface.Pressed" Color="#FFCCE4F7"/>

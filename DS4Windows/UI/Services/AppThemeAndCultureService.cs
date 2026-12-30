@@ -21,12 +21,19 @@ namespace DS4Windows.UI.Services
     {
         private static readonly Dictionary<AppThemeChoice, string> ThemeLocs = new Dictionary<AppThemeChoice, string>()
         {
-            [AppThemeChoice.Default] = "UI/Themes/DefaultTheme.xaml",
+            // Default uses Modern Light; choose Light explicitly for the classic light palette.
+            [AppThemeChoice.Default] = "UI/Themes/ModernLightTheme.xaml",
             [AppThemeChoice.Light] = "UI/Themes/DefaultTheme.xaml",
             [AppThemeChoice.Dark] = "UI/Themes/DarkTheme.xaml",
             [AppThemeChoice.ModernLight] = "UI/Themes/ModernLightTheme.xaml",
             [AppThemeChoice.ModernDark] = "UI/Themes/ModernDarkTheme.xaml",
         };
+
+        /// <summary>テーマ選択肢に対応する相対リソース辞書パスを返す。</summary>
+        public static string? ResolveThemeSource(AppThemeChoice themeChoice)
+        {
+            return ThemeLocs.TryGetValue(themeChoice, out string? loc) ? loc : null;
+        }
 
         private readonly BackingStore _store;
 
@@ -135,22 +142,7 @@ namespace DS4Windows.UI.Services
 
             WindowTitleBarThemeApplier.EnsureClassHandlerRegistered();
 
-            if (themeChoice == AppThemeChoice.Default)
-            {
-                Application.Current.Resources.MergedDictionaries.Clear();
-
-                // 4.0.1: Default is the light theme (it used to follow the Windows apps theme mode, which made the
-                // dark theme the default for many users). Choose Dark explicitly to use the dark theme.
-                ThemeLocs.TryGetValue(AppThemeChoice.Light, out string? loc);
-                Application.Current.Resources.MergedDictionaries.Add(new ResourceDictionary() { Source = new Uri(loc!, uriKind: UriKind.Relative) });   // 表は、どのテーマも必ず持つ
-                WindowTitleBarThemeApplier.ApplyTheme(themeChoice);
-
-                if (fireChanged)
-                {
-                    ThemeChanged?.Invoke(this, EventArgs.Empty);
-                }
-            }
-            else if (ThemeLocs.TryGetValue(themeChoice, out string? loc))
+            if (ThemeLocs.TryGetValue(themeChoice, out string? loc))
             {
                 Application.Current.Resources.MergedDictionaries.Clear();
                 Application.Current.Resources.MergedDictionaries.Add(new ResourceDictionary() { Source = new Uri(loc, uriKind: UriKind.Relative) });

@@ -6,7 +6,7 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="UI/Themes/DefaultTheme.xaml" />
+                <ResourceDictionary Source="UI/Themes/ModernLightTheme.xaml" />
                 <!--<ResourceDictionary Source="UI/Themes/DarkTheme.xaml" />-->
             </ResourceDictionary.MergedDictionaries>
 

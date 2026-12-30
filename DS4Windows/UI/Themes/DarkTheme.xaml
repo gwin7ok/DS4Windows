@@ -5,22 +5,22 @@
         <ResourceDictionary Source="/DS4Windows;component/UI/Themes/ModernThemeBase.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
-    <!-- 既存互換 45 ブラシ（既存 Dark のニュートラルチャコール配色を維持） -->
+    <!-- 既存互換 46 ブラシ（クラシック Dark のニュートラルチャコール配色を維持） -->
     <SolidColorBrush x:Key="BackgroundBrush" Color="#FF1F1F24"/>
+    <SolidColorBrush x:Key="ForegroundBrush" Color="#FFE4E4E7"/>
+    <SolidColorBrush x:Key="SecondaryBrush" Color="#FF2E2E35"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#FF2563EB"/>
     <SolidColorBrush x:Key="BorderBrush" Color="#FF3F3F46"/>
     <SolidColorBrush x:Key="ControlBrush" Color="#FF2E2E35"/>
     <SolidColorBrush x:Key="PaneGapBrush" Color="#FF27272D"/>
-    <SolidColorBrush x:Key="OutputSelectedBrush" Color="#FF059669"/>
-    <SolidColorBrush x:Key="LinkBrush" Color="#FF60A5FA"/>
-    <SolidColorBrush x:Key="WarningBrush" Color="#FFF87171"/>
-    <SolidColorBrush x:Key="LinkHoverBrush" Color="#FF93C5FD"/>
-    <SolidColorBrush x:Key="LinkAccentBrush" Color="#FF60A5FA"/>
-    <SolidColorBrush x:Key="AltRowBrush" Color="#FF232328"/>
     <SolidColorBrush x:Key="PaneDividerBrush" Color="#FF383840"/>
-    <SolidColorBrush x:Key="ForegroundBrush" Color="#FFE4E4E7"/>
+    <SolidColorBrush x:Key="AltRowBrush" Color="#FF232328"/>
     <SolidColorBrush x:Key="DisabledForegroundBrush" Color="#FF8A8A95"/>
-    <SolidColorBrush x:Key="SecondaryBrush" Color="#FF2E2E35"/>
-    <SolidColorBrush x:Key="AccentBrush" Color="#FF2563EB"/>
+    <SolidColorBrush x:Key="LinkBrush" Color="#FF60A5FA"/>
+    <SolidColorBrush x:Key="LinkAccentBrush" Color="#FF60A5FA"/>
+    <SolidColorBrush x:Key="LinkHoverBrush" Color="#FF93C5FD"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="#FFF87171"/>
+    <SolidColorBrush x:Key="OutputSelectedBrush" Color="#FF059669"/>
     <SolidColorBrush x:Key="ControllerCanvasBackground" Color="#FF32323A"/>
     <SolidColorBrush x:Key="BindingCanvasBackground" Color="#FF32323A"/>
     <SolidColorBrush x:Key="BindingWindowBackground" Color="#FF1F1F24"/>
@@ -53,7 +53,7 @@
     <SolidColorBrush x:Key="Template.Document.TableRow" Color="#FF1F1F24"/>
     <SolidColorBrush x:Key="Template.Document.TableRowAlt" Color="#FF27272D"/>
 
-    <!-- 共通テンプレート用 20 ブラシ（既存 Dark のチャコール配色に調和） -->
+    <!-- 共通テンプレート用 20 ブラシ（クラシック Dark のチャコール配色に調和） -->
     <SolidColorBrush x:Key="Modern.Surface.Card" Color="#FF25252B"/>
     <SolidColorBrush x:Key="Modern.Surface.Hover" Color="#FF383842"/>
     <SolidColorBrush x:Key="Modern.Surface.Pressed" Color="#FF42424E"/>
